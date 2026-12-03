@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d37">
+  <meta name="description" content="NovaFlow OpenAPI 3.1 接口文档、字段说明与在线调试。">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/vendor/swagger-ui/swagger-ui.css">
+  <link rel="stylesheet" href="/static/portal/api-docs.css?v=20261201-2">
+  <title>API 文档 · NovaFlow</title>
+</head>
+<body class="api-docs-page">
+  <div class="api-docs-grain" aria-hidden="true"></div>
+  <header class="api-docs-header">
+    <a class="api-docs-brand" href="/">
+      <img src="/static/favicon.svg" alt="">
+      <span><b>NovaFlow</b><small>Developer API</small></span>
+    </a>
+    <div class="api-docs-header-meta">
+      <a class="api-docs-workspace-link" href="/app">打开工作台 <span>↗</span></a>
+    </div>
+  </header>
+
+  <main class="api-docs-main">
+    <section class="api-docs-hero">
+      <div class="api-docs-hero-copy">
+        <span class="api-docs-eyebrow">Reference · API Workspace</span>
+        <h1>NovaFlow Developer API</h1>
+        <p>这里是后端接口参考，不是学习资料库。可以查看真实路由、请求字段、返回结构和默认值，也可以在确认环境安全后在线调试。</p>
+        <div class="api-docs-hero-actions">
+          <a class="api-docs-button is-primary" href="#api-reference">查看接口 <span>↓</span></a>
+          <a class="api-docs-button" href="/guide">阅读使用指南 <span>↗</span></a>
+        </div>
+      </div>
+      <aside class="api-docs-quickstart" aria-label="API 快速说明">
+        <div class="api-docs-quickstart-head">
+          <span>Quick reference</span>
+          <button class="api-docs-health-trigger" type="button" data-health-toggle aria-expanded="false" aria-controls="api-health-panel">
+            <i></i><b data-service-state>连接中</b><span>查看详情</span>
+          </button>
+        </div>
+        <dl>
+          <div><dt>基础地址</dt><dd><code data-base-url>当前页面地址</code></dd></div>
+          <div><dt>接口数量</dt><dd><strong data-operation-count>读取中</strong><small>个操作</small></dd></div>
+          <div><dt>接口路径</dt><dd><code>/api/v1/...</code><small>URL 路径，不是磁盘文件路径</small></dd></div>
+          <div><dt>Default</dt><dd><strong>默认值</strong><small>请求中省略字段时采用的预设</small></dd></div>
+        </dl>
+        <div class="api-docs-health-panel" id="api-health-panel" data-health-panel hidden>
+          <div class="api-docs-health-head">
+            <div><span>Health check</span><b>服务健康状态</b></div>
+            <button type="button" data-health-close aria-label="关闭健康状态面板">×</button>
+          </div>
+          <div class="api-docs-health-grid">
+            <div><span>状态</span><strong data-health-result>检查中</strong></div>
+            <div><span>响应时间</span><strong data-health-latency>—</strong></div>
+            <div><span>服务版本</span><strong data-health-version>—</strong></div>
+            <div><span>检查接口</span><code>/api/v1/health</code></div>
+          </div>
+          <button class="api-docs-health-refresh" type="button" data-health-refresh>重新检查</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="api-docs-legend" aria-label="API 术语说明">
+      <article><span class="legend-method is-get">GET</span><div><b>读取</b><p>获取任务、课程、资料或状态，不主动修改业务数据。</p></div></article>
+      <article><span class="legend-method is-post">POST</span><div><b>创建 / 提交</b><p>新建记录、发起对话或提交一次需要处理的任务。</p></div></article>
+      <article><span class="legend-method is-patch">PATCH</span><div><b>局部修改</b><p>只更新请求中明确提供的字段，未提交字段通常保持不变。</p></div></article>
+      <article><span class="legend-method is-delete">DELETE</span><div><b>删除</b><p>会改变数据。在线调试前先确认当前账号与数据环境。</p></div></article>
+    </section>
+
+    <section class="api-docs-layout" id="api-reference">
+      <aside class="api-docs-index" aria-label="接口分组">
+        <div class="api-docs-index-head">
+          <span>API 分组</span>
+          <small>按业务模块浏览</small>
+        </div>
+        <nav data-tag-navigation>
+          <span class="api-docs-index-loading">正在读取接口目录…</span>
+        </nav>
+        <div class="api-docs-index-note">
+          <b>只读优先</b>
+          <p>先使用 GET 了解数据结构；POST、PATCH、DELETE 会真实修改当前账号的数据。</p>
+        </div>
+      </aside>
+
+      <div class="api-docs-reference">
+        <header class="api-docs-reference-head">
+          <div>
+            <span class="api-docs-eyebrow">Endpoint reference</span>
+            <h2>接口列表</h2>
+          </div>
+          <p>搜索可以按路径、方法或接口说明筛选。展开一项即可查看参数、请求体和响应模型。</p>
+        </header>
+        <div id="swagger-ui" class="api-docs-swagger">
+          <div class="api-docs-loading">
+            <span></span>
+            <p>正在加载 OpenAPI 文档…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="api-docs-footer">
+    <span>NovaFlow API Reference</span>
+    <p>接口路径是服务端 URL，不会读取你电脑上的本地文件。Desktop 工作区与终端能力由本地 Runtime 单独管理。</p>
+    <a href="/guide">使用指南 ↗</a>
+  </footer>
+
+  <script src="/static/vendor/swagger-ui/swagger-ui-bundle.js"></script>
+  <script src="/static/portal/api-docs.js?v=20261130-2"></script>
+</body>
+</html>

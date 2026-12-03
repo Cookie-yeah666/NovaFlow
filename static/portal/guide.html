@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d37">
+  <meta name="description" content="NovaFlow Developer API 使用指南：理解 API、认证、请求流程、错误码和安全边界。">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/guide.css?v=20261201-5">
+  <title>Developer API 使用指南 · NovaFlow</title>
+</head>
+<body class="guide-page">
+  <div class="guide-grain" aria-hidden="true"></div>
+  <header class="guide-header">
+    <a class="guide-brand" href="/">
+      <img src="/static/favicon.svg" alt="">
+      <span><b>NovaFlow</b><small>Developer API</small></span>
+    </a>
+    <nav aria-label="文档导航">
+      <a href="/docs">API 参考</a>
+      <a href="/app">打开工作台</a>
+      <a href="/changelog">更新日志</a>
+    </nav>
+  </header>
+
+  <main class="guide-main">
+    <section class="guide-hero">
+      <span class="guide-eyebrow">Integration guide</span>
+      <h1>NovaFlow Developer API<br>是做什么的？</h1>
+      <p>它是 NovaFlow 工作台的编程入口：让外部程序按照统一接口读取任务、课程、资料、练习、文献、科研项目和成长记录，也可以在工作区中发起受控任务。</p>
+      <div class="guide-hero-actions">
+        <a class="guide-button is-primary" href="/docs">打开接口参考 <span>↗</span></a>
+        <a class="guide-button" href="#first-request">查看第一个请求 <span>↓</span></a>
+      </div>
+      <div class="guide-facts">
+        <article><span>适合谁</span><strong>开发者与集成方</strong><p>桌面工具、课程系统、自动化脚本和自建学习应用。</p></article>
+        <article><span>调用什么</span><strong>HTTP JSON API</strong><p>通过 URL、请求方法和 JSON 字段完成操作。</p></article>
+        <article><span>不适合什么</span><strong>代替日常界面</strong><p>普通学习操作仍应使用 Web 或 Desktop 工作台。</p></article>
+      </div>
+    </section>
+
+    <div class="guide-layout">
+      <aside class="guide-toc">
+        <span>本页目录</span>
+        <nav aria-label="使用指南目录">
+          <a href="#what-is-it">它是什么</a>
+          <a href="#prepare">使用前准备</a>
+          <a href="#workflow">推荐使用流程</a>
+          <a href="#first-request">发出第一个请求</a>
+          <a href="#authentication">认证与权限</a>
+          <a href="#read-api">读懂请求和响应</a>
+          <a href="#errors">常见错误</a>
+          <a href="#safety">安全边界</a>
+        </nav>
+        <div class="guide-toc-note">
+          <b>建议先读接口参考</b>
+          <p>先确认路径、字段和响应模型，再发送会修改数据的请求。</p>
+          <a href="/docs">前往 API 参考 ↗</a>
+        </div>
+      </aside>
+
+      <article class="guide-content">
+        <section id="what-is-it">
+          <span class="guide-section-index">01</span>
+          <h2>它是什么，和网页、桌面版是什么关系？</h2>
+          <p>NovaFlow Developer API 是同一套 NovaFlow 业务能力的服务端接口。网页版、Desktop 和外部程序底层共用任务、课程、资料、题库、文献、科研和成长数据模型。</p>
+          <div class="guide-compare">
+            <div>
+              <span>普通用户</span>
+              <h3>直接使用工作台</h3>
+              <p>点击任务、填写课程、阅读资料和发起 AI 对话。界面会处理认证、字段校验和错误提示。</p>
+              <a href="/app">打开 Web 工作台 ↗</a>
+            </div>
+            <div>
+              <span>开发者</span>
+              <h3>编写程序调用 API</h3>
+              <p>程序需要自己完成身份处理、请求构造、状态码判断和错误恢复，并严格使用当前账号有权访问的数据。</p>
+              <a href="/docs">查看接口列表 ↗</a>
+            </div>
+          </div>
+          <div class="guide-callout">
+            <b>它不是 AI 模型接口</b>
+            <p>这里调用的是 NovaFlow 的业务能力。AI 回答本身仍然要求用户在 NovaFlow 中配置可用的模型服务；调用 API 不会自动替你获得模型 Key。</p>
+          </div>
+        </section>
+
+        <section id="prepare">
+          <span class="guide-section-index">02</span>
+          <h2>使用前需要准备什么？</h2>
+          <ol class="guide-checklist">
+            <li><b>确定服务地址</b><span>本地开发通常是 <code>http://127.0.0.1:8100</code>；正式部署使用你自己的 HTTPS 域名。</span></li>
+            <li><b>理解当前账号</b><span>数据归属于当前认证身份，不能通过请求参数随意读取其他账号。</span></li>
+            <li><b>选择只读目标</b><span>第一次调用先选择 GET 接口，例如健康检查、任务列表或课程列表。</span></li>
+            <li><b>准备独立测试数据</b><span>不要用真实课程、论文或 Agent 工作区测试删除、覆盖和批量导入。</span></li>
+          </ol>
+        </section>
+
+        <section id="workflow">
+          <span class="guide-section-index">03</span>
+          <h2>用户真正应该怎样使用 API？</h2>
+          <p>推荐从“读取 → 校验 → 写入 → 再读取验证”的顺序开始。这样既能理解数据结构，也能避免误操作。</p>
+          <div class="guide-steps">
+            <div><span>1</span><div><b>在接口参考中搜索目标</b><p>找到对应路径，确认请求方法、参数、请求体与响应模型。</p></div></div>
+            <div><span>2</span><div><b>先发 GET 请求</b><p>读取一个列表或状态，了解当前账号下真实返回的数据结构。</p></div></div>
+            <div><span>3</span><div><b>检查状态码和数据归属</b><p>确认 <code>200</code>、用户 ID、资源 ID 与当前测试账号一致。</p></div></div>
+            <div><span>4</span><div><b>再发送 POST 或 PATCH</b><p>使用最小请求体完成一次修改，不要直接批量覆盖已有数据。</p></div></div>
+            <div><span>5</span><div><b>重新读取或查看 Diff</b><p>用 GET 接口确认修改结果；Agent 文件操作还要检查 Diff、终端输出和回滚状态。</p></div></div>
+          </div>
+        </section>
+
+        <section id="first-request">
+          <span class="guide-section-index">04</span>
+          <h2>发出第一个请求</h2>
+          <p>从健康检查开始。它不需要业务参数，适合确认地址、网络和服务状态。</p>
+          <div class="guide-code">
+            <div class="guide-code-head"><span>cURL</span><b>健康检查</b></div>
+            <pre><code>curl "http://127.0.0.1:8100/api/v1/health"</code></pre>
+          </div>
+          <p>返回结果会包含服务状态、应用名称、版本和功能标记：</p>
+          <div class="guide-code">
+            <div class="guide-code-head"><span>JSON</span><b>响应示例</b></div>
+            <pre><code>{
+  "status": "ok",
+  "app": "NovaFlow · 学研闭环 Copilot",
+  "version": "0.1.0"
+}</code></pre>
+          </div>
+          <p>再读取一次任务列表：</p>
+          <div class="guide-code">
+            <div class="guide-code-head"><span>cURL</span><b>读取任务</b></div>
+            <pre><code>curl -b "studyforge_session=&lt;your-session&gt;" \
+  "http://127.0.0.1:8100/api/v1/learning/tasks"</code></pre>
+          </div>
+          <div class="guide-callout is-warn">
+            <b>不要把真实 Cookie 或 Token 发到聊天、截图或日志里</b>
+            <p>示例中的 <code>&lt;your-session&gt;</code> 只是占位符。实际凭证必须保存在可信运行环境中。</p>
+          </div>
+        </section>
+
+        <section id="authentication">
+          <span class="guide-section-index">05</span>
+          <h2>认证与权限</h2>
+          <div class="guide-auth-grid">
+            <article><span>Web</span><h3>账号 Session</h3><p>浏览器登录后使用 HttpOnly Cookie。外部客户端应通过自己的安全会话管理复用登录结果，不应把 Cookie 写进 URL。</p></article>
+            <article><span>Desktop</span><h3>本地 Runtime Token</h3><p>本地前端向回环 Runtime 发送特殊请求头。这个 Token 不是 Cloud 账号凭证，也不能用于访问云端身份接口。</p></article>
+          </div>
+          <p>所有业务资源都会按当前身份隔离。不要尝试猜测别人的任务 ID、工作区 ID 或文献 ID；越权访问会返回 <code>403</code> 或 <code>404</code>。</p>
+        </section>
+
+        <section id="read-api">
+          <span class="guide-section-index">06</span>
+          <h2>怎样读懂请求和响应？</h2>
+          <div class="guide-reading-grid">
+            <div><b>HTTP Method</b><p><code>GET</code> 读取，<code>POST</code> 创建，<code>PATCH</code> 局部修改，<code>DELETE</code> 删除。</p></div>
+            <div><b>API Path</b><p><code>/api/v1/...</code> 是服务地址后面的 URL 路径，不是 Windows 或 macOS 的磁盘路径。</p></div>
+            <div><b>Default</b><p>字段默认值。请求中不传这个字段时，服务通常会采用这里的值。</p></div>
+            <div><b>Schema</b><p>字段结构。它描述字段名称、类型、是否必填、可选值和嵌套对象。</p></div>
+            <div><b>Response</b><p>服务返回的数据。先看状态码，再根据响应模型读取字段。</p></div>
+            <div><b>Request body</b><p>写入接口需要提交的 JSON 内容，只在 POST、PUT、PATCH 等请求中出现。</p></div>
+          </div>
+        </section>
+
+        <section id="errors">
+          <span class="guide-section-index">07</span>
+          <h2>常见状态码</h2>
+          <div class="guide-error-table">
+            <div><code>200</code><span>成功</span><p>请求已处理，读取响应数据。</p></div>
+            <div><code>400</code><span>请求不合法</span><p>字段格式、路径、工作区或业务条件不符合要求。</p></div>
+            <div><code>401</code><span>未登录</span><p>缺少会话或登录已失效，需要重新认证。</p></div>
+            <div><code>403</code><span>没有权限</span><p>当前身份或运行模式不允许该操作。</p></div>
+            <div><code>404</code><span>资源不存在</span><p>ID 错误、资源已删除，或当前账号无权看到。</p></div>
+            <div><code>422</code><span>字段校验失败</span><p>参照响应中的字段路径修正 JSON 或参数。</p></div>
+          </div>
+        </section>
+
+        <section id="safety">
+          <span class="guide-section-index">08</span>
+          <h2>安全边界</h2>
+          <ul class="guide-safety-list">
+            <li><b>先只读，后写入。</b><span>不要在不了解字段的情况下直接调用删除、批量和覆盖接口。</span></li>
+            <li><b>不要暴露凭证。</b><span>Session、Runtime Token、模型 API Key 不应出现在 URL、截图、前端源码或公开日志中。</span></li>
+            <li><b>不要把 API 路径当文件路径。</b><span>API 访问的是 NovaFlow 服务；Desktop 文件与 Agent 工作区是另一套受控本地能力。</span></li>
+            <li><b>不要在正式环境试验。</b><span>上线前使用隔离账号、临时数据库和独立工作区完成测试。</span></li>
+          </ul>
+        </section>
+
+        <section class="guide-end">
+          <span>下一步</span>
+          <h2>找到你要调用的接口。</h2>
+          <p>接口参考中已经按学习空间、错题题库、文献、Agent、科研和成长档案分好组。</p>
+          <a href="/docs">打开 NovaFlow Developer API <span>↗</span></a>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="guide-footer">
+    <span>NovaFlow Developer API Guide</span>
+    <p>面向开发者的接口使用说明。普通学习操作请使用 Web 或 Desktop 工作台。</p>
+    <a href="/docs">API 参考 ↗</a>
+  </footer>
+</body>
+</html>

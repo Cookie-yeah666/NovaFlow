@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studyforge.local/schemas/science-experiment-pack-v1.json",
+  "title": "NovaFlow experiment pack",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "slug",
+    "title",
+    "summary",
+    "principles_markdown",
+    "formulas",
+    "discussion",
+    "data_requirements",
+    "safety_notes"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,118}$"
+    },
+    "title": {"type": "string", "minLength": 1, "maxLength": 180},
+    "aliases": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {"type": "string", "maxLength": 120}
+    },
+    "category": {"type": "string", "maxLength": 80},
+    "discipline": {"type": "string", "maxLength": 80},
+    "summary": {"type": "string", "maxLength": 5000},
+    "principles_markdown": {"type": "string", "maxLength": 80000},
+    "formulas": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["latex"],
+        "properties": {
+          "label": {"type": "string", "maxLength": 120},
+          "latex": {"type": "string", "maxLength": 2000},
+          "variables": {
+            "type": "object",
+            "additionalProperties": {"type": "string", "maxLength": 240}
+          }
+        }
+      }
+    },
+    "diagrams": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "maxLength": 80},
+          "title": {"type": "string", "maxLength": 160},
+          "caption": {"type": "string", "maxLength": 600},
+          "svg": {"type": "string", "maxLength": 120000}
+        }
+      }
+    },
+    "discussion": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["question", "answer"],
+        "properties": {
+          "question": {"type": "string", "maxLength": 500},
+          "answer": {"type": "string", "maxLength": 2000}
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {"type": "string", "maxLength": 80}
+    },
+    "data_requirements": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500}
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500}
+    },
+    "source_meta": {"type": "object"}
+  }
+}

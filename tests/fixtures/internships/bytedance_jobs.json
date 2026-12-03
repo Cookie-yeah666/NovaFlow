@@ -1,0 +1,23 @@
+{
+  "data": {
+    "count": 1,
+    "job_post_list": [
+      {
+        "id": "bd-intern-1",
+        "title": "后端开发实习生",
+        "city_info": {
+          "name": "北京"
+        },
+        "description": "参与推荐系统服务研发",
+        "requirement": "熟悉 Go 或 Python",
+        "recruit_type": {
+          "name": "实习",
+          "parent": {
+            "name": "校园招聘"
+          }
+        },
+        "publish_time": "2026-12-01T08:00:00Z"
+      }
+    ]
+  }
+}

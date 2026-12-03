@@ -1,0 +1,11 @@
+{
+  "slope_v_per_1e14_hz": 0.409383,
+  "intercept_v": -1.683142,
+  "r_squared": 0.996677,
+  "slope_standard_error_v_per_1e14_hz": 0.013647,
+  "planck_constant_j_s": 6.55904233e-34,
+  "frequency_points": 5,
+  "repeats_per_point": 5,
+  "total_measurements": 25,
+  "display_note": "示意数据，仅用于说明截止电压—频率作图方法，不替代用户真实实验记录。"
+}

@@ -1,0 +1,16 @@
+{
+  "offset": 0,
+  "limit": 100,
+  "totalFound": 1,
+  "content": [
+    {
+      "id": "sr-1",
+      "name": "Platform Intern",
+      "ref": "https://jobs.smartrecruiters.com/Example/sr-1",
+      "releasedDate": "2026-12-01T08:00:00Z",
+      "location": {"city": "Shenzhen", "country": "cn"},
+      "experienceLevel": {"id": "internship", "label": "Internship"},
+      "department": {"label": "Engineering"}
+    }
+  ]
+}

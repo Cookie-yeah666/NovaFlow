@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NovaFlow 将任务与日历、资料与练习、AI 助手、文献研究、数据分析与科研工具放进同一个工作空间。">
+  <meta name="theme-color" content="#071a2d">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/portal/assets/today.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/static/portal/portal.css?v=20261201-4">
+  <title>NovaFlow · 学研工作空间</title>
+</head>
+<body class="portal-page" data-page="home">
+  <div class="site-texture" aria-hidden="true"></div>
+  <header class="site-nav" id="site-nav">
+    <a class="portal-brand" href="/" aria-label="NovaFlow 首页">
+      <img class="brand-icon" src="/static/favicon.svg" alt="">
+      <span><b>NovaFlow</b><small>创新集成学习空间</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#manifesto" data-nav-section="manifesto">产品</a>
+      <a href="#workflow" data-nav-section="workflow">功能入口</a>
+      <a href="#capabilities" data-nav-section="capabilities">核心功能</a>
+      <a href="#web-desktop" data-nav-section="web-desktop">Web / Desktop</a>
+      <a href="/docs?v=20261130-3">文档</a>
+      <a href="/tour">界面预览</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="nav-auth">
+        <a class="nav-login" href="/login?next=%2Fapp">登录</a>
+        <span aria-hidden="true">/</span>
+        <a class="nav-register" href="/register">注册</a>
+      </span>
+      <a class="nav-primary" href="/app">立即体验</a>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航">
+      <span></span><span></span>
+    </button>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#manifesto">产品</a>
+      <a href="#workflow">功能入口</a>
+      <a href="#capabilities">核心功能</a>
+      <a href="#web-desktop">Web / Desktop</a>
+      <a href="/docs?v=20261130-3">文档</a>
+      <a href="/tour">界面预览</a>
+      <a href="/login?next=%2Fapp">登录 / 注册</a>
+      <a class="mobile-menu-primary" href="/app">立即体验</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <span class="hero-glow hero-glow-a"></span>
+        <span class="hero-glow hero-glow-b"></span>
+        <span class="hero-grid"></span>
+      </div>
+      <div class="hero-shell">
+        <div class="hero-release">
+          <div class="hero-brand-lockup reveal">
+            <h1 class="hero-brand-title">NovaFlow</h1>
+            <p class="hero-space-title">创新集成学习空间</p>
+          </div>
+          <div class="hero-actions">
+            <div class="download-split" data-download-split>
+              <a class="download-main" href="/download">
+                <span class="download-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" focusable="false">
+                    <path d="M2 2.8h7.2v6.8H2zM10.8 2.8H18v6.8h-7.2zM2 10.4h7.2V18H2zM10.8 10.4H18V18h-7.2z"/>
+                  </svg>
+                </span>
+                <span><b>下载 Windows 版</b><small>Windows 10 / 11</small></span>
+              </a>
+              <button class="download-toggle" type="button" data-download-toggle aria-expanded="false" aria-controls="download-menu" aria-label="查看其他桌面版本">
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 18 18" focusable="false"><path d="m4.5 7 4.5 4.5L13.5 7"/></svg>
+                </span>
+              </button>
+              <div class="download-menu" id="download-menu" data-download-menu hidden>
+                <div class="download-menu-item">
+                  <span>macOS 版本</span>
+                  <small>敬请期待</small>
+                </div>
+              </div>
+            </div>
+            <a class="button button-primary hero-web-action" href="/app"><span>立即体验 Web</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <p class="release-meta"><span>v0.9 Preview</span><i aria-hidden="true"></i><span>Windows 下载状态以发布页为准</span><i aria-hidden="true"></i><a href="/tour">查看界面预览</a></p>
+        </div>
+
+        <figure class="hero-product-shot reveal" id="product">
+          <img src="/static/portal/assets/today.webp" alt="NovaFlow 今日工作台真实界面" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <div class="section-index reveal"><span>01</span><p>产品能力与解决的问题</p></div>
+      <div class="manifesto-copy reveal">
+        <h2>把常用学习与研究工作，整理进同一个空间。</h2>
+        <p>NovaFlow 提供计划安排、资料阅读、错题练习、AI 对话、文献管理与成长记录。它解决的是工具分散、资料反复整理和记录难以回查的问题，同时保留每项功能自己的使用方式。</p>
+      </div>
+      <div class="manifesto-values reveal">
+        <article><span>01</span><b>工具整合</b><p>任务、日历、资料、练习、文献与科研工具集中管理，不必为每件小事再打开一个新应用。</p></article>
+        <article><span>02</span><b>AI 辅助</b><p>在资料理解、问题整理、内容分析和本地任务中调用 AI，并展示引用、工具调用与执行结果。</p></article>
+        <article><span>03</span><b>持续保存</b><p>学习记录、任务进度、文献资料与研究结果按账号保存，之后仍能回到原始页面和来源。</p></article>
+      </div>
+    </section>
+
+    <section class="entry-section" id="workflow">
+      <header class="entry-grid-head reveal">
+        <div class="section-index"><span>02</span><p>常用功能入口</p></div>
+        <h2>按当前任务，选择相应功能入口。</h2>
+        <p>各功能入口可以独立使用。页面先完整展示每种工具能做的事，再进入详细说明。</p>
+      </header>
+      <div class="entry-grid">
+        <a class="entry-card entry-01 reveal" href="/app#/today" data-entry-card data-entry-index="1">
+          <div class="entry-card-copy">
+            <span>01 · 今天</span>
+            <h3>今天要做什么，一眼看清。</h3>
+            <p>聚合今日课程、待办任务、错题复习和资料续读，按时间与重要程度整理当前安排；进入今日工作台后，可以直接开始一次专注学习，并在完成时留下真实学习记录。</p>
+            <small class="entry-card-meta">任务与时间<br>独立管理</small>
+          </div>
+          <figure><img src="/static/portal/assets/today.webp" alt="NovaFlow 今日工作台真实截图" loading="lazy"></figure>
+        </a>
+        <a class="entry-card entry-02 reveal" href="/app#/calendar" data-entry-card data-entry-index="2">
+          <div class="entry-card-copy">
+            <span>02 · 计划日历</span>
+            <h3>课程、考试和任务放进同一张日历。</h3>
+            <p>按学期周次查看每天课程、考试与任务，统一维护上课时间、教室和截止日期；也可从日历进入复习计划，查看完成状态与专注记录，让安排集中在一处。</p>
+            <small class="entry-card-meta">课程与考试<br>周次与节次</small>
+          </div>
+          <figure><img src="/static/portal/assets/calendar.webp" alt="NovaFlow 计划日历真实截图" loading="lazy"></figure>
+        </a>
+        <a class="entry-card entry-03 reveal" href="/app#/ai-chat" data-entry-card data-entry-index="3">
+          <div class="entry-card-copy">
+            <span>03 · AI 对话</span>
+            <h3>从具体问题开始，保留可读的回答。</h3>
+            <p>支持概念解释、公式推导、代码块和学习内容整理，并保留完整对话便于回看；可以切换已经配置的模型，模型尚未连接或请求失败时会明确提示，不会把失败结果包装成正常回答。</p>
+            <small class="entry-card-meta">普通对话<br>模型可配置</small>
+          </div>
+          <figure><img src="/static/portal/assets/ai-chat.webp" alt="NovaFlow 普通 AI 对话真实截图" loading="lazy"></figure>
+        </a>
+        <a class="entry-card entry-04 reveal" href="/app#/knowledge" data-entry-card data-entry-index="4">
+          <div class="entry-card-copy">
+            <span>04 · 资料知识库</span>
+            <h3>导入资料，带着原文阅读和提问。</h3>
+            <p>支持 PDF、Word、Markdown、文本和图片导入，保留原文页面、阅读位置、批注与引用，并可基于当前资料继续提问。</p>
+            <small class="entry-card-meta">原文与批注<br>阅读进度</small>
+          </div>
+          <figure><img src="/static/portal/assets/reader.webp" alt="NovaFlow 资料阅读器真实截图" loading="lazy"></figure>
+        </a>
+        <a class="entry-card entry-05 reveal" href="/app#/practice" data-entry-card data-entry-index="5">
+          <div class="entry-card-copy">
+            <span>05 · 练习与错题</span>
+            <h3>把错题收进来，再安排复习。</h3>
+            <p>支持单题录入与整页批量导入，统一管理错题本、训练题库和参考答案；每次作答都会保存结果，完成后可以进入复习队列，并通过错题记录回看知识点和薄弱环节。</p>
+            <small class="entry-card-meta">导入与作答<br>错题复习</small>
+          </div>
+          <figure><img src="/static/portal/assets/practice.webp" alt="NovaFlow 练习与错题真实截图" loading="lazy"></figure>
+        </a>
+        <a class="entry-card entry-06 reveal" href="/app#/literature" data-entry-card data-entry-index="6">
+          <div class="entry-card-copy">
+            <span>06 · 文献研究</span>
+            <h3>检索、精读，再整理证据。</h3>
+            <p>通过 OpenAlex 与 Crossref 检索元数据，保存论文、阅读 PDF、添加批注并整理证据矩阵。</p>
+            <small class="entry-card-meta">OpenAlex / Crossref<br>收藏与证据</small>
+          </div>
+          <figure><img src="/static/portal/assets/literature.webp" alt="NovaFlow 文献研究真实截图" loading="lazy"></figure>
+        </a>
+        <a class="entry-card entry-07 reveal" href="/app#/career" data-entry-card data-entry-index="7">
+          <div class="entry-card-copy">
+            <span>07 · 成长档案</span>
+            <h3>从学习记录，到成就与阶段成果。</h3>
+            <p>查看阅读、专注、任务、练习与连续学习记录，解锁分项成就，并把阶段报告和作品集关联回原始证据。</p>
+            <small class="entry-card-meta">学习记录<br>成就与报告</small>
+          </div>
+          <figure><img src="/static/portal/assets/growth-achievements.webp" alt="NovaFlow 成就系统真实截图" loading="lazy"></figure>
+        </a>
+        <article class="entry-card entry-08 entry-card-coming reveal" data-entry-card data-entry-index="8" aria-label="实验与数据处理功能敬请期待">
+          <div class="entry-card-copy">
+            <span>08 · 实验与数据处理</span>
+            <h3>从原始数据，到可追溯的处理结果。</h3>
+            <p>计划支持数据导入、版本保存、质量检查、分析与报告；当前仍在完善，暂不开放入口。</p>
+            <small class="entry-card-meta">功能完善中<br>敬请期待</small>
+          </div>
+          <figure><img src="/static/portal/assets/science.webp" alt="实验与数据处理界面预览" loading="lazy"></figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capabilities">
+      <header class="section-header reveal">
+        <div class="section-index"><span>03</span><p>核心功能</p></div>
+        <h2>从日常安排，<br>到本地研究任务。</h2>
+        <p>每个区域都可以独立使用，并留在同一个账号与工作空间中。你可以从当前任务需要的工具开始，不必先走完一条固定流程。</p>
+      </header>
+
+      <article class="feature feature-learning reveal">
+        <div class="feature-copy">
+          <span class="feature-kicker">学习与专注</span>
+          <h3>把任务、课程<br>和复习集中安排。</h3>
+          <p>管理今日任务、课程、考试和专注计划，并在同一空间里整理题目、错题与解析。日历用来安排时间，练习记录用于回看自己的作答情况。</p>
+          <ul class="feature-points">
+            <li><span>任务</span>今日任务、考试与专注计时</li>
+            <li><span>课程</span>课程表、周次与学习日历</li>
+            <li><span>练习</span>错题、答案、解析与复习安排</li>
+          </ul>
+        </div>
+        <div class="feature-media learning-media" data-learning-stack data-front="float">
+          <figure class="app-shot app-shot-main"><img src="/static/portal/assets/calendar.webp" alt="计划日历真实界面" loading="lazy"></figure>
+          <figure class="app-shot app-shot-float"><img src="/static/portal/assets/today.webp" alt="今日工作台真实界面" loading="lazy"></figure>
+        </div>
+      </article>
+
+      <article class="feature feature-ai reveal">
+        <div class="feature-media ai-media">
+          <figure class="app-shot app-shot-large"><img src="/static/portal/assets/agent-execution.webp" alt="NovaFlow Coding Agent 执行、Diff 与终端真实界面" loading="lazy"></figure>
+        </div>
+        <div class="feature-copy">
+          <span class="feature-kicker">AI 工作流</span>
+          <h3>AI 可以对话，<br>也能在工作区执行任务。</h3>
+          <p>网页端提供普通对话、资料问答和隔离项目工作区。上传项目后，可以读取文件、修改代码并运行受控命令，工具记录、Diff 和终端结果都会保留在任务中。</p>
+          <div class="mini-process" aria-label="Coding Agent 执行过程">
+            <span>理解需求</span><i></i><span>定位文件</span><i></i><span>执行验证</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature feature-research reveal">
+        <div class="feature-copy">
+          <span class="feature-kicker">文献研究</span>
+          <h3>检索、精读，<br>再整理证据。</h3>
+          <p>通过 OpenAlex 与 Crossref 检索论文元数据，把需要的论文收藏到本地。阅读时可以翻译、批注、提取图表，并把方法、证据和局限整理到证据矩阵中。</p>
+          <ul class="feature-points">
+            <li><span>文献</span>检索、收藏、批注与对照</li>
+            <li><span>精读</span>PDF 原文、连续阅读与页面翻译</li>
+            <li><span>证据</span>笔记、引文信息与综述证据表</li>
+          </ul>
+        </div>
+        <div class="research-media">
+          <figure class="app-shot research-main"><img src="/static/portal/assets/literature.webp" alt="文献证据矩阵真实界面" loading="lazy"></figure>
+          <div class="research-line" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="feature feature-growth reveal">
+        <div class="growth-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="feature-copy">
+          <span class="feature-kicker">成长与成果</span>
+          <h3>学习记录与成果，<br>保留来源。</h3>
+          <p>成长档案读取真实发生的任务、专注、练习、阅读和科研记录，并把阶段报告关联到原始事件。没有对应记录的内容不会被写成已完成成果。</p>
+          <ul class="feature-points">
+            <li><span>指标</span>阅读、专注、任务、作答与连续学习</li>
+            <li><span>成就</span>按真实进度升级，并提供分项证据入口</li>
+            <li><span>成果</span>阶段报告、目标记录与作品集引用</li>
+          </ul>
+        </div>
+        <figure class="growth-shot"><img src="/static/portal/assets/growth.webp" alt="成长档案与学习趋势真实界面" loading="lazy"></figure>
+      </article>
+    </section>
+
+    <section class="web-desktop" id="web-desktop">
+      <header class="section-header reveal">
+        <div class="section-index"><span>04</span><p>Web 工作区</p></div>
+        <h2>打开网页，<br>进入完整学研流程。</h2>
+        <p>任务、资料、错题、文献与 Agent 工作区都在网页端开放。服务器为每位用户分配隔离工作区；需要始终留在个人电脑上的文件，再使用可选的 Desktop。</p>
+      </header>
+      <div class="platform-switcher reveal" data-platform-switcher>
+        <div class="platform-tabs" role="tablist" aria-label="选择运行入口">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-platform-target="web">Web 网页版</button>
+          <button type="button" role="tab" aria-selected="false" data-platform-target="desktop">Desktop 桌面端</button>
+        </div>
+        <div class="platform-panel is-active" data-platform-panel="web">
+          <div class="platform-copy">
+            <span>在浏览器里随时进入</span>
+            <h3>任务、计划、资料与练习</h3>
+            <p>Web 入口覆盖今日工作台、计划日历、资料阅读和练习错题。需要账号登录的功能会先进入登录或邀请注册流程。</p>
+            <a class="button button-primary" href="/app"><span>打开 Web 版</span><i>↗</i></a>
+          </div>
+          <div class="platform-gallery" data-platform-gallery="web">
+            <div class="platform-gallery-stage">
+              <figure class="platform-shot is-active" data-platform-slide="web-today"><img src="/static/portal/assets/today.webp" alt="Web 今日工作台真实界面"></figure>
+              <figure class="platform-shot" data-platform-slide="web-calendar"><img src="/static/portal/assets/calendar.webp" alt="Web 计划日历真实界面" loading="lazy"></figure>
+              <figure class="platform-shot" data-platform-slide="web-reader"><img src="/static/portal/assets/reader.webp" alt="Web 资料阅读器真实界面" loading="lazy"></figure>
+              <figure class="platform-shot" data-platform-slide="web-practice"><img src="/static/portal/assets/practice.webp" alt="Web 练习与错题真实界面" loading="lazy"></figure>
+            </div>
+            <div class="platform-gallery-tabs" role="tablist" aria-label="Web 功能截图">
+              <button class="is-active" type="button" role="tab" aria-selected="true" data-platform-gallery-target="web-today">今天</button>
+              <button type="button" role="tab" aria-selected="false" data-platform-gallery-target="web-calendar">计划日历</button>
+              <button type="button" role="tab" aria-selected="false" data-platform-gallery-target="web-reader">资料阅读</button>
+              <button type="button" role="tab" aria-selected="false" data-platform-gallery-target="web-practice">练习错题</button>
+            </div>
+          </div>
+        </div>
+        <div class="platform-panel" data-platform-panel="desktop" hidden>
+          <div class="platform-copy">
+            <span>把真实文件与执行留在本机</span>
+            <h3>本地文件、工作区<br>与 Agent 执行</h3>
+            <p>Desktop 可以读取授权工作区、修改文件、运行命令，并展示 Diff、终端结果和快照回滚。下载资源是否可用以发布状态页为准。</p>
+            <a class="button button-quiet" href="/download"><span>查看 Desktop 下载状态</span><i>↓</i></a>
+          </div>
+          <div class="platform-gallery" data-platform-gallery="desktop">
+            <div class="platform-gallery-stage">
+              <figure class="platform-shot is-active" data-platform-slide="desktop-workspace"><img src="/static/portal/assets/agent-workspace.webp" alt="Desktop Agent 本地工作区真实界面"></figure>
+              <figure class="platform-shot" data-platform-slide="desktop-execution"><img src="/static/portal/assets/agent-execution.webp" alt="Desktop Agent 执行、Diff 与终端真实界面" loading="lazy"></figure>
+            </div>
+            <div class="platform-gallery-tabs" role="tablist" aria-label="Desktop 功能截图">
+              <button class="is-active" type="button" role="tab" aria-selected="true" data-platform-gallery-target="desktop-workspace">本地工作区</button>
+              <button type="button" role="tab" aria-selected="false" data-platform-gallery-target="desktop-execution">执行与 Diff</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" id="proof">
+      <div class="proof-copy reveal">
+        <div class="section-index"><span>05</span><p>产品原则</p></div>
+        <h2>每项能力都说清楚：<br>能做什么，在哪里执行。</h2>
+        <div class="proof-grid">
+          <div><b>入口清楚</b><p>今天、AI、日历、资料、练习、文献与成长档案分别承担明确任务，用户按当前目标选择入口。</p></div>
+          <div><b>回答有依据</b><p>资料问答显示来源段落；练习结果来自真实作答；模型未连接时会明确提示，不伪造答案。</p></div>
+          <div><b>执行有边界</b><p>网页工作区只处理当前用户上传的项目，并保留命令白名单、审批、超时与快照；实验与实习模块暂不开放。</p></div>
+          <div><b>记录可回查</b><p>任务、批注、阅读位置、作答、报告和作品集按账号保存，重新进入后仍能找到对应记录。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="future" id="future">
+      <div class="future-copy reveal">
+        <div class="section-index"><span>06</span><p>写在最后</p></div>
+        <h2>继续把常用能力<br>做得更扎实。</h2>
+        <p>NovaFlow 仍在迭代。接下来会继续完善跨端同步、设备管理、插件能力与协作空间；当前已经开放的功能和运行边界，以页面说明与版本状态为准。</p>
+        <div class="future-resources">
+          <a class="button button-quiet" href="/docs?v=20261130-3"><span>查看开发者文档</span><i aria-hidden="true">↗</i></a>
+          <button class="button button-quiet github-button" type="button" data-coming-soon="NovaFlow 仍在版本迭代中，开源计划尚未发布，敬请期待。">
+            <span>GitHub</span>
+            <i aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.4 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .8Z"/></svg>
+            </i>
+          </button>
+        </div>
+      </div>
+      <div class="roadmap reveal">
+        <div class="roadmap-head"><span>接下来</span><b>正在迭代，不代表当前已经开放</b></div>
+        <div class="roadmap-item"><span>01</span><div><b>实验数据与科研工作台</b><p>继续完善数据导入、分析口径、运行记录、图表和报告流程，开发完成后再开放入口。</p></div><em>敬请期待</em></div>
+        <div class="roadmap-item"><span>02</span><div><b>跨设备与同步完善</b><p>账号、设备与结构化学习数据逐步形成一致体验。</p></div><em>规划中</em></div>
+        <div class="roadmap-item"><span>03</span><div><b>可组合的 Agent 与研究插件</b><p>让工作流能力可以按任务自由扩展，同时保持权限边界清楚。</p></div><em>规划中</em></div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="cta-copy reveal">
+        <div class="section-index"><span>07</span><p>开始使用</p></div>
+        <h2>从一个入口开始。</h2>
+        <p>先安排一次学习、读一份资料，或在网页工作区完成一个项目任务。需要哪件工具，就从哪件工具开始。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/app"><span>立即体验 Web</span><i>↗</i></a>
+          <a class="button button-quiet" href="/download"><span>查看 Desktop 状态</span><i>↓</i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="team-credit" id="team" aria-labelledby="team-title">
+      <div class="team-heading reveal">
+        <h2 id="team-title"><span>NovaFlow</span><span>项目团队</span></h2>
+      </div>
+      <div class="team-names reveal" aria-label="开发者名单">
+        <header class="team-list-heading">
+          <span>苏州大学</span>
+          <small>计算机科学与技术学院</small>
+        </header>
+        <details>
+          <summary><span>01</span><b>陈昱麒</b></summary>
+          <p>负责产品架构、桌面端以及除资料阅读和文献研究外的主要功能实现。</p>
+        </details>
+        <details>
+          <summary><span>02</span><b>嵇杨健</b></summary>
+          <p>负责资料知识库、原文阅读与沉浸式阅读相关能力。</p>
+        </details>
+        <details>
+          <summary><span>03</span><b>张馨月</b></summary>
+          <p>负责文献检索、阅读、批注与证据整理相关能力。</p>
+        </details>
+      </div>
+      <a class="team-support-link" href="/support"><span>支持项目</span><i aria-hidden="true">↗</i></a>
+    </section>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="portal-brand" href="/"><img class="brand-icon" src="/static/favicon.svg" alt=""><span><b>NovaFlow</b><small>创新集成学习空间</small></span></a>
+        <p>把任务、学习资料、AI 助手、文献研究与科研工具放进同一个工作空间。</p>
+      </div>
+      <div class="footer-links">
+        <div><b>产品</b><a href="/app">Web 工作台</a><a href="/download">Desktop</a><a href="#workflow">核心功能</a></div>
+        <div><b>资源</b><a href="/docs?v=20261130-3">开发者文档</a><a href="/changelog">更新日志</a><a href="#future">后续计划</a></div>
+        <div><b>账号</b><a href="/login?next=%2Fapp">登录</a><a href="/register">注册</a><a href="/support">支持项目</a><button type="button" data-coming-soon="NovaFlow 仍在版本迭代中，开源计划尚未发布，敬请期待。">GitHub · 敬请期待</button></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NovaFlow · 苏州大学计算机科学与技术学院</span><span>Web 完整工作区优先 · Desktop 用于本地文件</span><a href="#top">返回顶部 ↑</a></div>
+  </footer>
+
+  <div class="portal-toast" id="portal-toast" role="status" aria-live="polite"></div>
+  <script src="/static/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/static/vendor/gsap/ScrollToPlugin.min.js" defer></script>
+  <script src="/static/portal/portal.js?v=20261130-5" defer></script>
+</body>
+</html>

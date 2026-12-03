@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="742.79952pt" height="330.039792pt" viewBox="0 0 742.79952 330.039792" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T23:11:49.357292</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 330.039792 
+L 742.79952 330.039792 
+L 742.79952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 61.829964 245.750843 
+L 149.844906 245.750843 
+Q 160.770899 245.750843 160.770899 234.82485 
+L 160.770899 119.494926 
+Q 160.770899 108.568933 149.844906 108.568933 
+L 61.829964 108.568933 
+Q 50.903971 108.568933 50.903971 119.494926 
+L 50.903971 234.82485 
+Q 50.903971 245.750843 61.829964 245.750843 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #dcece8; stroke: #26766f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 105.533935 207.509868 
+C 113.582844 207.509868 121.303174 204.312003 126.994612 198.620565 
+C 132.68605 192.929127 135.883915 185.208797 135.883915 177.159888 
+C 135.883915 169.110979 132.68605 161.390649 126.994612 155.699211 
+C 121.303174 150.007773 113.582844 146.809908 105.533935 146.809908 
+C 97.485026 146.809908 89.764697 150.007773 84.073259 155.699211 
+C 78.381821 161.390649 75.183955 169.110979 75.183955 177.159888 
+C 75.183955 185.208797 78.381821 192.929127 84.073259 198.620565 
+C 89.764697 204.312003 97.485026 207.509868 105.533935 207.509868 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #ffffff; stroke: #183538; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 186.264882 231.182852 
+L 205.688869 231.182852 
+Q 208.116868 231.182852 208.116868 228.754854 
+L 208.116868 122.529924 
+Q 208.116868 120.101926 205.688869 120.101926 
+L 186.264882 120.101926 
+Q 183.836884 120.101926 183.836884 122.529924 
+L 183.836884 228.754854 
+Q 183.836884 231.182852 186.264882 231.182852 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #fff2cf; stroke: #bb8f46; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 240.894846 214.793863 
+C 243.953431 214.793863 246.887157 210.700596 249.049903 203.415555 
+C 251.21265 196.130514 252.427838 186.248492 252.427838 175.945889 
+C 252.427838 165.643286 251.21265 155.761263 249.049903 148.476223 
+C 246.887157 141.191182 243.953431 137.097914 240.894846 137.097914 
+C 237.836261 137.097914 234.902535 141.191182 232.739789 148.476223 
+C 230.577042 155.761263 229.361854 165.643286 229.361854 175.945889 
+C 229.361854 186.248492 230.577042 196.130514 232.739789 203.415555 
+C 234.902535 210.700596 237.836261 214.793863 240.894846 214.793863 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #f4faf7; stroke: #26766f; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 328.302788 257.890835 
+L 493.40668 257.890835 
+Q 512.830667 257.890835 512.830667 238.466848 
+L 512.830667 112.81793 
+Q 512.830667 93.393943 493.40668 93.393943 
+L 328.302788 93.393943 
+Q 308.878801 93.393943 308.878801 112.81793 
+L 308.878801 238.466848 
+Q 308.878801 257.890835 328.302788 257.890835 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #fbfdfc; stroke: #183538; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 366.543763 195.369876 
+C 373.304847 195.369876 379.789924 192.683669 384.570732 187.902861 
+C 389.35154 183.122053 392.037746 176.636976 392.037746 169.875893 
+C 392.037746 163.114809 389.35154 156.629732 384.570732 151.848924 
+C 379.789924 147.068116 373.304847 144.38191 366.543763 144.38191 
+C 359.78268 144.38191 353.297603 147.068116 348.516795 151.848924 
+C 343.735987 156.629732 341.04978 163.114809 341.04978 169.875893 
+C 341.04978 176.636976 343.735987 183.122053 348.516795 187.902861 
+C 353.297603 192.683669 359.78268 195.369876 366.543763 195.369876 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #dcece8; stroke: #26766f; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 453.344706 195.369876 
+C 460.105789 195.369876 466.590866 192.683669 471.371674 187.902861 
+C 476.152482 183.122053 478.838689 176.636976 478.838689 169.875893 
+C 478.838689 163.114809 476.152482 156.629732 471.371674 151.848924 
+C 466.590866 147.068116 460.105789 144.38191 453.344706 144.38191 
+C 446.583623 144.38191 440.098546 147.068116 435.317738 151.848924 
+C 430.53693 156.629732 427.850723 163.114809 427.850723 169.875893 
+C 427.850723 176.636976 430.53693 183.122053 435.317738 187.902861 
+C 440.098546 192.683669 446.583623 195.369876 453.344706 195.369876 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #fff2d7; stroke: #bb8f46; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 611.164602 192.941878 
+C 619.213511 192.941878 626.933841 189.744012 632.625279 184.052574 
+C 638.316717 178.361136 641.514582 170.640806 641.514582 162.591898 
+C 641.514582 154.542989 638.316717 146.822659 632.625279 141.131221 
+C 626.933841 135.439783 619.213511 132.241918 611.164602 132.241918 
+C 603.115693 132.241918 595.395363 135.439783 589.703925 141.131221 
+C 584.012487 146.822659 580.814622 154.542989 580.814622 162.591898 
+C 580.814622 170.640806 584.012487 178.361136 589.703925 184.052574 
+C 595.395363 189.744012 603.115693 192.941878 611.164602 192.941878 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #ffffff; stroke: #183538; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 657.903571 224.505857 
+L 673.685561 224.505857 
+L 673.685561 201.439872 
+L 657.903571 201.439872 
+z
+" clip-path="url(#pf6889624a7)" style="fill: #ffffff; stroke: #a6544b; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 40.584978 280.34982 
+L 699.179544 280.34982 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #9aa8a5; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 40.584978 289.454814 
+L 699.179544 289.454814 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #d3dcda; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 83.07495 177.159888 
+L 127.99292 177.159888 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #bb8f46; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 105.533935 199.618873 
+L 105.533935 154.700903 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #bb8f46; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 366.543763 144.38191 
+L 366.543763 77.004954 
+L 453.344706 77.004954 
+L 453.344706 144.38191 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #26766f; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 453.344706 77.004954 
+L 611.164602 77.004954 
+L 611.164602 128.59992 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #26766f; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 611.164602 172.303891 
+L 611.164602 162.591898 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #183538; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 611.164602 162.591898 
+L 622.697594 151.665905 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #a6544b; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 453.344706 119.494926 
+L 665.794566 119.494926 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #26766f; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 665.794566 119.494926 
+L 665.794566 201.439872 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #26766f; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 665.794566 224.505857 
+L 665.794566 251.213839 
+" clip-path="url(#pf6889624a7)" style="fill: none; stroke: #a6544b; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="105.533935" y="268.358584" transform="rotate(-0 105.533935 268.358584)">单色光源</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="195.976876" y="267.400147" transform="rotate(-0 195.976876 267.400147)">滤光片</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="240.894846" y="267.489209" transform="rotate(-0 240.894846 267.489209)">透镜</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 160.945878 192.334878 
+Q 234.824266 192.334878 308.702654 192.334878 
+" style="fill: none; stroke-dasharray: 9,7.2; stroke-dashoffset: 0; stroke: #bb8f46; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 160.945878 161.984898 
+Q 234.824266 161.984898 308.702654 161.984898 
+" style="fill: none; stroke-dasharray: 9,7.2; stroke-dashoffset: 0; stroke: #bb8f46; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #5f706f" x="249.99984" y="134.669916" transform="rotate(-0 249.99984 134.669916)">频率 f 可调</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 248.961746 143.77491 
+Q 277.31184 143.77491 304.432095 143.77491 
+" style="fill: none; stroke: #5f706f; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 300.432095 141.77491 
+L 304.432095 143.77491 
+L 300.432095 145.77491 
+" style="fill: none; stroke: #5f706f; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="366.543763" y="174.065346" transform="rotate(-0 366.543763 174.065346)">K</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="453.344706" y="174.065346" transform="rotate(-0 453.344706 174.065346)">A</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="409.640735" y="272.543987" transform="rotate(-0 409.640735 272.543987)">光电管</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #5f706f" x="409.640735" y="231.294629" transform="rotate(-0 409.640735 231.294629)">阴极 K    阳极 A</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #183538" x="611.164602" y="210.478716" transform="rotate(-0 611.164602 210.478716)">微电流计</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #a6544b" x="665.794566" y="271.678831" transform="rotate(-0 665.794566 271.678831)">反向电压 U</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #183538" x="49.689972" y="40.584978" transform="rotate(-0 49.689972 40.584978)">光电效应测量装置</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #5f706f" x="49.689972" y="56.973967" transform="rotate(-0 49.689972 56.973967)">单色光经滤光片与透镜照射阴极 K；调节反向电压使光电流归零。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf6889624a7">
+   <rect x="7.2" y="7.2" width="728.39952" height="315.639792"/>
+  </clipPath>
+ </defs>
+</svg>

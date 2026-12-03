@@ -1,0 +1,27 @@
+{
+  "figure_id": "fig-planck-stopping-voltage",
+  "core_conclusion": "截止电压随入射光频率线性增大，其斜率用于计算普朗克常数。",
+  "evidence_chain": [
+    "5 个频率点",
+    "每个频率 5 次独立重复",
+    "均值与样本标准差",
+    "普通最小二乘拟合",
+    "95% 拟合置信带",
+    "残差检查"
+  ],
+  "layout": "quantitative-grid",
+  "backend": "Python / Matplotlib",
+  "panels": {
+    "main": "frequency-response scatter with error bars and linear fit",
+    "residual": "fit residual diagnostic"
+  },
+  "error_bars": "mean ± sample standard deviation; n=5 per frequency",
+  "confidence_band": "95% confidence interval for the fitted mean response",
+  "exports": [
+    "SVG",
+    "PNG @ 300 dpi"
+  ],
+  "source_data": "planck_demo_measurements.csv",
+  "summary_data": "planck_measurement_summary.csv",
+  "data_status": "illustrative"
+}

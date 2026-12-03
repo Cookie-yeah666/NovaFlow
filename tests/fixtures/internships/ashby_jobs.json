@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    {
+      "id": "ashby-1",
+      "title": "Data Intern",
+      "jobUrl": "https://jobs.ashbyhq.com/example/ashby-1",
+      "location": "Remote",
+      "descriptionHtml": "<p>Build data pipelines.</p>",
+      "publishedAt": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "ashby-2",
+      "title": "",
+      "jobUrl": "https://jobs.ashbyhq.com/example/ashby-2"
+    }
+  ]
+}

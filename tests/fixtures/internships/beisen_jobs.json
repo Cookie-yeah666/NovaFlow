@@ -1,0 +1,19 @@
+{
+  "Code": 200,
+  "Message": "ok",
+  "Total": 1,
+  "Data": [
+    {
+      "Id": "beisen-1",
+      "JobAdName": "算法实习生",
+      "LocNames": ["深圳"],
+      "Duty": "负责视觉算法开发。",
+      "Require": "熟悉 Python；PyTorch 经验优先。"
+    },
+    {
+      "Id": "beisen-2",
+      "JobAdName": "",
+      "LocNames": ["上海"]
+    }
+  ]
+}

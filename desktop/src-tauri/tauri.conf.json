@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NovaFlow",
+  "version": "0.1.0",
+  "identifier": "com.studyforge.desktop",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:*; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "resources": [
+      "resources/runtime/*.dll",
+      "resources/runtime/*.exe",
+      "resources/runtime/*.pyd",
+      "resources/runtime/*.zip",
+      "resources/runtime/*.cat",
+      "resources/runtime/*.txt",
+      "resources/runtime/*._pth",
+      "resources/runtime/runtime-manifest.json",
+      "resources/runtime/Lib/**/*",
+      "resources/runtime/app/**/*",
+      "resources/runtime/static/**/*"
+    ],
+    "shortDescription": "NovaFlow 学研闭环工作台",
+    "longDescription": "NovaFlow Desktop 提供本地 Agent、科研计算、资料库和学习工作台。",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
+    }
+  }
+}

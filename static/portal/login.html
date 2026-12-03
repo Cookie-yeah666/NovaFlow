@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b13">
+  <noscript><style>.auth-loading{display:none}</style></noscript>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/auth.css?v=20261201-2">
+  <title>登录 · NovaFlow</title>
+</head>
+<body class="auth-page" data-mode="login">
+  <div class="auth-loading" id="auth-loading"><span aria-label="正在检查登录状态"></span></div>
+  <div class="auth-shell">
+    <section class="auth-story">
+      <a class="auth-brand" href="/">
+        <img class="auth-brand-icon" src="/static/favicon.svg" alt="">
+        <span><b>NovaFlow</b><small>学研工作空间</small></span>
+      </a>
+      <div class="story-copy">
+        <span class="story-label">Return to your workspace</span>
+        <h1>回到你的<br>学习与创造现场。</h1>
+        <p>你的任务、课程、练习、资料和研究记录都跟随账号保存。登录后继续上一次没有完成的工作。</p>
+        <div class="story-principles">
+          <div><strong>持续积累</strong><span>学习记录不是一次性的会话。</span></div>
+          <div><strong>身份隔离</strong><span>业务数据只归属于当前认证身份。</span></div>
+          <div><strong>安全续期</strong><span>短期访问凭证与 HttpOnly 会话。</span></div>
+        </div>
+      </div>
+      <div class="story-foot"><span>© 2026 NovaFlow</span><a href="/">返回官网</a><a href="/docs">使用文档</a></div>
+    </section>
+
+    <main class="auth-main">
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <header class="auth-panel-head">
+          <span>NovaFlow Account</span>
+          <h2 id="auth-title">登录工作空间</h2>
+          <p>账号登录成功后，会回到你原本要访问的页面。</p>
+        </header>
+        <div class="auth-tabs" role="tablist" aria-label="登录方式">
+          <button class="is-active" type="button" role="tab" data-login-mode="password">密码登录</button>
+          <button type="button" role="tab" data-login-mode="code" data-code-enabled hidden>邮箱验证码</button>
+        </div>
+        <div id="auth-message" class="auth-message" role="alert"></div>
+        <div class="auth-demo-account">
+          <strong>评委演示账号</strong>
+          <span>账号：admin123</span>
+          <span>密码：88888888</span>
+          <small>登录后可查看今日任务、课程、错题、题库、资料、文献和 Agent 示例项目。</small>
+        </div>
+        <form id="cloud-login-form" class="auth-form" data-login-panel="password">
+          <label class="auth-field">
+            <span>邮箱或用户名</span>
+            <span class="auth-input-wrap"><input id="login-identifier" type="text" autocomplete="username" maxlength="254" required autofocus></span>
+          </label>
+          <label class="auth-field">
+            <span>密码</span>
+            <span class="auth-input-wrap">
+              <input id="login-password" type="password" autocomplete="current-password" maxlength="256" required>
+              <button class="password-toggle" type="button" data-password-toggle="#login-password">显示</button>
+            </span>
+          </label>
+          <button class="auth-submit" type="submit"><span>登录并继续</span><i aria-hidden="true">→</i></button>
+        </form>
+        <form id="login-code-form" class="auth-form" data-login-panel="code" hidden>
+          <label class="auth-field">
+            <span>邮箱</span>
+            <input id="login-code-email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <div class="auth-code-row">
+            <label class="auth-field">
+              <span>6 位验证码</span>
+              <input id="login-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </label>
+            <button class="code-button" id="send-login-code" type="button">发送验证码</button>
+          </div>
+          <button class="auth-submit" type="submit"><span>使用验证码登录</span><i aria-hidden="true">→</i></button>
+        </form>
+        <p class="auth-switch">还没有账号？<a href="/register">创建 NovaFlow 账号</a></p>
+        <p class="auth-legal">登录即表示你同意当前服务条款与隐私说明。密码不会保存在浏览器本地存储中。</p>
+      </section>
+    </main>
+  </div>
+  <script src="/static/auth-client.js?v=20261129-2" defer></script>
+  <script src="/static/portal/auth.js?v=20261129-2" defer></script>
+</body>
+</html>

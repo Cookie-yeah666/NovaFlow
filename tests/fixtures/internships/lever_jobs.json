@@ -1,0 +1,15 @@
+[
+  {
+    "id": "lever-1",
+    "text": "Backend Intern",
+    "hostedUrl": "https://jobs.lever.co/example/lever-1",
+    "categories": {"location": "Beijing"},
+    "descriptionPlain": "Build FastAPI services.",
+    "createdAt": 1764576000000
+  },
+  {
+    "id": "lever-2",
+    "text": "",
+    "hostedUrl": "https://jobs.lever.co/example/lever-2"
+  }
+]

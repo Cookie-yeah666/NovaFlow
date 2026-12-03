@@ -1,0 +1,324 @@
+.internship-hub { min-height: calc(100dvh - 110px); color: var(--ink); }
+.internship-hub-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+}
+.internship-hub-head p { margin: 0 0 8px; color: var(--paper-blue); font-size: 11px; font-weight: 800; }
+.internship-head-controls {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.internship-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.internship-category span { font-weight: 700; letter-spacing: .04em; }
+.internship-category select {
+  min-height: 34px;
+  padding: 0 28px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .66);
+}
+.internship-hub-head h1 {
+  max-width: 820px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.08;
+}
+.internship-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.internship-tabs button {
+  min-width: 88px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.internship-tabs button[aria-selected="true"] { color: white; background: var(--sidebar); }
+.internship-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.internship-search input {
+  min-width: 0;
+  flex: 1;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.internship-mobile-filter, .internship-filters-close, .internship-filter-backdrop {
+  display: none;
+}
+.internship-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; padding: 8px 0; }
+.internship-filter-chip, .internship-intent-chip {
+  padding: 4px 8px;
+  border: 1px solid #c8d8d4;
+  border-radius: 999px;
+  color: #315f5b;
+  background: #edf5f1;
+  font-size: 10px;
+}
+button.internship-intent-chip { cursor: pointer; }
+.internship-first-run {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid #d8ddd4;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(240, 246, 241, 0.9), rgba(250, 247, 239, 0.9));
+}
+.internship-first-run strong { font-family: var(--serif); font-size: 16px; }
+.internship-first-run ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.internship-first-run li { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); font-size: 11px; }
+.internship-first-run li span {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--paper-blue);
+  font-size: 9px;
+}
+.internship-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+}
+.internship-filters, .internship-rail, .internship-results {
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.internship-filters { display: grid; gap: 15px; padding: 16px; }
+.internship-filters-head { display: none; align-items: center; justify-content: space-between; }
+.internship-filters-head strong { font-family: var(--serif); font-size: 16px; }
+.internship-filters label { display: grid; gap: 6px; color: var(--muted); font-size: 10px; }
+.internship-filters input, .internship-filters select {
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.internship-check { display: flex !important; align-items: center; gap: 8px; }
+.internship-results { min-width: 0; padding: 18px; }
+.internship-results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.internship-results-head h2 { margin: 0; font-family: var(--serif); font-size: 20px; }
+.internship-results-head span { color: var(--muted); font-size: 10px; }
+.internship-source-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: 10px;
+}
+.internship-health-dot { width: 7px; height: 7px; border-radius: 50%; background: #2fa67e; }
+.internship-job-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 104px;
+  gap: 14px;
+  padding: 18px 2px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.internship-job-score { display: flex; align-items: flex-start; justify-content: center; }
+.internship-match { padding: 3px 6px; border-radius: 999px; color: #1d6659; background: var(--mint-soft); font-size: 9px; white-space: nowrap; }
+.internship-match.is-insufficient { color: #816121; background: var(--gold-soft); }
+.internship-job-title { display: flex; align-items: center; gap: 9px; }
+.internship-company-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  color: white;
+  background: var(--paper-blue);
+  font-family: var(--serif);
+}
+.internship-job-title h3 { margin: 0; font-family: var(--serif); font-size: 17px; }
+.internship-job-title p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.internship-job-facts { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 10px; font-size: 11px; }
+.internship-job-facts strong { color: var(--pencil); }
+.internship-job-requirement { margin: 8px 0 0; color: var(--ink-soft); font-size: 11px; }
+.internship-skill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.internship-skill-list span { padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 9px; }
+.internship-job-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.internship-job-actions small { color: var(--muted); font-size: 9px; }
+.internship-text-button, .internship-primary-button {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  font-size: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.internship-primary-button { color: white; border-color: var(--sidebar); background: var(--sidebar); }
+.internship-rail { overflow: hidden; }
+.internship-rail-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line-soft); }
+.internship-rail-tabs button { padding: 11px; border: 0; background: transparent; font-size: 11px; cursor: pointer; }
+.internship-rail-tabs button[aria-selected="true"] { color: var(--paper-blue); background: var(--surface-soft); font-weight: 800; }
+.internship-ai-panel, .internship-detail { padding: 18px; }
+.internship-preferences {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.internship-rail-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.internship-rail-section-head div { display: grid; gap: 3px; }
+.internship-rail-section-head small { color: var(--muted); font-size: 9px; }
+.internship-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.internship-profile-grid label { display: grid; gap: 4px; color: var(--muted); font-size: 9px; }
+.internship-profile-grid input, .internship-profile-grid select, .internship-profile-grid textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  font: inherit;
+}
+.internship-profile-grid textarea { min-height: 58px; resize: vertical; }
+.internship-profile-wide { grid-column: 1 / -1; }
+.internship-ai-divider { height: 1px; margin: 16px 0; background: var(--line-soft); }
+.internship-full-button { width: 100%; margin-top: 9px; }
+.internship-load-more { width: 100%; margin-top: 14px; padding: 10px; }
+.internship-ai-panel h2, .internship-detail h2 { margin: 0; font-family: var(--serif); }
+.internship-ai-panel p, .internship-detail p { color: var(--muted); font-size: 11px; line-height: 1.7; }
+.internship-ai-panel textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  resize: vertical;
+}
+.internship-intent { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line-soft); }
+.internship-intent strong { font-size: 11px; }
+.internship-intent > div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.internship-warning { margin-top: 10px; padding: 9px; border-left: 3px solid var(--gold); color: #765b1f; background: var(--gold-soft); font-size: 10px; }
+.internship-detail-close { float: right; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; background: white; }
+.internship-detail-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.internship-detail-facts span, .internship-detail-facts strong { padding: 4px 7px; border-radius: 999px; background: var(--surface-soft); font-size: 9px; }
+.internship-detail section { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.internship-detail h3 { margin: 0 0 5px; font-size: 12px; }
+.internship-detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 16px 0; }
+.internship-detail dt { color: var(--muted); font-size: 9px; }
+.internship-detail dd { margin: 2px 0 0; font-size: 10px; }
+.internship-detail-actions { display: flex; gap: 8px; }
+.internship-detail-actions > * { flex: 1; text-align: center; }
+.internship-empty { display: grid; place-items: center; gap: 6px; min-height: 240px; text-align: center; }
+.internship-empty p { margin: 0; color: var(--muted); font-size: 11px; }
+.internship-saved-view { max-width: 920px; margin: 10px auto 0; padding: 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); }
+
+@media (max-width: 1240px) {
+  .internship-grid { grid-template-columns: 210px minmax(0, 1fr); }
+  .internship-rail { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .internship-grid { display: block; }
+  .internship-filters { grid-template-columns: repeat(3, 1fr); margin-bottom: 12px; }
+  .internship-rail { margin-top: 14px; }
+}
+
+@media (max-width: 760px) {
+  .internship-hub-head { align-items: flex-start; flex-direction: column; }
+  .internship-head-controls { width: 100%; justify-items: start; }
+  .internship-tabs { width: 100%; }
+  .internship-tabs button { flex: 1; }
+  .internship-mobile-filter { display: inline-flex; }
+  .internship-filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 79;
+    border: 0;
+    background: rgba(23, 35, 40, .32);
+  }
+  .internship-filters {
+    display: none;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    max-height: min(76dvh, 620px);
+    overflow: auto;
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 18px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -18px 48px rgba(25, 39, 44, .2);
+  }
+  .internship-filters.is-open { display: grid; }
+  .internship-filters-head { display: flex; }
+  .internship-filters-close {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+    font-size: 18px;
+  }
+  .internship-job-row { grid-template-columns: 44px minmax(0, 1fr); }
+  .internship-job-actions { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .internship-job-actions small { margin-right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .internship-hub * { transition: none !important; animation: none !important; }
+}

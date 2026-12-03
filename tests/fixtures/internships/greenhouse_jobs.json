@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": 123,
+      "title": "AI Intern",
+      "absolute_url": "https://boards.greenhouse.io/example/jobs/123",
+      "location": {"name": "Shanghai"},
+      "content": "&lt;p&gt;Build &lt;strong&gt;RAG&lt;/strong&gt; applications.&lt;/p&gt;",
+      "updated_at": "2026-12-01T08:00:00Z",
+      "departments": [{"name": "Engineering"}]
+    },
+    {
+      "id": 124,
+      "title": "",
+      "absolute_url": "https://boards.greenhouse.io/example/jobs/124"
+    }
+  ]
+}

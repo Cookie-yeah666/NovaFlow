@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b13">
+  <noscript><style>.auth-loading{display:none}</style></noscript>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/auth.css?v=20261201-2">
+  <title>创建账号 · NovaFlow</title>
+</head>
+<body class="auth-page" data-mode="register">
+  <div class="auth-loading" id="auth-loading"><span aria-label="正在检查账号服务"></span></div>
+  <div class="auth-shell">
+    <section class="auth-story">
+      <a class="auth-brand" href="/">
+        <img class="auth-brand-icon" src="/static/favicon.svg" alt="">
+        <span><b>NovaFlow</b><small>学研工作空间</small></span>
+      </a>
+      <div class="story-copy">
+        <span class="story-label">Private beta · Invitation only</span>
+        <h1>收到邀请，<br>进入学研现场。</h1>
+        <p>当前是邀请制内测。邀请码会绑定一个真实的学习工作空间，让任务、练习、文献和研究记录在下一次登录时继续。</p>
+        <div class="story-principles">
+          <div><strong>小范围内测</strong><span>每个邀请码只能创建一次账号。</span></div>
+          <div><strong>数据归属</strong><span>不同账号的数据保持隔离。</span></div>
+          <div><strong>安全会话</strong><span>长期凭证只存放在 HttpOnly Cookie。</span></div>
+        </div>
+      </div>
+      <div class="story-foot"><span>© 2026 NovaFlow</span><a href="/">返回官网</a><a href="/docs">使用文档</a></div>
+    </section>
+
+    <main class="auth-main">
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <header class="auth-panel-head">
+          <span>Beta invitation</span>
+          <h2 id="auth-title">使用邀请码加入内测</h2>
+          <p>输入管理员提供的邀请码，创建你的 NovaFlow 工作空间。</p>
+        </header>
+        <div id="auth-message" class="auth-message" role="alert"></div>
+        <form id="cloud-register-form" class="auth-form">
+          <label class="auth-field">
+            <span>邀请码 <small>一次性使用，格式如 SF-ABCD-2345</small></span>
+            <input id="register-invite-code" type="text" inputmode="text" autocomplete="off" maxlength="12" placeholder="SF-XXXX-XXXX" required autofocus>
+          </label>
+          <label class="auth-field">
+            <span>邮箱 <small>当前作为登录账号与数据归属标识</small></span>
+            <input id="register-email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="auth-field">
+            <span>显示名称</span>
+            <input id="register-display-name" type="text" autocomplete="name" maxlength="60" required>
+          </label>
+          <label class="auth-field">
+            <span>用户名 <small>可选，3–32 位字母、数字、下划线或连字符</small></span>
+            <input id="register-username" type="text" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]{3,32}">
+          </label>
+          <div class="auth-row">
+            <label class="auth-field">
+              <span>学校代码 <small>可选</small></span>
+              <input id="register-school-code" type="text" maxlength="40">
+            </label>
+            <label class="auth-field">
+              <span>学号 <small>可选</small></span>
+              <input id="register-student-id" type="text" maxlength="64">
+            </label>
+          </div>
+          <label class="auth-field">
+            <span>密码 <small>至少 8 个字符</small></span>
+            <span class="auth-input-wrap">
+              <input id="register-password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required>
+              <button class="password-toggle" type="button" data-password-toggle="#register-password">显示</button>
+            </span>
+          </label>
+          <label class="auth-field">
+            <span>确认密码</span>
+            <span class="auth-input-wrap">
+              <input id="register-password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="256" required>
+              <button class="password-toggle" type="button" data-password-toggle="#register-password-confirm">显示</button>
+            </span>
+          </label>
+          <label class="auth-check">
+            <input id="register-terms" type="checkbox" required>
+            <span>我已阅读并同意 <a href="/terms" target="_blank" rel="noopener">服务条款</a> 与 <a href="/privacy" target="_blank" rel="noopener">隐私说明</a>。</span>
+          </label>
+          <button class="auth-submit" type="submit"><span>使用邀请码创建账号</span><i aria-hidden="true">→</i></button>
+        </form>
+        <p class="auth-switch">已经有账号？<a href="/login">返回登录</a></p>
+        <p class="auth-legal">内测阶段邮箱暂不作为已验证身份，密码找回也暂未开放。请妥善保存登录信息；短信与邮件验证会在后续接入。</p>
+      </section>
+    </main>
+  </div>
+  <script src="/static/auth-client.js?v=20261129-3" defer></script>
+  <script src="/static/portal/auth.js?v=20261129-3" defer></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyForge 实习招聘采集器比较</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="research-page">
+  <header class="preview-topbar">
+    <a class="preview-brand" href="./index.html">
+      <span class="preview-brand-mark" aria-hidden="true">SF</span>
+      <span><strong>Opportunity Lab</strong><small>实习招聘前端选型</small></span>
+    </a>
+    <div class="preview-context">
+      <span class="example-badge">源码调研</span>
+      <span>17 个 GitHub 候选仓库</span>
+    </div>
+    <nav class="preview-links" aria-label="调研预览导航">
+      <a href="./index.html">前端方向</a>
+      <a class="is-active" href="./collectors.html">采集器与数据流</a>
+    </nav>
+  </header>
+
+  <main class="collector-main">
+    <section class="collector-hero">
+      <div>
+        <p class="section-kicker">采集器与复用判断</p>
+        <h1>不要让每个招聘网站<br>都长在同一只爬虫里。</h1>
+      </div>
+      <div>
+        <p>推荐组合是 `ats-scrapers` 提供官方 ATS 能力参考，`job-boards` 借鉴 SQLite 生命周期，`career-agent` 只隔离提取可验证的国内企业适配器。</p>
+        <p>所有来源共用规范化、去重、状态管理和故障隔离；一个平台失败不能阻塞其他平台。</p>
+      </div>
+    </section>
+
+    <section class="flow" aria-label="招聘数据流">
+      <div class="flow-step"><b>招聘来源</b><span>官方 ATS · 公开页面 · 校园合作</span></div>
+      <div class="flow-step"><b>Source Adapter</b><span>每个来源一个独立连接器</span></div>
+      <div class="flow-step"><b>原始岗位</b><span>保留来源字段与 URL</span></div>
+      <div class="flow-step"><b>标准化</b><span>薪资、地点、周期、技能</span></div>
+      <div class="flow-step"><b>去重与核验</b><span>规范岗位 + 来源链接</span></div>
+      <div class="flow-step"><b>SQLite</b><span>状态、健康、历史、收藏</span></div>
+      <div class="flow-step"><b>FastAPI</b><span>筛选、详情、AI 工具调用</span></div>
+      <div class="flow-step"><b>StudyForge UI</b><span>岗位、AI 助手、投递跟进</span></div>
+    </section>
+
+    <div class="collector-grid">
+      <section class="collector-table-wrap">
+        <table class="collector-table">
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>采集方式</th>
+              <th>可复用</th>
+              <th>等级</th>
+              <th>当前判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>kalil0321/ats-scrapers</strong><br><span>MIT · 2026-11-30</span></td>
+              <td>30+ ATS，公开 API / 部分页面适配</td>
+              <td>`models.py`、`identity.py`、Greenhouse/Lever/Ashby/Workday adapter 思路</td>
+              <td><span class="grade grade-b">B</span></td>
+              <td>官方 ATS 首选源码参考。依赖较重，首期不要整包安装全部 optional extras。</td>
+            </tr>
+            <tr>
+              <td><strong>mherzog4/job-boards</strong><br><span>MIT · 2026-08-10</span></td>
+              <td>Greenhouse / Lever / Ashby 公开 API</td>
+              <td>SQLite `(ats,id)`、first/last seen、closed_at、ETag、失败重试</td>
+              <td><span class="grade grade-b">B</span></td>
+              <td>最适合借鉴生命周期与增量更新，标准库实现，和现有 Python 后端相近。</td>
+            </tr>
+            <tr>
+              <td><strong>VincenzoImp/openings-job-search</strong><br><span>MIT · 2026-11-23</span></td>
+              <td>13 类企业招聘板 + 搜索源</td>
+              <td>Adapter 能力表、duplicate scoring、SQLite FTS5 schema、后台任务</td>
+              <td><span class="grade grade-b">B</span></td>
+              <td>去重算法与任务队列值得吸收；整站需要 FastAPI + Next.js，不直接搬。</td>
+            </tr>
+            <tr>
+              <td><strong>Druvo/stillopen</strong><br><span>Apache-2.0 · 2026-11-22</span></td>
+              <td>约 100 源，官方 ATS/远程 feed</td>
+              <td>来源健康、并发超时、staging first batch、共享缓存、repost 证据</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>功能强但 Django + React + Postgres 形态重；只借鉴运维和体验。</td>
+            </tr>
+            <tr>
+              <td><strong>mengxi111/career-agent</strong><br><span>MIT · 2026-11-30</span></td>
+              <td>40+ 国内企业站点 / API / Playwright 响应拦截</td>
+              <td>企业级独立 crawler、URL 归一、JD 完整性、证据化 AI 评分</td>
+              <td><span class="grade grade-b">B</span></td>
+              <td>国内来源重要参考；不能整包搬，必须逐个核验公开性和条款。</td>
+            </tr>
+            <tr>
+              <td><strong>Bynlk/JobHunter</strong><br><span>MIT · 2026-05-07</span></td>
+              <td>实习僧、国家平台、12 家企业 JSON API</td>
+              <td>字段清单、筛选参数、部分企业 API 线索</td>
+              <td><span class="grade grade-d">D</span></td>
+              <td>README 自承官网爬虫基本失效，并使用 playwright-stealth；不建议作为生产采集基础。</td>
+            </tr>
+            <tr>
+              <td><strong>tenltrist/job-hunt</strong><br><span>MIT · 2026-09-14</span></td>
+              <td>实习僧 HTML + DuckDuckGo</td>
+              <td>来源失败显式报告、403/验证页处理、日期语义测试</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>验证记录明确实习僧字体编码不可可靠提取；适合借鉴错误处理，不适合作为岗位主源。</td>
+            </tr>
+            <tr>
+              <td><strong>udaninn/career-page-job-monitor</strong><br><span>无 License · 2026-08-30</span></td>
+              <td>6 ATS 官方公开板块 API</td>
+              <td>delta snapshot、globalId、关闭状态</td>
+              <td><span class="grade grade-d">D</span></td>
+              <td>无许可证，不能复用代码；只能借鉴数据契约和变化检测设计。</td>
+            </tr>
+            <tr>
+              <td><strong>ctriolab/ats-jobs</strong><br><span>MIT · 2026-10-04</span></td>
+              <td>Greenhouse / Lever / Ashby</td>
+              <td>零依赖 Node 适配器、扁平字段</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>逻辑清楚但无测试；StudyForge 为 Python，只适合作字段对照。</td>
+            </tr>
+            <tr>
+              <td><strong>jobspipe/ats-job-apis</strong><br><span>MIT · 2026-11-02</span></td>
+              <td>8 ATS 官方 API 文档 + 探测脚本</td>
+              <td>端点、分页/空结果/Workday POST 陷阱</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>它是接口小抄，不是爬虫系统；适合验收时核对官方端点。</td>
+            </tr>
+            <tr>
+              <td><strong>nturl/openapply</strong><br><span>MIT · 2026-11-11</span></td>
+              <td>7 ATS、远程 feed、HN</td>
+              <td>16-way pool、FTS5、关闭缺失岗位、Workday 限速、审核工作台</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>TypeScript 且包含自动填表；岗位采集思路可借鉴，整包不适合 StudyForge。</td>
+            </tr>
+            <tr>
+              <td><strong>Mahmoud-Eltabakh/jobot</strong><br><span>MIT · 2026-10-28</span></td>
+              <td>JobSpy、LinkedIn、StepStone</td>
+              <td>FastAPI + HTMX UI、SQLite 队列、评分滑块</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>UI 与现有栈接近，但 Chroma/Ollama/Playwright 依赖过重，LinkedIn 采集有条款风险。</td>
+            </tr>
+            <tr>
+              <td><strong>Shailendra53/job-finder</strong><br><span>MIT · 2026-05-14</span></td>
+              <td>多远程源 + LinkedIn/Indeed 等</td>
+              <td>简单筛选工作台、pipeline 状态思路</td>
+              <td><span class="grade grade-d">D</span></td>
+              <td>缺少测试证据，来源依赖面风险较高，只作界面草图参考。</td>
+            </tr>
+            <tr>
+              <td><strong>GetAnything-1/ats-jobs-scraper</strong><br><span>MIT · 2026-07-10</span></td>
+              <td>5 ATS，Apify Actor</td>
+              <td>Workday endpoint、扁平输出字段</td>
+              <td><span class="grade grade-d">D</span></td>
+              <td>依赖 Apify/curl_cffi，代码小且无测试；可由自建 adapter 覆盖。</td>
+            </tr>
+            <tr>
+              <td><strong>XploY04/jobs.ai</strong><br><span>MIT · 2026-04-27</span></td>
+              <td>JSearch/Adzuna/RemoteOK/ATS</td>
+              <td>FastAPI 路由、normalizer 的映射表</td>
+              <td><span class="grade grade-d">D</span></td>
+              <td>MongoDB/Postgres 文档打架，又依赖 Redis/Pinecone/Gemini，成本和复杂度不适合本项目。</td>
+            </tr>
+            <tr>
+              <td><strong>strelov1/freehire</strong><br><span>MIT · 2026-12-01</span></td>
+              <td>168 ATS + 97 Telegram + 直连 feed</td>
+              <td>前端视觉、分类筛选、去重/搜索产品思路</td>
+              <td><span class="grade grade-c">C</span></td>
+              <td>高质量大型系统，但 Go/Svelte/Postgres/Meilisearch/Redis/S3 全套不应为实习模块引入。</td>
+            </tr>
+            <tr>
+              <td><strong>tomxin7/jiandan_job</strong><br><span>无 License · 2019-06-29</span></td>
+              <td>高校招聘网页爬虫</td>
+              <td>旧版高校站点 selector 思路</td>
+              <td><span class="grade grade-d">D</span></td>
+              <td>近七年未更新且无许可证，不建议使用。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="collector-side">
+        <article class="recommend-card primary">
+          <h3>建议组合</h3>
+          <p><strong>官方接口层：</strong>自建 Python Adapter，参考 `ats-scrapers`。</p>
+          <p><strong>生命周期：</strong>参考 `job-boards` 的 SQLite 增量与关闭规则。</p>
+          <p><strong>去重：</strong>吸收 Openings 的确定性强/弱证据组合。</p>
+          <p><strong>国内企业：</strong>从 `career-agent` 逐家移植，先启用公开、可测来源。</p>
+        </article>
+        <article class="recommend-card">
+          <h3>首期官方源</h3>
+          <span class="source-chip ok">Greenhouse</span>
+          <span class="source-chip ok">Lever</span>
+          <span class="source-chip ok">Ashby</span>
+          <span class="source-chip ok">Workable</span>
+          <span class="source-chip ok">SmartRecruiters</span>
+          <span class="source-chip warn">Workday · 独立限速</span>
+        </article>
+        <article class="recommend-card">
+          <h3>首期国内策略</h3>
+          <span class="source-chip ok">企业官网公开 JSON</span>
+          <span class="source-chip warn">公开 HTML · 先探测</span>
+          <span class="source-chip off">字体混淆 · 不硬解</span>
+          <span class="source-chip off">登录/验证码 · 不绕过</span>
+          <p>平台没有可稳定访问的公开页时，保留官方搜索深链，并明确显示“未同步”。</p>
+        </article>
+        <article class="recommend-card">
+          <h3>不建议整体引入</h3>
+          <ul>
+            <li>freehire：基础设施过重。</li>
+            <li>StillOpen：Django/React 整站替换成本高。</li>
+            <li>JobHunter：反检测采集不适合长期运行。</li>
+            <li>jobs.ai：多数据库与云 AI 依赖过重。</li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

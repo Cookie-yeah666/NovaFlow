@@ -1,0 +1,203 @@
+# StudyForge Desktop 0.1.0 Safe Beta Report
+
+日期：2026-11-30
+
+## A. 根因
+
+旧安装包不是当前源码的构建结果：
+
+- 旧包构建于 `2026-11-27 21:48:33`。
+- 构建时包内 `app.js` 为 400710 字节，当前源码为 478720 字节。
+- 旧包没有 `static/portal/`，但包含了旧版应用和旧 Runtime。
+- `target/release` 被继续复用，没有在打包后验证发布资源来自当前源码。
+
+开发数据库和密钥进入安装包的原因：
+
+- `build_runtime.ps1` 把 Runtime 放在共享的
+  `desktop/src-tauri/resources/runtime` 目录。
+- 旧构建流程曾从该 Runtime 目录启动应用，默认将数据初始化到
+  `resources/runtime/studyforge_data`。
+- Tauri 旧配置使用 `resources/runtime/**/*`，把当时 Runtime 目录中的
+  `studyforge_data`、全部数据库和 `secrets/master.json` 一起打入安装包。
+- 构建流程没有在最终 NSIS 包生成后执行解包审计。
+
+## B. 修复内容
+
+### 构建与资源白名单
+
+- `tauri.conf.json` 不再打包整个 Runtime 目录。
+- Runtime 只允许 Python 运行时、依赖、当前 `app/`、当前 `static/` 和
+  Runtime manifest。
+- 新增 `prepare_release_runtime.py`，按白名单复制应用资源。
+- 禁止目录名、SQLite 文件头、数据库/WAL/SHM、密钥、缓存和开发绝对路径进入发布资源。
+- 新增 `build_secure_candidate.py`，始终在
+  `artifacts/desktop-secure-build-*` 创建新的干净构建目录。
+- 新构建不会覆盖旧安装包或旧 `target/release`。
+- 新增 `audit_installer.py`，使用 7-Zip 解包最终安装包并审计路径、文件类型、
+  SQLite 文件头、密钥文件、开发凭据、源码绝对路径和 app/static 哈希。
+
+### 首次运行与账号
+
+- 删除源码中的固定本地演示密码逻辑。
+- Desktop 安装包不创建固定账号。
+- 首次启动显示“创建本机学习账号”，由当前 Windows 用户自行创建账号。
+- 只有显式设置三个 `STUDYFORGE_LOCAL_DEMO_*` 开发环境变量时，开发服务器才会创建演示账号。
+- Desktop 启动 Runtime 时会移除这三个环境变量作为额外保护。
+
+### 用户数据和密钥
+
+- Runtime 数据目录可显式隔离，测试使用独立目录。
+- WebView 数据目录固定在用户数据目录下的 `webview/`。
+- 数据库、WAL/SHM、用户工作区和 `secrets/master.json` 只在首次运行后的用户目录生成。
+- 安装包本身不包含数据库、密钥、用户 Token、Cookie 或测试账号。
+
+## C. 最终安全候选包
+
+最终候选目录：
+
+```text
+D:\Qoder\studyforge\release\studyforge-0.1.0-beta.1-20261130-004434
+```
+
+NSIS 安装包：
+
+```text
+StudyForge_0.1.0-beta.1_x64-setup.exe
+```
+
+- 文件大小：`226087620` 字节，约 `215.60 MiB`
+- 构建时间：`2026-11-30 00:27:47`
+- SHA-256：`d85b2f64f65cb29f5e7776c83228b590259c6bc2c02ed5445240b3215e8b2dba`
+- Git 分支：`codex/studyforge-learning-fusion`
+- Git commit：`d0617ed73562bdedc276d9219ccc470dea7fc16b`
+- 工作区：存在未提交修改，manifest 标记 `dirty=true`
+- 签名：未使用 Authenticode 正式签名
+
+MSI：
+
+- 文件大小：`333351711` 字节
+- SHA-256：`a24579da5e281e41913f64f7012cecdaac9a5d2f30499b48726818abc2d87885`
+
+## D. 安装包安全审计
+
+最终审计结果：`PASS`
+
+- 运行时根目录：`resources/runtime`
+- Runtime 内 app/static 文件：`243`
+- 与 Runtime manifest 匹配：`243/243`
+- 缺失文件：`0`
+- 多出文件：`0`
+- 哈希不一致：`0`
+- SQLite 数据库：`0`
+- WAL / SHM：`0`
+- `studyforge_data`：`0`
+- `master.json`：`0`
+- Token / Cookie 文件：`0`
+- 开发账号密码：`0`
+- 开发人员绝对路径：`0`
+- 无法解释的 Runtime 根资源：`0`
+
+新版 `app.js`、`static/portal/index.html` 的哈希与当前源码一致。
+
+## E. 安装验收
+
+测试环境：当前 Windows 用户，使用独立安装目录、独立 Runtime 数据和独立 WebView 目录。
+
+| 项目 | 结果 |
+| --- | --- |
+| NSIS 静默安装 | PASS |
+| Desktop 启动 | PASS |
+| WebView 加载当前资源 | PASS |
+| 首次运行创建本机账号 | PASS |
+| 首次界面没有预置账号和密码 | PASS |
+| 安装前后包内无数据库/密钥 | PASS |
+| 数据写入独立目录 | PASS |
+| 覆盖安装 | PASS |
+| 覆盖安装后任务保留 | PASS |
+| 卸载程序 | PASS |
+| 卸载后用户数据保留 | PASS |
+
+卸载后程序可执行文件已移除，测试目录中保留了空的安装目录以及独立的用户数据。
+
+当前环境不是管理员，也无法创建新的 Windows 本地用户或虚拟机。因此：
+
+- 当前用户下的隔离安装：PASS
+- 全新 Windows 用户或全新虚拟机安装：NOT_TESTED
+- Authenticode 签名安装：BLOCKED
+
+## F. 功能验收
+
+| 功能 | 状态 | 证据或限制 |
+| --- | --- | --- |
+| 启动与退出 | PASS | 实际启动 Tauri + 内置 Runtime |
+| 首次初始化 | PASS | 独立目录生成数据库和用户密钥 |
+| 本机账号创建 | PASS | 首次界面创建独立账号 |
+| 登录状态 | PASS | 服务 API 登录和保留会话验证 |
+| Today | PASS | 页面加载 |
+| 任务 | PASS | 创建、覆盖安装后持久化 |
+| 日历 | PASS | 页面加载 |
+| 专注 | NOT_TESTED | 本轮未执行计时流程 |
+| 错题 | PASS | 页面加载；未上传真实图片题目 |
+| 资料 | PASS | Markdown 资料导入 |
+| 文献 | PASS | 页面加载；未导入真实论文 PDF |
+| AI 对话 | PASS_WITH_CONFIGURATION | 页面加载；未配置真实模型 API Key |
+| Agent 工作区 | PASS | 创建 workspace，写入并读回文件 |
+| Agent 本地终端 | PASS | 真实执行 `python -V`，返回 Python 3.12.10 |
+| Docker 沙箱隔离 | BLOCKED | 当前机器无 Docker，不能宣称通过 |
+| Science | PASS_WITH_CONFIGURATION | 创建科研项目；未执行完整数据计算 |
+| Growth | PASS | Dashboard 实际返回 |
+| 本地文件 | PASS | Agent workspace 文件写入和读取 |
+| 数据持久化 | PASS | 覆盖升级后任务仍存在 |
+| 用户数据隔离 | PASS | 安装目录与用户数据目录分离 |
+
+已知预期 HTTP 404：
+
+- `/api/v1/auth/capabilities` 在 Desktop Cloud Auth 关闭时返回 404。
+- Auth 客户端将其识别为“本地模式”，不会阻断工作台。
+- 页面运行错误和控制台错误均为 0。
+
+## 自动测试结果
+
+- Python 全量回归：`471 passed, 1 skipped, 3 warnings`
+- Rust/Tauri 定向测试：`2 passed`
+- 安装包解包安全审计：`PASS`
+- Node.js 语法检查：`PASS`
+- Python compileall：`PASS`
+- PowerShell 脚本解析：`PASS`
+- `git diff --check`：`PASS`
+- 无 Git commit
+
+全量测试唯一 skip 是当前 Windows 会话不能创建符号链接；
+已有的路径大小写和 `..` 越界测试仍正常执行。
+
+## G. 最终状态
+
+```text
+SAFE_CANDIDATE
+```
+
+含义：
+
+- 当前安装包来自当前工作区源码。
+- 安装包资源审计通过。
+- 未发现数据库、密钥或开发凭据。
+- 实际安装、首次初始化、登录、持久化、覆盖升级、卸载保留数据均通过。
+- 尚不能标记为 READY_FOR_LIMITED_TEST，因为还缺少全新 Windows 用户/虚拟机和 Authenticode 签名验收。
+
+## 证据
+
+- `release/studyforge-0.1.0-beta.1-20261130-004434/release-manifest.json`
+- `release/studyforge-0.1.0-beta.1-20261130-004434/installer-audit.json`
+- `release/studyforge-0.1.0-beta.1-20261130-004434/SHA256SUMS.txt`
+- `artifacts/desktop-final-smoke10-20261130/evidence/first-run.png`
+- `artifacts/desktop-final-smoke10-20261130/evidence/authenticated.png`
+- `artifacts/desktop-final-smoke10-20261130/evidence/install-smoke.json`
+
+## 仍需人工验收
+
+1. 在全新 Windows 本地用户或干净虚拟机中安装并启动。
+2. 确认该用户只能看到自己的 AppData 数据。
+3. 配置测试模型 Key，验证普通 AI 对话和文献分析。
+4. 在安装 Docker 的干净机器上验证 Agent 容器隔离。
+5. 使用真实样本文献、图片题目和 Science 数据执行完整业务流程。
+6. 获取正式代码签名证书并重新签名安装包。

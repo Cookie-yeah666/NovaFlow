@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/utility.css?v=20261201-2">
+  <title>更新日志 · NovaFlow</title>
+</head>
+<body class="utility-page changelog-page">
+  <header class="utility-nav">
+    <a class="utility-brand" href="/">
+      <img class="utility-brand-icon" src="/static/favicon.svg" alt="">
+      <span><b>NovaFlow</b><small>创新集成学习空间</small></span>
+    </a>
+    <nav aria-label="次级导航">
+      <a href="/">官网首页</a>
+      <a class="is-current" href="/changelog">更新日志</a>
+    </nav>
+  </header>
+
+  <main class="changelog-main">
+    <section class="changelog-hero">
+      <p class="utility-kicker">Changelog</p>
+      <h1>产品更新日志</h1>
+      <p class="utility-lead">按日期查看 NovaFlow 已经完成的开发内容。这里只记录进入当前代码的功能，不把规划中的能力写成已经上线。</p>
+    </section>
+
+    <section class="changelog-shell" aria-labelledby="changelog-list-title">
+      <div class="changelog-toolbar">
+        <label class="changelog-search">
+          <span>搜索更新</span>
+          <input id="changelog-search" type="search" placeholder="输入功能、页面或关键词" autocomplete="off">
+        </label>
+        <label class="changelog-date-filter">
+          <span>日期</span>
+          <select id="changelog-date">
+            <option value="">全部日期</option>
+            <option value="2026-11-30">2026-11-30</option>
+            <option value="2026-11-29">2026-11-29</option>
+            <option value="2026-11-28">2026-11-28</option>
+            <option value="2026-11-27">2026-11-27</option>
+            <option value="2026-11-26">2026-11-26</option>
+            <option value="2026-11-25">2026-11-25</option>
+            <option value="2026-11-24">2026-11-24</option>
+          </select>
+        </label>
+        <p id="changelog-count">共 7 天更新</p>
+      </div>
+
+      <div class="changelog-scroll" data-log-scroll>
+        <h2 class="sr-only" id="changelog-list-title">更新记录</h2>
+        <details class="changelog-entry" data-log-entry data-date="2026-11-30" open>
+          <summary>
+            <time datetime="2026-11-30">11月30日</time>
+            <div><b>邀请制内测与官网体验重构</b><span>账号入口、七项功能导航、真实产品截图与公开页面统一。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>新增邀请码注册、邀请码管理和手机验证暂缓开关，保留验证码基础设施。</li>
+            <li>官网改为 NovaFlow 产品优先的首屏，并补齐今天、AI、日历、资料、练习、文献和成长档案入口。</li>
+            <li>Web 与 Desktop 改为真实产品截图切换，统一页面深色背景、圆角和导航层级。</li>
+            <li>新增项目支持页面与微信赞赏码入口。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-11-29">
+          <summary>
+            <time datetime="2026-11-29">11月29日</time>
+            <div><b>三人成果融合与公开门户</b><span>学习、文献、科研、成长档案和 Coding Agent 进入同一产品结构。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>整合三人学习工作区、文献研究和学习成长模块，建立统一导航与数据归属。</li>
+            <li>上线公开官网、登录注册页面、Desktop 下载状态与站点视觉升级。</li>
+            <li>完善账号注册、邀请制内测和认证安全测试。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-11-28">
+          <summary>
+            <time datetime="2026-11-28">11月28日</time>
+            <div><b>产品界面与成长档案迭代</b><span>统一工作台密度、响应式布局和成长证据展示。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>优化今日工作台、日历、练习和移动端布局，减少固定尺寸导致的溢出。</li>
+            <li>完善成长趋势、目标、阶段报告、作品集和成就系统。</li>
+            <li>补充桌面端数据保护、发布检查与运行时边界。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-11-27">
+          <summary>
+            <time datetime="2026-11-27">11月27日</time>
+            <div><b>Web / Desktop 与 Coding Agent</b><span>本地工作区、工具执行、Diff、终端验证和快照回滚进入桌面端。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>建立 Web 与 Desktop 能力边界，本地文件与命令默认在桌面端处理。</li>
+            <li>Coding Agent 支持任务计划、工具调用、终端结果、Diff 和回滚。</li>
+            <li>科研工作台补充分析口径、运行、图表和报告流程。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-11-26">
+          <summary>
+            <time datetime="2026-11-26">11月26日</time>
+            <div><b>练习、课表与学习记录</b><span>错题本、题库、考试、课程时间与成长档案形成完整学习记录。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>新增错题本、训练题库、单题和多题导入、练习作答与回收站。</li>
+            <li>课程表支持多时段、单双周、学期周次和智能导入。</li>
+            <li>新增个人工作区、成长概览、考试安排和模型配置。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-11-25">
+          <summary>
+            <time datetime="2026-11-25">11月25日</time>
+            <div><b>学习工作台基础版本</b><span>资料阅读、带依据问答、练习和专注学习进入首版工作台。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>完成智能学习工作台的整体交互与视觉基线。</li>
+            <li>支持资料阅读、原文引用、AI 问答、练习和专注计时。</li>
+            <li>补充完整使用说明和演示指南。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-11-24">
+          <summary>
+            <time datetime="2026-11-24">11月24日</time>
+            <div><b>产品方向与原型验证</b><span>完成学习、资料、练习与科研能力的竞品分析和技术路线。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>确定 NovaFlow 的学习与研究工作空间方向。</li>
+            <li>验证资料管理、练习记录、AI 助手和科研工具的技术可行性。</li>
+            <li>建立最小可运行原型与后续模块分工。</li>
+          </ul>
+        </details>
+
+        <p class="changelog-empty" id="changelog-empty" hidden>没有匹配的更新记录。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/portal/changelog.js?v=20261130-3" defer></script>
+</body>
+</html>

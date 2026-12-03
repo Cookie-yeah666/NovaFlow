@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="NovaFlow 网页版静态演示：点击左侧导航，查看对应页面的真实界面截图。">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/utility.css?v=20261201-2">
+  <title>静态演示 · NovaFlow</title>
+  <style>
+    .demo-page { min-height: 100vh; display: flex; flex-direction: column; }
+    .demo-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid var(--line); background: rgba(5, 8, 15, .86); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); }
+    .demo-topbar .demo-title { font-family: var(--display); font-size: 15px; letter-spacing: .04em; }
+    .demo-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid rgba(121, 229, 196, .4); border-radius: 999px; color: var(--mint); font-size: 12px; letter-spacing: .08em; }
+    .demo-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+    .demo-topbar nav { margin-left: auto; display: flex; gap: 18px; font-size: 13px; }
+    .demo-topbar nav a { color: var(--muted); }
+    .demo-topbar nav a:hover { color: var(--paper); }
+    .demo-hint { padding: 18px clamp(16px, 4vw, 40px) 0; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 90ch; }
+    .demo-hint strong { color: var(--paper); }
+    .demo-main { flex: 1; display: flex; justify-content: center; padding: 22px clamp(12px, 4vw, 40px) 56px; }
+    .demo-stage-wrap { width: min(100%, 1600px); overflow-x: auto; }
+    .demo-stage { position: relative; width: 100%; min-width: 900px; aspect-ratio: 1600 / 1000; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: #0a141f; box-shadow: 0 34px 90px rgba(0, 0, 0, .45); }
+    .demo-stage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .demo-hotspot { position: absolute; left: 1.125%; width: 11.125%; height: 4.4%; border: 0; padding: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: background .18s ease, box-shadow .18s ease; }
+    .demo-hotspot:hover, .demo-hotspot:focus-visible { background: rgba(121, 229, 196, .16); box-shadow: inset 0 0 0 1.5px rgba(121, 229, 196, .75); outline: none; }
+    .demo-hotspot[aria-current="page"] { box-shadow: inset 0 0 0 1.5px rgba(121, 229, 196, .55); }
+    .demo-hotspot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .demo-foot { padding: 0 clamp(16px, 4vw, 40px) 48px; display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 720px) { .demo-hint { font-size: 13px; } .demo-topbar nav { margin-left: 0; } }
+  </style>
+</head>
+<body class="utility-page demo-page">
+  <header class="demo-topbar">
+    <span class="demo-badge">静态演示</span>
+    <span class="demo-title">NovaFlow 网页版 · 点击左侧导航切换页面</span>
+    <nav>
+      <a href="/tour">界面概览</a>
+      <a href="/download">桌面端</a>
+      <a href="/">官网首页</a>
+    </nav>
+  </header>
+  <p class="demo-hint"><strong>试着点一下左边的导航</strong>（今天、AI 对话、计划日历、资料知识库、练习与错题、文献研究、成长档案），右侧会切换到对应的真实界面截图。这是冻结的静态画面，不能输入或修改；完整可交互版本请下载桌面端或在本地启动网页版。</p>
+  <main class="demo-main">
+    <div class="demo-stage-wrap">
+      <div class="demo-stage" id="demo-stage">
+        <img id="demo-shot" src="/static/portal/assets/preview/today.webp" alt="NovaFlow 今日工作台界面" width="1600" height="1000">
+        <button class="demo-hotspot" type="button" data-shot="today" style="top: 14.1%" aria-current="page"><span>今天</span></button>
+        <button class="demo-hotspot" type="button" data-shot="ai-chat" style="top: 19.0%"><span>AI 对话</span></button>
+        <button class="demo-hotspot" type="button" data-shot="calendar" style="top: 23.9%"><span>计划日历</span></button>
+        <button class="demo-hotspot" type="button" data-shot="knowledge" style="top: 28.8%"><span>资料知识库</span></button>
+        <button class="demo-hotspot" type="button" data-shot="practice-bank" style="top: 33.7%"><span>练习与错题</span></button>
+        <button class="demo-hotspot" type="button" data-shot="literature" style="top: 38.6%"><span>文献研究</span></button>
+        <button class="demo-hotspot" type="button" data-shot="career" style="top: 43.5%"><span>成长档案</span></button>
+      </div>
+    </div>
+  </main>
+  <div class="demo-foot">
+    <a class="utility-button is-primary" href="/tour">逐页浏览全部截图</a>
+    <a class="utility-button" href="/download">下载 Windows 桌面端</a>
+  </div>
+  <footer class="utility-footer">© 2026 NovaFlow · 静态演示，界面截图随版本更新</footer>
+  <script>
+    (function () {
+      var shot = document.getElementById("demo-shot");
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".demo-hotspot"));
+      var alts = {
+        "today": "NovaFlow 今日工作台界面",
+        "ai-chat": "NovaFlow AI 对话界面",
+        "calendar": "NovaFlow 计划日历界面",
+        "knowledge": "NovaFlow 资料知识库界面",
+        "practice-bank": "NovaFlow 题库界面",
+        "literature": "NovaFlow 文献研究界面",
+        "career": "NovaFlow 成长档案界面"
+      };
+      var aliases = { "practice": "practice-bank", "practice-bank": "practice-bank" };
+      var requestSeq = 0;
+
+      function activate(button) {
+        if (!button) {
+          return;
+        }
+        var name = button.getAttribute("data-shot");
+        buttons.forEach(function (other) {
+          if (other === button) {
+            other.setAttribute("aria-current", "page");
+          } else {
+            other.removeAttribute("aria-current");
+          }
+        });
+        var url = "/static/portal/assets/preview/" + name + ".webp";
+        if (shot.getAttribute("src") === url) {
+          return;
+        }
+        var ticket = ++requestSeq;
+        var preload = new Image();
+        var apply = function () {
+          if (ticket !== requestSeq) {
+            return;
+          }
+          shot.src = url;
+          shot.alt = alts[name] || "NovaFlow 界面";
+        };
+        preload.src = url;
+        if (preload.decode) {
+          preload.decode().then(apply, apply);
+        } else {
+          preload.onload = apply;
+          preload.onerror = apply;
+        }
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          activate(button);
+        });
+      });
+
+      function fromHash() {
+        var wanted = (location.hash || "").replace(/^#\/?/, "");
+        wanted = aliases[wanted] || wanted;
+        var match = buttons.filter(function (button) {
+          return button.getAttribute("data-shot") === wanted;
+        })[0];
+        if (match) {
+          activate(match);
+        }
+      }
+
+      fromHash();
+      window.addEventListener("hashchange", fromHash);
+    })();
+  </script>
+</body>
+</html>

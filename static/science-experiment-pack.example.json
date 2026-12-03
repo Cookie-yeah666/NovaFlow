@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "slug": "young-double-slit",
+  "title": "杨氏双缝干涉",
+  "aliases": ["双缝干涉", "杨氏实验"],
+  "category": "光学实验",
+  "discipline": "大学物理",
+  "summary": "通过干涉条纹间距测量光的波长。",
+  "principles_markdown": "## 条纹间距\n\n双缝干涉条纹间距满足 $\\Delta x=\\lambda L/d$。",
+  "formulas": [
+    {
+      "label": "条纹间距",
+      "latex": "\\Delta x=\\lambda L/d",
+      "variables": {"Δx": "相邻亮纹间距", "λ": "波长", "L": "屏距", "d": "双缝间距"}
+    }
+  ],
+  "diagrams": [],
+  "discussion": [
+    {
+      "question": "为什么测量多条亮纹的总间距？",
+      "answer": "总距离除以间隔数可降低单点定位误差。"
+    }
+  ],
+  "keywords": ["双缝", "干涉", "波长", "光学"],
+  "data_requirements": ["亮纹位置", "双缝间距", "屏距"],
+  "safety_notes": ["避免激光直射眼睛。"],
+  "source_meta": {"code": "0201001", "course": "大学物理实验"}
+}

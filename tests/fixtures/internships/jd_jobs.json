@@ -1,0 +1,22 @@
+{
+  "body": {
+    "items": [
+      {
+        "publishId": "jd-intern-1",
+        "positionName": "算法实习生",
+        "workContent": "<p>参与搜索排序算法研发</p>",
+        "qualification": "<p>熟悉 Python 和机器学习基础</p>",
+        "requirementVoList": [
+          {
+            "workCity": "北京"
+          },
+          {
+            "workCity": "上海"
+          }
+        ],
+        "publishTime": 1764547200000
+      }
+    ],
+    "totalNumber": 1
+  }
+}

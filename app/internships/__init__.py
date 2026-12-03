@@ -1,0 +1,2 @@
+"""Isolated internship discovery domain."""
+

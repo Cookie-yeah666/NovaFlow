@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/utility.css?v=20261201-2">
+  <title>Desktop 下载 · NovaFlow</title>
+</head>
+<body class="utility-page download-page">
+  <header class="utility-nav">
+    <a class="utility-brand" href="/">
+      <img class="utility-brand-icon" src="/static/favicon.svg" alt="">
+      <span><b>NovaFlow</b><small>创新集成学习空间</small></span>
+    </a>
+    <nav aria-label="次级导航">
+      <a href="/">官网首页</a>
+      <a href="/changelog">更新日志</a>
+    </nav>
+  </header>
+
+  <main class="utility-main">
+    <section class="utility-hero">
+      <p class="utility-kicker">NovaFlow Desktop</p>
+      <h1>在本地完成文件与执行任务。</h1>
+      <p class="utility-lead">桌面端面向本地文件、工作区与执行任务，支持文件处理、Coding Agent、终端和项目快照。网页端适合随时查看任务、资料和练习记录；需要处理本地文件时，再进入 Desktop。</p>
+    </section>
+
+    <section class="release-panel" id="release-panel" data-release-endpoint="/api/v1/desktop/releases" data-state="loading">
+      <div class="release-head">
+        <div>
+          <span class="utility-kicker">Official release channel</span>
+          <h2>正在读取官方发布状态</h2>
+          <p>页面只展示发布清单中真实存在的产物，不生成推测下载地址。</p>
+        </div>
+        <span class="release-status">检查中</span>
+      </div>
+    </section>
+
+    <section class="utility-section">
+      <header>
+        <span class="utility-kicker">Desktop capabilities</span>
+        <h2>本地能力与运行边界</h2>
+      </header>
+      <div class="info-grid">
+        <article class="info-card">
+          <span>本地文件</span>
+          <h3>授权范围内的文件与工作区</h3>
+          <p>Desktop 可以读取用户选择的工作区、修改文件，并通过 Diff 展示改动结果。</p>
+        </article>
+        <article class="info-card">
+          <span>Agent 执行</span>
+          <h3>工具、命令与结果可查看</h3>
+          <p>执行计划、工具调用、终端输出和测试结果都在任务过程中保留。</p>
+        </article>
+        <article class="info-card">
+          <span>数据安全</span>
+          <h3>安装包必须来自可验证发布</h3>
+          <p>只有发布清单存在且签名、哈希校验通过时，页面才开放真实下载入口。</p>
+        </article>
+        <article class="info-card">
+          <span>了解项目</span>
+          <h3>官网与更新记录</h3>
+          <p><a href="/">查看产品首页</a>，或通过 <a href="/changelog">更新日志</a> 了解当前已实现的能力。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="utility-footer">© 2026 NovaFlow · Desktop 能力以当前版本和发布清单为准</footer>
+  <script src="/static/portal/download.js?v=20261130-3" defer></script>
+</body>
+</html>

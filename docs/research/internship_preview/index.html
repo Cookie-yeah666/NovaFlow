@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyForge 计算机实习模块三套前端方向对比预览">
+  <title>StudyForge 实习机会 · 前端方向对比</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <header class="study-bar">
+    <div class="study-id">
+      <span class="study-mark" aria-hidden="true">SF</span>
+      <div>
+        <strong>实习机会前端调研</strong>
+        <span>独立预览，不接入 StudyForge 业务</span>
+      </div>
+    </div>
+    <div class="scheme-switch" role="tablist" aria-label="前端方案">
+      <button type="button" role="tab" data-scheme="a" aria-selected="true">
+        <b>A</b><span>清晰实用</span>
+      </button>
+      <button type="button" role="tab" data-scheme="b" aria-selected="false">
+        <b>B</b><span>产品感</span>
+      </button>
+      <button type="button" role="tab" data-scheme="c" aria-selected="false">
+        <b>C</b><span>低成本接入</span>
+      </button>
+    </div>
+    <div class="sample-badge">设计示例数据</div>
+  </header>
+
+  <main id="preview-root" aria-live="polite"></main>
+  <div id="detail-root"></div>
+
+  <script src="./preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[Unit]
+Description=NovaFlow Cloud Control Plane
+After=network.target
+
+[Service]
+Type=simple
+User=studyforge
+WorkingDirectory=/srv/studyforge
+Environment=STUDYFORGE_RUNTIME_ROLE=cloud
+Environment=STUDYFORGE_ENVIRONMENT=production
+Environment=STUDYFORGE_DATA_DIR=/var/lib/studyforge
+ExecStart=/srv/studyforge/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8100 --workers 1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/studyforge
+
+[Install]
+WantedBy=multi-user.target

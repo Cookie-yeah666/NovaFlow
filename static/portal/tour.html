@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="NovaFlow 网页版真实界面预览：工作台、AI 对话、计划日历、资料知识库、题库与练习、文献研究、成长档案。">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/portal/utility.css?v=20261201-2">
+  <title>界面预览 · NovaFlow</title>
+  <style>
+    .tour-page .utility-main > h1 { font-size: clamp(26px, 4vw, 52px); letter-spacing: 0; white-space: nowrap; }
+    .tour-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 0; }
+    .tour-jump a { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 13px; letter-spacing: .02em; }
+    .tour-jump a:hover { color: var(--paper); border-color: rgba(121, 229, 196, .5); }
+    .tour-list { display: grid; gap: 64px; margin-top: 56px; }
+    .tour-item { scroll-margin-top: 110px; }
+    .tour-item-head { display: flex; align-items: baseline; gap: 16px; }
+    .tour-index { font-family: var(--display); font-size: 13px; letter-spacing: .18em; color: var(--mint); }
+    .tour-item h2 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: 0; }
+    .tour-desc { margin: 10px 0 18px; color: var(--muted); line-height: 1.75; max-width: 72ch; }
+    .tour-frame { border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; background: #0a141f; box-shadow: 0 30px 80px rgba(0, 0, 0, .38); }
+    .tour-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: rgba(255, 255, 255, .035); border-bottom: 1px solid var(--line); }
+    .tour-dot { width: 10px; height: 10px; border-radius: 50%; background: #e0605e; display: inline-block; }
+    .tour-dot:nth-child(2) { background: #e2b04a; }
+    .tour-dot:nth-child(3) { background: #57ba6f; }
+    .tour-url { margin-left: 10px; font-size: 12px; color: var(--muted-2); }
+    .tour-frame img { display: block; width: 100%; height: auto; }
+    .tour-note { margin-top: 64px; padding: 26px 28px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .03); color: var(--muted); line-height: 1.75; }
+    .tour-note strong { color: var(--paper); }
+    @media (max-width: 720px) { .tour-list { gap: 44px; margin-top: 40px; } }
+  </style>
+</head>
+<body class="utility-page tour-page">
+  <header class="utility-nav">
+    <a class="utility-brand" href="/"><img class="utility-brand-icon" src="/static/favicon.svg" alt=""><span>NovaFlow</span></a>
+    <nav><a href="/">官网首页</a><a href="/tour">界面预览</a><a href="/app">网页版</a><a href="/download">桌面端</a><a href="/changelog">更新日志</a></nav>
+  </header>
+  <main class="utility-main">
+    <p class="utility-kicker">Interface Tour</p>
+    <h1>真实界面，一页看完。</h1>
+    <p class="utility-lead">以下截图全部来自运行中的 NovaFlow 网页版，使用演示账号（admin123）的真实数据。静态站点无法运行后端，登录、AI 对话与数据保存请在本地启动后体验。</p>
+    <div class="tour-jump">
+      <a href="#today">今日工作台</a>
+      <a href="#ai-chat">AI 对话</a>
+      <a href="#calendar">计划日历</a>
+      <a href="#knowledge">资料知识库</a>
+      <a href="#practice-bank">题库</a>
+      <a href="#practice">练习作答</a>
+      <a href="#literature">文献研究</a>
+      <a href="#career">成长档案</a>
+    </div>
+    <div class="tour-list">
+      <section class="tour-item" id="today">
+        <div class="tour-item-head"><span class="tour-index">01</span><h2>今日工作台</h2></div>
+        <p class="tour-desc">专注计时、今日课程、待推进任务、错题本与资料续读汇聚在一屏，打开就知道今天该做什么。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/today</span></div>
+          <img src="/static/portal/assets/preview/today.webp" alt="NovaFlow 今日工作台界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="ai-chat">
+        <div class="tour-item-head"><span class="tour-index">02</span><h2>AI 对话</h2></div>
+        <p class="tour-desc">普通对话与 Coding Agent 分区管理；回答保留 Markdown、公式与可一键复制的代码块，历史对话自动保存。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/ai-chat</span></div>
+          <img src="/static/portal/assets/preview/ai-chat.webp" alt="NovaFlow AI 对话界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="calendar">
+        <div class="tour-item-head"><span class="tour-index">03</span><h2>计划日历</h2></div>
+        <p class="tour-desc">课程、作业任务、考试与校历统一到同一张月视图，考试倒计时与地点座位信息同屏可查。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/calendar</span></div>
+          <img src="/static/portal/assets/preview/calendar.webp" alt="NovaFlow 计划日历界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="knowledge">
+        <div class="tour-item-head"><span class="tour-index">04</span><h2>资料知识库</h2></div>
+        <p class="tour-desc">导入课程资料与讲义，边读边做高亮、批注和笔记；阅读进度、标注与原文一起保存。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/knowledge</span></div>
+          <img src="/static/portal/assets/preview/knowledge.webp" alt="NovaFlow 资料知识库界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="practice-bank">
+        <div class="tour-item-head"><span class="tour-index">05</span><h2>题库</h2></div>
+        <p class="tour-desc">按课程建立训练题库，统一查看题干、答案、解析与知识点，支持搜索、筛选和导出 PDF / DOCX。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/practice · 题库</span></div>
+          <img src="/static/portal/assets/preview/practice-bank.webp" alt="NovaFlow 题库界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="practice">
+        <div class="tour-item-head"><span class="tour-index">06</span><h2>练习作答</h2></div>
+        <p class="tour-desc">从训练题库或错题本选题作答，答对、答错都会留下记录，并按间隔进入下一次复习队列。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/practice · 练习</span></div>
+          <img src="/static/portal/assets/preview/practice.webp" alt="NovaFlow 练习作答界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="literature">
+        <div class="tour-item-head"><span class="tour-index">07</span><h2>文献研究</h2></div>
+        <p class="tour-desc">从检索到精读，再到文献库与可追溯的综述证据表；本地论文、元数据与阅读笔记集中管理。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/literature</span></div>
+          <img src="/static/portal/assets/preview/literature.webp" alt="NovaFlow 文献研究界面" loading="lazy">
+        </figure>
+      </section>
+      <section class="tour-item" id="career">
+        <div class="tour-item-head"><span class="tour-index">08</span><h2>成长档案</h2></div>
+        <p class="tour-desc">每个数字都来自真实的学习行为：完成的任务、练习题、阅读与专注记录，没有证据的内容不会被写成“已掌握”。</p>
+        <figure class="tour-frame">
+          <div class="tour-bar"><i class="tour-dot"></i><i class="tour-dot"></i><i class="tour-dot"></i><span class="tour-url">novaflow / app #/career</span></div>
+          <img src="/static/portal/assets/preview/career.webp" alt="NovaFlow 成长档案界面" loading="lazy">
+        </figure>
+      </section>
+    </div>
+    <div class="tour-note">
+      <p><strong>截图说明</strong>：界面来自当前版本的网页版，使用演示账号 admin123 的真实数据，未做后期修改（仅隐藏了“模型未连接”的临时提示）。AI 回答与数据依赖本地运行的后端，在线静态页面只用于展示界面。</p>
+    </div>
+    <div class="utility-actions">
+      <a class="utility-button is-primary" href="/download">下载 Windows 桌面端</a>
+      <a class="utility-button" href="/">返回官网首页</a>
+    </div>
+  </main>
+  <footer class="utility-footer">© 2026 NovaFlow · 界面截图随版本更新</footer>
+</body>
+</html>
