@@ -1,31 +1,111 @@
-# NovaFlow · 学研闭环 Copilot
+# NovaFlow
 
-2026 Qoder 高校创造力大赛 StudyHack 独立项目。面向大学生，把教材阅读、带依据问答、练习错题、日历任务、文献研究、实验数据和研究项目连成一条证据链。
+**v0.2.0** · 面向大学生的学研闭环 AI 工作空间
 
-> 三人成果融合版本：资料知识库来自 JYJ，文献研究来自 ZXY，学习工作区、Coding Agent、实验数据与成长档案来自 CYQ。融合说明见 [docs/team/TEAM_INTEGRATION_20261129.md](docs/team/TEAM_INTEGRATION_20261129.md)。
+NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献研究、实验数据、
+成长记录与桌面端 Agent 放在同一个工作空间中。它不是一组彼此割裂的 AI
+工具，而是让“提出问题、查找资料、完成练习、验证结论、沉淀成果”形成一条
+可以回查和继续推进的学习链路。
 
-## 启动
+![NovaFlow 今日工作台](static/portal/assets/today.webp)
+
+> 当前状态：`v0.2.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
+
+## 为什么是 NovaFlow
+
+日常学习的信息通常散落在日历、聊天记录、题库、PDF、浏览器收藏和实验文件
+里。NovaFlow 把这些零散记录绑定到同一账号和工作空间，让任务、资料、练习、
+证据与成长记录能够互相关联，而不是每换一个工具就重新开始。
+
+## 核心功能
+
+### 学习与计划
+
+- 今日工作台汇总任务、课程、考试、错题本和最近资料。
+- 月历、课程表、考试安排与复习计划共享结构化数据。
+- 支持课程冲突检查、连续课程合并、周次和节次配置。
+- 支持图片、文字和智能分析等方式导入题目与课程安排。
+
+### 资料、阅读与练习
+
+- 导入 PDF、DOCX、DOC、TXT、Markdown 和 HTML 学习资料。
+- 阅读器支持原页对照、批注、页内提问、公式与代码渲染。
+- 题库支持 CSV、JSON、XLSX、PDF、DOCX 和图片导入。
+- 单题导入可在图片识别与文字智能分析之间切换。
+- 错题记录、作答历史、复习计划和掌握度共同形成练习档案。
+
+### AI 对话与 Agent
+
+- 普通对话调用用户自行配置的模型，不混入 Agent 工具事件。
+- Coding Agent 支持文件读写、代码搜索、受控终端、测试、Diff 和快照回滚。
+- 支持任务计划、审批、暂停、恢复和执行事件回看。
+- 模型连接、默认模型和可用性测试集中在账号设置中管理。
+
+### 文献与科研
+
+- 支持文献检索、收藏、阅读、翻译、批注、笔记和证据矩阵。
+- 研究模块可整理材料来源、证据缺口和论文推荐。
+- 科研工作台提供实验库、模板中心、数据处理、绘图与报告流程。
+- 内置普朗克常数实验示例，并支持实验数据表、SVG 图示与结果导出。
+
+### 实习、成长与生活
+
+- 实习中心提供职位发现、匹配解释、收藏和来源健康状态。
+- 成长档案基于真实学习证据生成阶段回顾、目标与行动建议。
+- 生活工作区包含习惯打卡、锻炼、收支预算、心情日记和稍后读。
+- 数据按账号和功能模块隔离，不使用演示记录冒充真实学习数据。
+
+### Web 与 Desktop
+
+- Web 端适合轻量学习、资料整理和结构化数据管理。
+- Desktop 端承担 Coding Agent、本地文件、终端、科研计算和原始文件处理。
+- 桌面端使用 Tauri、Rust、WebView2 与内嵌 Python Runtime。
+- 云端默认不接收 PDF、DOCX、原始图片、Agent 工作区和 Science 原始文件。
+
+## 快速开始
+
+### 环境要求
+
+- Windows 10/11 x64
+- Python 3.12 或更高版本
+- 仅在开发和构建 Desktop 时需要 Node.js、Rust、Visual Studio C++ Build
+  Tools、Windows SDK 与 WebView2
+
+### Windows 一键启动
 
 ```powershell
-cd D:\Qoder\studyforge
-$env:STUDYFORGE_LOCAL_DEMO_STUDENT_ID="2527405091"
-$env:STUDYFORGE_LOCAL_DEMO_PASSWORD="740591"
-$env:STUDYFORGE_LOCAL_DEMO_DISPLAY_NAME="陈昱麒"
+git clone https://github.com/Cookie-yeah666/NovaFlow.git
+cd NovaFlow
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+.\START_NOVAFLOW.bat
+```
+
+启动后访问 [http://127.0.0.1:8100](http://127.0.0.1:8100)。
+
+本地演示启动脚本会设置本机演示账号：
+
+```text
+账号：admin123
+密码：88888888
+```
+
+该账号只用于本地演示。Desktop 发布包不会自动包含这组开发凭证。
+
+### 手动启动
+
+```powershell
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8100
 ```
 
-打开 `http://127.0.0.1:8100`。也可双击 `START_NOVAFLOW.bat`。
+没有设置演示账号环境变量时，打开
+[http://127.0.0.1:8100/app](http://127.0.0.1:8100/app)，系统会显示首次使用页面，
+由当前电脑创建独立的本机账号。
 
-```text
-学号：2527405091
-密码：740591
-```
+### 邀请制账号
 
-固定演示账号只会在显式设置以上三个开发环境变量时创建。Desktop 发布包不会默认写入该账号。
-
-## 邀请制内测账号
-
-当前公网内测使用一次性邀请码注册。开发或云端环境需先启用 Cloud Auth：
+部署 Web 内测环境并启用 Cloud Auth 后，可使用一次性邀请码注册：
 
 ```powershell
 $env:STUDYFORGE_CLOUD_AUTH_ENABLED="true"
@@ -33,61 +113,97 @@ $env:STUDYFORGE_CLOUD_AUTH_INVITE_ENABLED="true"
 $env:STUDYFORGE_CLOUD_AUTH_PHONE_VERIFICATION_ENABLED="false"
 ```
 
-查看邀请码状态或新增内测名额：
+查看或生成邀请码：
 
 ```powershell
 python tools/manage_invite_codes.py list
 python tools/manage_invite_codes.py issue --count 10 --prefix BETA
 ```
 
-初始 10 个可分发邀请码存放在 Git 忽略的
-`studyforge_data/beta_invite_codes.txt`。云端部署必须为
-`studyforge_data` 和 AuthControl 数据库配置持久磁盘，否则账号与邀请码状态会在重启后丢失。操作细节见
+部署时需要为 `studyforge_data` 和 AuthControl 数据配置持久磁盘。详细步骤见
 [内测邀请码管理](docs/BETA_INVITE_OPERATIONS.md)。
 
-## 核心能力
+## AI 模型配置
 
-- 单学生演示登录，账号数据持久化；右上角管理个人资料与账号，左下角统一设置导航顺序、页面标题说明和今日页网格布局。
-- AI 对话已升级为网页 Agent 工作区：可上传项目文件/ZIP，真实读写文件、搜索代码、执行受控终端与测试，查看计划、工具事件、终端和 Diff；支持审批、暂停、恢复、撤销与事件重放。
-- 导入 PDF、DOC、DOCX、TXT、MD、HTML；左侧原文、右侧批注和 AI 讲解，PDF/DOCX 可切换原始页面。
-- 题库支持 CSV、JSON、XLSX、PDF、DOCX、DOC 和图片；可逐题校对、补答案、提交、复习和导出。
-- 今日任务、月度日历、课程表、考试倒计时和复习计划共用任务数据；今日页直接提供错题本与资料续读入口。
-- 课表支持截图、口述、文字或手工录入；课程可编辑、复制、删除，支持多时段、指定周次、单双周、学期周数和可配置节次时间。
-- 校历支持图片/口述 AI 提取、逐条校对、日期范围展示和编辑；日历可独立筛选课程、任务、考试、校历。
-- 阅读器支持资料轨折叠、沉浸模式、原页对照、页内提问、富文本/Markdown/公式/代码回答和语音输入。
-- 单题/多题导入均可选择训练题库或具体错题库，并支持现场新建错题库。
-- 成长档案已升级为七区域成长中心：基于真实证据生成下一步学习建议，行动只在产生新学习证据后完成；目标支持暂停、恢复和追加式历史，阶段回顾支持 7/30/90 天与自定义范围。
-- 实习信息拥有独立左侧入口，不与成长档案的学习成果摘要混在一起。
-- 生活工作区与学习、校园并列，提供月度习惯打卡、每日锻炼、收支账本与月预算、心情日记、公开 RSS 热点/新闻聚合、收藏稍后读和追剧分享；数据保存在独立 `life.db` 并按账号隔离。
-- 科研工作台采用“实验库 / 模板中心”双入口：实验库支持软搜索、编号目录、分层原理、清晰 SVG 图示、短讨论和实验语境 AI；教材可定位并压缩相关章节；已内置普朗克常数实验。模板中心分为公开模板库、我的常用模板和管理员审核队列，支持 DOCX/AcroForm PDF 保真填充、自由报告、token 预算与分阶段 AI 进度。
-- 普朗克常数实验的装置图和截止电压图由 `scripts/generate_science_experiment_figures.py` 使用 Matplotlib 生成，页面加载 SVG 并展示对应 CSV 数据表。
-- 文献检索、收藏、笔记、证据矩阵；研究材料来源核验与缺口清单；“学习成果总结与导出”和真实成就系统。
+NovaFlow 不包含默认 API Key，也不会在未配置模型时伪造真实回答。
 
-## 文档
+1. 登录 NovaFlow。
+2. 打开“账号与设置”。
+3. 进入“模型设置”。
+4. 添加服务商、Base URL、模型名称和 API Key。
+5. 完成连接测试并启用为默认模型。
 
-- [完整演示指导](docs/DEMO_GUIDE.md)
-- [内测邀请码管理](docs/BETA_INVITE_OPERATIONS.md)
-- [新用户使用指导](docs/USER_GUIDE.md)
-- [AI Agent 工作区与部署说明](docs/AGENT_WORKSPACE.md)
-- [科学研究工作台架构与部署](docs/SCIENCE_WORKBENCH.md)
-- [科学研究工作台第一阶段交付报告](docs/SCIENCE_WORKBENCH_DELIVERY.md)
-- [实验生态与模板报告交付](docs/SCIENCE_EXPERIMENT_ECOSYSTEM_DELIVERY.md)
-- [成长档案数据来源、API 与验收说明](docs/GROWTH_ARCHIVE.md)
-- [成长档案第四轮质量加固报告](docs/GROWTH_ARCHIVE_QUALITY.md)
-- [成长档案第四轮交付报告](docs/GROWTH_ARCHIVE_FOURTH_ITERATION.md)
-- [个人生活工作台开源项目调研](docs/research/life-workbench-open-source-research.md)
-- [功能开放边界与角色划分](docs/PRODUCT_FEATURE_ACCESS.md)
+API Key 应保存在本机安全存储中，不得提交到 Git、写入 README 或发送到聊天
+消息里。不同用户应使用各自的服务商凭证。
+
+## 数据与隐私
+
+- 数据库、上传文件、日志、备份、快照和密钥默认不进入 Git。
+- `.env`、`studyforge_data/`、`secrets/` 和桌面安装产物必须保持本地。
+- 本机账号与业务数据存放在当前用户的数据目录中。
+- Web 与 Desktop 的结构化数据同步以及云端原始文件边界仍在持续完善。
+- 修改数据库、账号归属或迁移逻辑前，应先备份并在副本上演练。
+
+> 兼容性说明：部分内部环境变量、Cookie、数据库目录和运行时接口仍使用
+> `studyforge` 或 `STUDYFORGE_*` 旧标识。这些名称用于兼容已有数据和已安装
+> 客户端，不代表新的产品名称。
+
+## 项目结构
+
+```text
+app/                 FastAPI 后端、业务服务与 SQLite 数据访问
+static/              原生 HTML / CSS / JavaScript 前端
+desktop/             Tauri 2 桌面应用壳与本地 Runtime 启动逻辑
+scripts/             构建、发布、备份与版本检查脚本
+docs/                使用、部署、架构和验收文档
+tests/               单元测试、集成测试和浏览器验收脚本
+```
 
 ## 验证
 
 ```powershell
+python scripts/release/check_version.py
 python -m pytest -q
 node --check static/app.js
 node --check static/exambank.js
 node --check static/growth.js
+```
+
+常用浏览器验收：
+
+```powershell
 python tests/browser_smoke.py
 python tests/growth_browser_smoke.py
 python tests/browser_life_workspace.py
 ```
 
-浏览器回归覆盖全部导航及教材、PDF、DOCX、批注、模型设置、任务拆解、课程、考试计划、题库导入、文献、数据、Agent、成长档案；要求 Playwright 和本机 Edge/Chrome。
+浏览器测试要求 Playwright 和可用的 Edge/Chrome。桌面端构建还需要执行 Rust
+测试与安装包冒烟测试。
+
+## 版本与回档
+
+- 当前版本：`v0.2.0`
+- [版本变更记录](CHANGELOG.md)
+- [版本更新与回档规则](docs/development/VERSIONING_AND_ROLLBACK.md)
+- [发布检查清单](docs/deployment/RELEASE_CHECKLIST.md)
+
+版本号遵循 `MAJOR.MINOR.PATCH`。已发布标签不会移动；需要回滚时使用
+`git revert` 保留历史，并为修复发布新的 Patch 版本。
+
+## 文档
+
+- [新用户使用指导](docs/USER_GUIDE.md)
+- [完整演示指导](docs/DEMO_GUIDE.md)
+- [AI Agent 工作区](docs/AGENT_WORKSPACE.md)
+- [科研工作台](docs/SCIENCE_WORKBENCH.md)
+- [成长档案](docs/GROWTH_ARCHIVE.md)
+- [Web / Desktop 数据边界](docs/architecture/WEB_DESKTOP_BOUNDARY.md)
+- [Windows 桌面构建](docs/deployment/WINDOWS_BUILD.md)
+- [第三方依赖说明](THIRD_PARTY_NOTICES.md)
+
+## 当前限制
+
+- 项目仍处于 `0.x` 开发阶段，不保证数据库、API 或插件接口完全稳定。
+- macOS 桌面端尚未提供可用安装包。
+- Windows 安装包尚未配置正式 Authenticode 签名。
+- 真实模型回答质量、第三方数据源可用性和云端部署状态需要持续验收。
