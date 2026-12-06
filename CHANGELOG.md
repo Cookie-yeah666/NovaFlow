@@ -3,6 +3,20 @@
 All release versions follow `MAJOR.MINOR.PATCH`. Published version identifiers
 are immutable; corrections are made with a new patch version.
 
+## [0.4.0] - 2026-12-07
+
+### Changed
+
+- Reorganized the life workspace around today, recording, review, and discovery.
+- Refined the habit, finance, and watch interfaces while preserving existing data and workflows.
+- Grouped study navigation into learning, research, and growth.
+- Added a campus service directory for the existing card, network, leave, lost-and-found, and feedback pages.
+- Aligned the backend, Desktop, build defaults, documentation, and version checks on `0.4.0`.
+
+### Release status
+
+- Source release and Git tag. A Windows installer is not included in this release.
+
 ## [0.3.0] - 2026-12-06
 
 ### Added

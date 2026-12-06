@@ -7,7 +7,7 @@ set STUDYFORGE_LOCAL_DEMO_DISPLAY_NAME=林晓舟
 set STUDYFORGE_LIBRETV_ENABLED=1
 cd /d "%~dp0"
 if exist "%~dp0desktop\src-tauri\resources\runtime\node.exe" set "PATH=%~dp0desktop\src-tauri\resources\runtime;%PATH%"
-title NovaFlow v0.3.0 - 8100
+title NovaFlow v0.4.0 - 8100
 
 rem Keep the stale-source supervisor alive even when the web server is already running.
 start "" /b python -m app.internships.worker --loop --if-stale-hours 12 --interval-minutes 30 >nul 2>&1

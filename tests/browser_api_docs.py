@@ -122,7 +122,7 @@ def main() -> None:
                 page.wait_for_timeout(250)
                 assert page.locator("[data-health-panel]").is_visible()
                 assert page.locator("[data-health-result]").inner_text() == "正常"
-                assert page.locator("[data-health-version]").inner_text() == "0.3.0"
+                assert page.locator("[data-health-version]").inner_text() == "0.4.0"
                 page.locator("[data-health-close]").click()
                 assert not page.locator("[data-health-panel]").is_visible()
 

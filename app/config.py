@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "NovaFlow · 学研闭环 Copilot"
-    app_version: str = "0.3.0"
+    app_version: str = "0.4.0"
     environment: Literal["development", "production"] = "development"
     runtime_role: Literal["cloud", "desktop-local", "development"] | None = None
     web_agent_enabled: bool = True

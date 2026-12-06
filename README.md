@@ -1,6 +1,6 @@
 # NovaFlow
 
-**v0.3.0** · 面向大学生的学研闭环 AI 工作空间
+**v0.4.0** · 面向大学生的学研闭环 AI 工作空间
 
 NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献研究、实验数据、
 成长记录与桌面端 Agent 放在同一个工作空间中。它不是一组彼此割裂的 AI
@@ -9,7 +9,7 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 
 ![NovaFlow 今日工作台](static/portal/assets/today.webp)
 
-> 当前状态：`v0.3.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
+> 当前状态：`v0.4.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
 
 ## 为什么是 NovaFlow
 
@@ -206,7 +206,7 @@ python tests/browser_life_workspace.py
 
 ## 版本与回档
 
-- 当前版本：`v0.3.0`
+- 当前版本：`v0.4.0`
 - [版本变更记录](CHANGELOG.md)
 - [版本更新与回档规则](docs/development/VERSIONING_AND_ROLLBACK.md)
 - [发布检查清单](docs/deployment/RELEASE_CHECKLIST.md)

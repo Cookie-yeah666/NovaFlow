@@ -7,7 +7,7 @@
 
 ```powershell
 python scripts/desktop/build_secure_candidate.py `
-  --label 0.3.0 `
+  --label 0.4.0 `
   --output-root release
 ```
 

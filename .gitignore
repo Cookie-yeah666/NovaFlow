@@ -21,6 +21,7 @@ artifacts/
 master.json
 secrets/
 release/
+!scripts/release/
 dist/
 *.zip
 *.7z
