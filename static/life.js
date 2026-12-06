@@ -154,14 +154,18 @@
 
   function syncNav(section) {
     $$('#life-nav [data-life-section]').forEach((button) => {
-      button.classList.toggle('is-active', button.dataset.lifeSection === section
-        && (section !== 'mood' || (button.dataset.moodView || 'timeline') === state.moodView));
+      const active = button.dataset.lifeSection === section
+        && (section !== 'mood' || (button.dataset.moodView || 'timeline') === state.moodView);
+      button.classList.toggle('is-active', active);
+      if (active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
     });
     const group = section === 'mood' && state.moodView !== 'timeline' ? 'review'
       : ['mood', 'habits', 'fitness', 'finance', 'checkin'].includes(section) ? 'record'
       : ['trends', 'news', 'shows'].includes(section) ? 'discover' : '';
     $$('#life-nav [data-life-group]').forEach((details) => {
       if (details.dataset.lifeGroup === group) details.open = true;
+      details.classList.toggle('is-current', details.dataset.lifeGroup === group);
     });
   }
 
@@ -295,7 +299,7 @@
         <div class="life-hero">
           <div>
             <span class="life-eyebrow">LIFE WORKSPACE</span>
-            <h1>今天，先从一件小事开始。</h1>
+            <h1>今天，从一件小事开始。</h1>
             <p>${escapeHtml(data.date)} · 记录今天，稍后也能回顾。</p>
           </div>
           <div class="life-hero-mark" aria-hidden="true">${icon('heart')}</div>
@@ -685,6 +689,8 @@
     if (!SECTION_META[section]) section = 'home';
     state.section = section;
     state.error = '';
+    $$('#life-nav [data-life-group]').forEach((details) => { details.open = false; });
+    syncNav(section);
     localStorage.setItem(SECTION_KEY, section);
     const target = section === 'home'
       ? '#/life'

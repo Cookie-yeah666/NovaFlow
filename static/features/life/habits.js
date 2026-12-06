@@ -26,7 +26,9 @@
     detailLoading: false,
     selectedIds: new Set(),
     view: 'board',
-    days: 14,
+    mode: 'today',
+    inspectorOpen: false,
+    days: 7,
     query: '',
     status: 'all',
     sort: 'manual',
@@ -198,12 +200,14 @@
     const hideLabel = state.preferences.unknown_enabled || state.preferences.skip_enabled
       ? '隐藏已输入'
       : '隐藏已完成';
+    const filtersActive = state.category || state.status !== 'all'
+      || state.showArchived || state.preferences.hide_completed;
     return `
       <header class="habit-page-head">
         <div class="habit-title-block">
-          <span class="habit-date-label">${currentHabitDate()} · 习惯工作台</span>
-          <h1>今天，继续一点。</h1>
-          <p>已完成 <strong>${completed}</strong> / ${total} 项。点击日期格记录，右键补充备注。</p>
+          <span class="habit-date-label">${currentHabitDate()} · 生活 / 记录</span>
+          <h1>习惯</h1>
+          <p>今天已完成 <strong>${completed}</strong> / ${total} 项。把注意力放在下一件事上。</p>
         </div>
         <div class="habit-head-actions">
           <label class="habit-search">
@@ -213,6 +217,12 @@
           <button type="button" class="life-button primary" data-habit-action="new">${icon('plus')} 新建习惯</button>
         </div>
       </header>
+      <nav class="habit-view-tabs" aria-label="习惯视图">
+        <button type="button" data-habit-mode="today" class="${state.mode === 'today' ? 'is-active' : ''}" aria-current="${state.mode === 'today' ? 'page' : 'false'}">今天</button>
+        <button type="button" data-habit-mode="history" class="${state.mode === 'history' ? 'is-active' : ''}" aria-current="${state.mode === 'history' ? 'page' : 'false'}">历史记录</button>
+        <span>历史记录支持补录与批量管理</span>
+      </nav>
+      ${state.mode === 'history' || filtersActive ? `
       <div class="habit-toolbar">
         <div class="habit-range" role="group" aria-label="日期范围">
           ${[7, 14, 30].map((days) => `
@@ -245,7 +255,31 @@
         ${state.selectedIds.size ? '<button type="button" class="life-text-button" data-habit-action="bulk-unarchive">取消归档所选</button>' : ''}
         ${state.selectedIds.size ? `<button type="button" class="life-text-button danger" data-habit-action="bulk-delete">删除所选</button>` : ''}
         <button type="button" class="life-button secondary" data-habit-action="settings">设置</button>
-      </div>`;
+      </div>` : ''}`;
+  }
+
+  function renderToday() {
+    const items = state.data?.items || [];
+    const filtered = state.query || state.category || state.status !== 'all'
+      || state.showArchived || state.preferences.hide_completed;
+    return `<section class="habit-today-board" aria-label="今天的习惯">
+      <header class="habit-today-head"><div><span>每日清单</span><h2>今天要做的事</h2></div><strong>${items.length} 项</strong></header>
+      ${items.length ? `<div class="habit-today-list">${items.map((item) => {
+        const entry = item.entries?.[currentHabitDate()];
+        const status = STATE_LABELS[item.today_status] || '待记录';
+        return `<article class="habit-today-card" style="--habit-color:${escapeHtml(item.color)}">
+          <span class="habit-today-mark" aria-hidden="true"></span>
+          <div class="habit-today-copy"><div class="habit-today-title"><h3>${escapeHtml(item.name)}</h3><span class="habit-today-status ${entry?.state === 'yes' ? 'is-done' : ''}">${escapeHtml(status)}</span></div>
+            <p>${escapeHtml(item.question || item.frequency.label)}</p><small>${escapeHtml(item.category || '未分类')} · ${escapeHtml(item.frequency.label)} · 连续 ${item.current_streak || 0} 天</small></div>
+          <div class="habit-today-actions">
+            ${item.type === 'numerical'
+              ? `<button type="button" class="life-button primary" data-habit-action="entry" data-habit-id="${item.id}" data-entry-date="${currentHabitDate()}">${entry?.numeric_value != null ? '修改数值' : '填写数值'}</button>`
+              : `<button type="button" class="life-button ${entry?.state === 'yes' ? 'secondary' : 'primary'}" data-habit-action="quick-state" data-state="yes" data-habit-id="${item.id}" ${entry?.state === 'yes' ? 'disabled' : ''}>${entry?.state === 'yes' ? '已完成 ✓' : '标记完成'}</button>`}
+            <button type="button" class="life-text-button" data-habit-action="inspect" data-habit-id="${item.id}">详情</button>
+          </div>
+        </article>`;
+      }).join('')}</div>` : `<div class="habit-today-empty"><h3>${filtered ? '当前筛选下没有习惯' : '这里还没有要记录的习惯'}</h3><p>${filtered ? '试试显示全部习惯。' : '从一件容易坚持的小事开始。'}</p><button type="button" class="life-button primary" data-habit-action="${filtered ? 'clear-filters' : 'new'}">${filtered ? '显示全部习惯' : '新建习惯'}</button></div>`}
+    </section>`;
   }
 
   function renderWidgets() {
@@ -377,6 +411,7 @@
     const hasMatchedHabits = (state.data?.matched_total || 0) > 0;
     return `
       <section class="habit-board">
+        <div class="habit-history-hint"><strong>历史记录</strong><span>点击日期可补录；左右滑动查看更多日期</span></div>
         <div class="habit-table-scroll">
           <div class="habit-table" style="--days:${dates.length}">
             ${header}
@@ -425,13 +460,16 @@
       ...(state.preferences.unknown_enabled ? ['unknown'] : []),
     ];
     return `
-      <aside class="habit-inspector" style="--habit-color:${escapeHtml(item.color)}">
+      <aside class="habit-inspector" id="habit-inspector" style="--habit-color:${escapeHtml(item.color)}">
         <header class="habit-inspector-head">
           <div class="habit-inspector-title">
             <span class="habit-color-dot"></span>
             <div><span>当前习惯</span><h2>${escapeHtml(item.name)}</h2></div>
           </div>
-          <button type="button" class="life-button secondary" data-habit-action="edit" data-habit-id="${item.id}">编辑</button>
+          <div class="habit-inspector-actions">
+            <button type="button" class="life-button secondary" data-habit-action="edit" data-habit-id="${item.id}">编辑</button>
+            <button type="button" class="life-text-button" data-habit-action="close-inspector">收起</button>
+          </div>
         </header>
         <p class="habit-question">${escapeHtml(item.question || '今天完成了吗？')}</p>
         <div class="habit-meta-grid">
@@ -697,14 +735,15 @@
     if (state.view === 'analysis') {
       return `<section class="life-shell habit-workspace" id="habit-root">${renderAnalysis()}${renderEntryEditor()}${renderEditor()}${renderSettings()}</section>`;
     }
+    const showInspector = state.selectedId && state.inspectorOpen;
     return `
       <section class="life-shell habit-workspace is-board" id="habit-root">
         ${renderToolbar()}
-        ${renderWidgets()}
-        <div class="habit-layout">
-          ${renderTable()}
-          ${renderInspector()}
+        <div class="habit-layout ${showInspector ? '' : 'is-empty'}">
+          ${state.mode === 'today' ? renderToday() : renderTable()}
+          ${showInspector ? renderInspector() : ''}
         </div>
+        ${showInspector ? `<details class="habit-detail-metrics"><summary>所选习惯的详细数据</summary>${renderWidgets()}</details>` : ''}
         ${renderEntryEditor()}
         ${renderEditor()}
         ${renderSettings()}
@@ -930,6 +969,13 @@
   }
 
   async function handleClick(event) {
+    const mode = event.target.closest('[data-habit-mode]');
+    if (mode) {
+      state.mode = mode.dataset.habitMode;
+      if (state.mode === 'today') state.inspectorOpen = false;
+      paint();
+      return;
+    }
     if (event.target.matches('[data-habit-close-editor]')) {
       state.editorHabit = null;
       paint();
@@ -1007,9 +1053,18 @@
         return;
       }
       if (kind === 'edit') return loadHabitForEdit(action.dataset.habitId);
+      if (kind === 'close-inspector') {
+        state.inspectorOpen = false;
+        paint();
+        return;
+      }
       if (kind === 'inspect') {
         state.selectedId = action.dataset.habitId;
+        state.inspectorOpen = true;
         await loadDetail(state.selectedId);
+        if (window.innerWidth <= 1180) {
+          requestAnimationFrame(() => $('#habit-inspector')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
         return;
       }
       if (kind === 'entry') {
@@ -1122,6 +1177,7 @@
     const row = event.target.closest('.habit-row[data-habit-id]');
     if (row) {
       state.selectedId = row.dataset.habitId;
+      state.inspectorOpen = true;
       await loadDetail(state.selectedId);
     }
   }

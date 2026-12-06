@@ -2276,3 +2276,56 @@
     font-size: 15px;
   }
 }
+
+/* Keep the discovery page aligned with the calmer life workspace rhythm. */
+.watch-loading-screen {
+  min-height: min(340px, 52vh);
+}
+
+.watch-hero {
+  grid-template-columns: minmax(0, 1fr) 180px;
+  min-height: 205px;
+  padding: 34px 42px 50px;
+  border-radius: 22px;
+  box-shadow: 0 20px 48px rgba(22, 50, 49, 0.13);
+}
+
+.watch-hero h1 {
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.1;
+}
+
+.watch-hero-copy p {
+  margin-top: 13px;
+  font-size: 13px;
+}
+
+.watch-hero-orbit {
+  min-height: 126px;
+}
+
+.watch-hero-orbit i:first-child {
+  width: 128px;
+  height: 128px;
+}
+
+.watch-hero-orbit i:nth-child(2) {
+  width: 88px;
+  height: 88px;
+}
+
+@media (max-width: 760px) {
+  .watch-hero {
+    display: block;
+    min-height: 0;
+    padding: 26px 22px 52px;
+  }
+
+  .watch-hero h1 {
+    font-size: clamp(34px, 9vw, 43px);
+  }
+
+  .watch-hero-orbit {
+    display: none;
+  }
+}

@@ -78,8 +78,11 @@ def main() -> None:
         )
 
         page.locator('[data-workspace-mode="life"]').click()
+        page.locator('[data-life-group="record"] summary').click()
         page.locator('#life-nav [data-life-section="habits"]').click()
         expect(page.locator(".habit-workspace")).to_be_visible()
+        expect(page.locator(".habit-today-board")).to_be_visible()
+        page.locator('[data-habit-mode="history"]').click()
 
         page.locator('[data-habit-action="new"]').first.click()
         expect(page.locator('[data-habit-form="habit"]')).to_be_visible()

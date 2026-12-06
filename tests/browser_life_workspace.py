@@ -78,7 +78,7 @@ def main() -> None:
         expect(page.locator("#learning-nav")).to_be_hidden()
         expect(page.locator("#office-nav")).to_be_hidden()
         expect(page.locator("#life-nav")).to_be_visible()
-        expect(page.locator(".life-hero")).to_contain_text("今天，先从一件小事开始")
+        expect(page.locator(".life-hero")).to_contain_text("今天，从一件小事开始")
         utility_box = page.locator(".sidebar-utility-nav").bounding_box()
         assert utility_box is not None and utility_box["y"] > 700
         for label in ("日记与心情", "习惯", "运动", "记账"):
@@ -162,12 +162,14 @@ def main() -> None:
         expect(page.locator(".life-dashboard-stats")).to_contain_text("本月结余")
         expect(page.locator(".life-dashboard-stats")).to_contain_text("不错")
 
+        page.locator('[data-life-group="discover"] summary').click()
         page.locator('#life-nav [data-life-section="trends"]').click()
         expect(page.locator(".life-source-strip")).to_be_visible(timeout=40000)
         page.screenshot(path=str(ARTIFACTS / "life-trends.png"), full_page=True)
         page.locator('#life-nav [data-life-section="news"]').click()
         expect(page.locator(".life-source-strip")).to_be_visible(timeout=40000)
         page.screenshot(path=str(ARTIFACTS / "life-news.png"), full_page=True)
+        page.locator('[data-life-group="record"] summary').click()
         page.locator('#life-nav [data-life-section="finance"]').click()
         expect(page.locator("#finance-root")).to_contain_text("记账")
         expect(page.locator(".finance-summary-grid")).to_contain_text("本月收入")

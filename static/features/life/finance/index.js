@@ -60,6 +60,7 @@
           <p>账户、预算、交易和报表使用同一套真实账本数据。</p>
         </div>
         <div class="finance-title-actions">
+          <button type="button" class="life-button primary" data-finance-view="transactions">+ 记一笔</button>
           <select class="finance-budget-select" data-finance-budget-select aria-label="当前账本">
             ${state.budgets.map((budget) => `<option value="${escapeHtml(budget.id)}" ${budget.id === state.budgetId ? 'selected' : ''}>${escapeHtml(budget.name)}</option>`).join('')}
           </select>

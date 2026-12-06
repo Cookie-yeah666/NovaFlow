@@ -36,6 +36,7 @@ def main() -> None:
         page.goto(f"{BASE_URL}/app", wait_until="networkidle")
         _login(page)
         page.locator('[data-workspace-mode="life"]').click()
+        page.locator('[data-life-group="record"] summary').click()
         page.locator('#life-nav [data-life-section="finance"]').click()
         expect(page.locator("#finance-root")).to_be_visible()
         expect(page.locator(".finance-summary-grid")).to_be_visible()

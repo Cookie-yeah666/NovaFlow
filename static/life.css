@@ -1497,3 +1497,149 @@
     flex-direction: column;
   }
 }
+
+/* Shared life workspace refinements */
+.life-nav-group summary {
+  position: relative;
+  min-height: 38px;
+  font-size: 13px;
+}
+
+.life-nav-group.is-current summary {
+  color: #f5fbf7;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.life-nav-group.is-current summary::after {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d8ab70;
+  content: '';
+}
+
+.life-nav-group .nav-item {
+  margin: 2px 0 2px 8px;
+  width: calc(100% - 8px);
+  min-height: 42px;
+  padding-left: 20px;
+  font-size: 12px;
+}
+
+.life-nav-group .nav-item.is-active {
+  color: #fff;
+  background: rgba(238, 248, 242, 0.16);
+}
+
+.life-shell {
+  padding-top: clamp(20px, 2vw, 32px);
+}
+
+.life-hero {
+  min-height: 240px;
+  padding: clamp(30px, 3.6vw, 48px);
+  box-shadow: 0 20px 48px rgba(15, 42, 44, 0.13);
+}
+
+.life-hero h1 {
+  max-width: 860px;
+  font-size: clamp(35px, 4vw, 52px);
+  line-height: 1.16;
+}
+
+.life-module-hero.compact {
+  min-height: 154px;
+  padding: clamp(23px, 2.7vw, 34px);
+  border-radius: 20px;
+  box-shadow: 0 15px 34px rgba(15, 42, 44, 0.12);
+}
+
+.life-module-hero.compact h1 {
+  max-width: 840px;
+  font-size: clamp(29px, 3.2vw, 39px);
+  line-height: 1.18;
+}
+
+.life-module-hero.compact .life-eyebrow {
+  margin-bottom: 9px;
+}
+
+.life-module-hero.compact p {
+  max-width: 650px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.life-section-head {
+  margin-top: 30px;
+}
+
+.life-section-head h2 {
+  font-size: 21px;
+}
+
+.life-section-head p,
+.life-panel-head p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.life-panel {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.life-panel-head h2 {
+  font-size: 19px;
+}
+
+.life-inline-form label span,
+.life-form-grid label span {
+  color: #4e7165;
+  font-size: 12px;
+}
+
+.life-inline-form input,
+.life-form-grid input,
+.life-form-grid select,
+.life-form-grid textarea {
+  min-height: 43px;
+  font-size: 13px;
+}
+
+.life-button {
+  font-size: 12px;
+}
+
+.life-dashboard-stats span,
+.life-dashboard-stats p {
+  font-size: 11px;
+}
+
+.life-module-copy small {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .life-shell {
+    padding-top: 16px;
+  }
+
+  .life-hero {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .life-hero h1,
+  .life-module-hero.compact h1 {
+    max-width: 100%;
+    font-size: clamp(29px, 8vw, 36px);
+  }
+
+  .life-module-hero.compact {
+    min-height: 0;
+  }
+}
