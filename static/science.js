@@ -531,37 +531,19 @@
     const categories = [...new Set(items.map((item) => item.category).filter(Boolean))];
     return `
       <section class="science-catalog-layout">
-        <aside class="science-catalog-index">
-          <span class="science-kicker">Curriculum atlas</span>
-          <h2>实验目录</h2>
-          <p>共 ${esc(scienceState.catalog?.total ?? items.length)} 个已发布实验，按课程实验编号进入。</p>
-          <div class="science-catalog-directory">
-            ${items.map((item) => `
-              <button type="button" data-science-action="open-experiment" data-slug="${attr(item.slug)}">
-                <span>${esc(item.source_meta?.code || '未编号')}</span>
-                <strong>${esc(item.title)}</strong>
-              </button>`).join('')}
-          </div>
-          <div class="science-catalog-filters">
-            <button type="button" class="${scienceState.catalogCategory ? '' : 'is-active'}"
-              data-science-action="catalog-category" data-category="">全部实验</button>
-            ${categories.map((category) => `<button type="button" class="${scienceState.catalogCategory === category ? 'is-active' : ''}"
-              data-science-action="catalog-category" data-category="${attr(category)}">${esc(category)}</button>`).join('')}
-          </div>
-          <div class="science-catalog-count">
-            <strong>${esc(scienceState.catalog?.total ?? items.length)}</strong>
-            <span>${scienceState.catalogQuery ? '条匹配结果' : '个已发布实验'}</span>
-          </div>
-        </aside>
         <main class="science-catalog-results" aria-live="polite">
           <div class="science-catalog-results-head">
             <div><h2>${scienceState.catalogQuery ? `“${esc(scienceState.catalogQuery)}”的实验` : '大学物理实验'}</h2>
-              <p>${scienceState.catalogQuery ? '支持标题、别名、关键词与近似拼写，结果会说明命中依据。' : '已发布实验可按编号浏览；搜索后结果会按匹配程度排序。'}</p></div>
-            <div class="science-actions">
+              <p>共 ${esc(scienceState.catalog?.total ?? items.length)} ${scienceState.catalogQuery ? '条匹配结果' : '个实验'} · ${scienceState.catalogQuery ? '按匹配程度排序' : '按课程编号浏览'}</p></div>
+            <details class="science-catalog-tools"><summary>实验包工具</summary><div class="science-actions">
               <a class="science-button science-button--small" href="/static/science-experiment-pack.schema.json" download>实验包规范</a>
               <a class="science-button science-button--small" href="/static/science-experiment-pack.example.json" download>JSON 示例</a>
               <label class="science-button science-button--small">导入私人实验包<input id="science-experiment-pack-file" type="file" accept=".json" hidden></label>
-            </div>
+            </div></details>
+          </div>
+          <div class="science-catalog-filters" aria-label="实验分类">
+            <button type="button" class="${scienceState.catalogCategory ? '' : 'is-active'}" data-science-action="catalog-category" data-category="">全部实验</button>
+            ${categories.map((category) => `<button type="button" class="${scienceState.catalogCategory === category ? 'is-active' : ''}" data-science-action="catalog-category" data-category="${attr(category)}">${esc(category)}</button>`).join('')}
           </div>
           ${scienceState.catalogLoading
             ? '<div class="science-empty"><div><strong>正在检索实验目录</strong><p>匹配标题、别名与关键词。</p></div></div>'
@@ -606,6 +588,11 @@
               <h2>${esc(item.title)}</h2>
               <p>${esc(item.summary)}</p>
             </header>
+            <div class="science-experiment-path" aria-label="实验流程">
+              <span><b>01</b> 阅读原理</span>
+              <span><b>02</b> 核对数据要求</span>
+              <button type="button" data-science-action="start-experiment-project" data-slug="${attr(item.slug)}"><b>03</b> 创建数据项目 <span aria-hidden="true">→</span></button>
+            </div>
             <section id="science-principle" class="science-principle-section">
               <span class="science-kicker">实验原理</span>
               <div class="science-rich-text">${formatScienceMarkdown(item.principles_markdown)}</div>

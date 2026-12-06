@@ -15,7 +15,7 @@ function readExamOcrNumber(key, fallback, minimum, maximum) {
 
 const examBankState = {
   kind: 'wrong',
-  captureMode: 'single',
+  captureMode: '',
   singleInputMode: 'image',
   pageMode: 'import',
   query: '',
@@ -266,17 +266,20 @@ function examBankBodyHTML() {
   }
   const mode = examBankState.captureMode;
   return `
-    <div class="exam-capture-bar">
+    <div class="exam-capture-bar ${mode ? '' : 'is-choosing'}">
       <div><span class="eyebrow">QUICK CAPTURE</span><h3>先选怎么收题</h3><p>单题适合拍照后马上整理；多题适合整页课件、试卷和表格。两种方式都可选训练题库或具体错题库。</p></div>
-      <div class="exam-capture-actions">
+      ${mode ? `<div class="exam-capture-actions">
         <button type="button" class="exam-capture-choice ${mode === 'single' ? 'is-active' : ''}" data-exam-action="single-import"><span>${icon('upload')}</span><strong>单题导入</strong><small>拍照或手工录入一道题</small></button>
         <button type="button" class="exam-capture-choice ${mode === 'multi' ? 'is-active' : ''}" data-exam-action="focus-multi-import"><span>${icon('paper')}</span><strong>多题 / 整页</strong><small>试卷、课件和表格批量识别</small></button>
         <button type="button" class="exam-refresh-button" data-exam-action="refresh">${icon('refresh')} 刷新</button>
-      </div>
+      </div>` : ''}
     </div>
+    ${!mode ? `<div class="exam-capture-start-grid" aria-label="选择收题方式">
+      <button type="button" data-exam-action="single-import"><span>${icon('upload')}</span><strong>导入一道题</strong><small>拍照、上传图片，或直接输入题干。适合随手收题。</small><em>开始单题导入 →</em></button>
+      <button type="button" data-exam-action="focus-multi-import"><span>${icon('paper')}</span><strong>导入整页或多题</strong><small>上传试卷、课件或表格，再逐题检查识别结果。</small><em>开始批量导入 →</em></button>
+    </div>` : ''}
     ${mode === 'single' ? singleQuestionWorkspaceHTML() : ''}
     ${mode === 'multi' ? multiQuestionWorkspaceHTML() : ''}
-    ${!mode ? `<div class="exam-capture-empty"><strong>先选择一种导入方式</strong><p>单题导入只显示一道题的表单；多题或整页导入才显示文件、逐页识别和批量校对区域。</p></div>` : ''}
     ${examBankEditHTML()}`;
 }
 

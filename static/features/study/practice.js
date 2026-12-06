@@ -26,19 +26,27 @@
 
   function tabs(practice) {
     const authenticated = Boolean(state.user && !state.user.anonymous);
-    return sectionTabs(
-      [
-        ['bank', '错题导入'],
-        ['books', `错题本 ${practiceState.libraries.length}`],
-        ['questionBank', `题库 ${typeof examBankState !== 'undefined' ? examBankState.total : 0}`],
-        ['trash', `回收站 ${typeof examBankState !== 'undefined' ? examBankState.trash.length : 0}`],
-        ['practice', '练习'],
-        ['review', `复习队列 ${authenticated ? practiceState.reviewItems.length : practice.review_queue.length}`],
-        ['history', `作答记录 ${authenticated ? practiceState.attempts.length : practice.attempt_history.length}`],
-      ],
-      state.practiceMode,
-      'data-practice-mode',
-    );
+    const mode = state.practiceMode;
+    const stage = mode === 'bank' ? 'capture'
+      : ['books', 'questionBank', 'trash'].includes(mode) ? 'manage'
+        : mode === 'practice' ? 'practice' : 'review';
+    const stages = [
+      ['capture', '收题', 'bank'],
+      ['manage', '管理', 'books'],
+      ['practice', '练习', 'practice'],
+      ['review', '复习', 'review'],
+    ];
+    const subviews = stage === 'manage'
+      ? [['books', `错题本 ${practiceState.libraries.length}`], ['questionBank', `题库 ${typeof examBankState !== 'undefined' ? examBankState.total : 0}`], ['trash', `回收站 ${typeof examBankState !== 'undefined' ? examBankState.trash.length : 0}`]]
+      : stage === 'review'
+        ? [['review', `复习队列 ${authenticated ? practiceState.reviewItems.length : practice.review_queue.length}`], ['history', `作答记录 ${authenticated ? practiceState.attempts.length : practice.attempt_history.length}`]]
+        : [];
+    return `<div class="practice-stage-navigation">
+      <nav class="practice-stage-switch" aria-label="练习流程">
+        ${stages.map(([key, label, target]) => `<button type="button" class="${stage === key ? 'is-active' : ''}" data-practice-mode="${target}" aria-current="${stage === key ? 'step' : 'false'}">${label}</button>`).join('')}
+      </nav>
+      ${subviews.length ? `<nav class="practice-subnav" aria-label="${stage === 'manage' ? '题目管理' : '复习记录'}">${subviews.map(([key, label]) => `<button type="button" class="${mode === key ? 'is-active' : ''}" data-practice-mode="${key}" aria-current="${mode === key ? 'page' : 'false'}">${label}</button>`).join('')}</nav>` : ''}
+    </div>`;
   }
 
   function renderPracticeFeature() {
@@ -62,7 +70,7 @@
 
     if (mode === 'bank') {
       if (typeof examBankState !== 'undefined') {
-        if (examBankState.pageMode !== 'import') examBankState.captureMode = 'single';
+        if (examBankState.pageMode !== 'import') examBankState.captureMode = '';
         examBankState.pageMode = 'import';
       }
       const mounted = typeof examBankShellHTML === 'function'

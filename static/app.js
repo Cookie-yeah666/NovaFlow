@@ -252,9 +252,9 @@ const DEFAULT_PREFERENCES = {
     focus_action: { visible: true, order: 1, width: 2, height: 1 },
     focus_metric: { visible: true, order: 2, width: 1, height: 1 },
     schedule: { visible: true, order: 3, width: 1, height: 1 },
-    wrong_books: { visible: true, order: 4, width: 1, height: 1 },
-    documents: { visible: true, order: 5, width: 1, height: 1 },
-    tasks: { visible: true, order: 6, width: 3, height: 1 },
+    tasks: { visible: true, order: 4, width: 3, height: 1 },
+    wrong_books: { visible: true, order: 5, width: 1, height: 1 },
+    documents: { visible: true, order: 6, width: 1, height: 1 },
   },
   view_copy: {},
   hidden_example_courses: [],
@@ -540,7 +540,8 @@ function applyCleanInstallLocalReset() {
 function loadUiPreferences() {
   try {
     const calendar = JSON.parse(localStorage.getItem('studyforge-calendar-preferences') || '{}');
-    state.calendarRange = calendar.range === 'week' ? 'week' : 'month';
+    state.calendarRange = calendar.range === 'week' || (!calendar.range && window.matchMedia('(max-width: 760px)').matches)
+      ? 'week' : 'month';
     state.calendarFilters = {
       courses: calendar.filters?.courses !== false,
       tasks: calendar.filters?.tasks !== false,
@@ -557,6 +558,7 @@ function loadUiPreferences() {
     // Use defaults when local preferences are unavailable or invalid.
   }
   state.calendarWeekStart = localDateString(startOfWeek(new Date()));
+  state.aiHistoryOpen = !window.matchMedia('(max-width: 760px)').matches;
 }
 
 function saveUiPreferences() {
@@ -629,7 +631,7 @@ function setView(view, { updateHash = true, resetPractice = true } = {}) {
     state.practiceMode = 'bank';
     if (typeof examBankState !== 'undefined') {
       examBankState.pageMode = 'import';
-      examBankState.captureMode = 'single';
+      examBankState.captureMode = '';
     }
   }
   // 离开资料库时同步退出沉浸，避免下次进来莫名进入全屏
@@ -1825,6 +1827,7 @@ function renderAiChat(options = {}) {
       <aside class="ai-chat-history">
         <div class="ai-history-head">
           <button type="button" class="ai-new-chat-button" data-ai-new>${icon('spark')}<span>新建对话</span></button>
+          <button type="button" class="ai-mobile-history-close" data-toggle-ai-history aria-label="关闭历史记录">${icon('close')}</button>
         </div>
         ${renderAiHistoryList()}
       </aside>
@@ -2170,6 +2173,27 @@ function renderCalendar() {
   const calendarStyle = `--calendar-cell-height:${state.calendarStyle.cellHeight}px;--calendar-radius:${state.calendarStyle.radius}px;--calendar-opacity:${state.calendarStyle.opacity}`;
   const showWeek = state.calendarRange === 'week';
   const weekDays = Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));
+  const agendaDates = showWeek
+    ? weekDays
+    : Array.from({ length: daysInMonth }, (_, index) => new Date(year, month, index + 1));
+  const mobileAgenda = agendaDates.map((day) => {
+    const date = localDateString(day);
+    const weekday = (day.getDay() + 6) % 7 + 1;
+    const courses = (courseMap.get(weekday) || []).filter((course) => courseMatchesDate(course, date));
+    const tasks = taskMap.get(date) || [];
+    const events = [
+      ...courses.map((course) => `<button type="button" class="calendar-agenda-event is-course" data-course-detail="${escapeAttr(course.id || course.name)}"><span>${escapeHtml(course.start_time || '课程')}</span><strong>${escapeHtml(course.name)}</strong></button>`),
+      ...tasks.map((task) => task.isAcademic
+        ? `<button type="button" class="calendar-agenda-event is-academic" data-academic-detail="${escapeAttr(task.id)}"><span>${escapeHtml(task.start_time || '校历')}</span><strong>${escapeHtml(task.title)}</strong></button>`
+        : task.isExam
+          ? `<button type="button" class="calendar-agenda-event is-exam" data-exam-detail="${escapeAttr(task.examId)}"><span>${escapeHtml(task.start_time || '考试')}</span><strong>${escapeHtml(task.title.replace(/^考试：/, ''))}</strong></button>`
+          : `<button type="button" class="calendar-agenda-event is-task ${task.status === 'completed' ? 'is-done' : ''}" data-task-detail="${escapeAttr(task.id)}"><span>任务</span><strong>${escapeHtml(task.title)}</strong></button>`),
+    ];
+    return `<section class="calendar-agenda-day ${date === localDateString() ? 'is-today' : ''}">
+      <button type="button" class="calendar-agenda-date" data-calendar-open-day="${date}" aria-label="查看 ${date} 全部安排"><strong>${day.getDate()}</strong><span>周${'一二三四五六日'[weekday - 1]} · ${events.length ? `${events.length} 项安排` : '暂无安排'}</span>${icon('arrow')}</button>
+      ${events.length ? `<div class="calendar-agenda-events">${events.slice(0, 4).join('')}${events.length > 4 ? `<button type="button" class="calendar-agenda-more" data-calendar-open-day="${date}">还有 ${events.length - 4} 项，查看全部</button>` : ''}</div>` : ''}
+    </section>`;
+  }).join('');
   const countdownMode = mergedPreferences(state.preferences).exam_countdown_mode;
   const upcomingExams = (state.legacyExamRoom?.exams || [])
     .filter((exam) => exam.days_left >= 0)
@@ -2196,6 +2220,14 @@ function renderCalendar() {
             <button type="button" data-calendar-move="1">${showWeek ? '下一周' : '下个月'}</button>
           </div>
         </header>
+        <div class="calendar-mobile-controls">
+          <div class="calendar-mobile-range" role="group" aria-label="日历视图">
+            <button type="button" class="${showWeek ? 'is-active' : ''}" data-calendar-range="week" aria-pressed="${showWeek}">本周</button>
+            <button type="button" class="${showWeek ? '' : 'is-active'}" data-calendar-range="month" aria-pressed="${!showWeek}">整月</button>
+          </div>
+          <button type="button" class="calendar-mobile-add" data-open-smart-add>${icon('plus')}添加安排</button>
+        </div>
+        <div class="calendar-mobile-agenda">${mobileAgenda}</div>
         ${showWeek ? renderWeekTimetable(
           courseMap,
           weekDays,
@@ -8321,9 +8353,27 @@ function bindEvents() {
     }
     const calendarRange = event.target.closest('[data-calendar-range]');
     if (calendarRange) {
-      state.calendarRange = calendarRange.dataset.calendarRange === 'week' ? 'week' : 'month';
+      const nextRange = calendarRange.dataset.calendarRange === 'week' ? 'week' : 'month';
+      if (nextRange !== state.calendarRange) {
+        if (nextRange === 'month') {
+          const weekDate = new Date(`${state.calendarWeekStart}T09:00:00`);
+          state.calendarMonth = new Date(weekDate.getFullYear(), weekDate.getMonth(), 1);
+        } else {
+          const now = new Date();
+          const displayedMonth = state.calendarMonth;
+          const anchor = displayedMonth.getFullYear() === now.getFullYear() && displayedMonth.getMonth() === now.getMonth()
+            ? now : new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 1);
+          state.calendarWeekStart = localDateString(startOfWeek(anchor));
+        }
+      }
+      state.calendarRange = nextRange;
       saveUiPreferences();
       render();
+      return;
+    }
+    const calendarOpenDay = event.target.closest('[data-calendar-open-day]');
+    if (calendarOpenDay) {
+      openCalendarDayDetail(calendarOpenDay.dataset.calendarOpenDay);
       return;
     }
     if (event.target.closest('[data-calendar-reset]')) {

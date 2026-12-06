@@ -1,0 +1,420 @@
+/* Learning workspace refinements. All rules stay inside the study views. */
+.calendar-mobile-controls,
+.calendar-mobile-agenda,
+.ai-mobile-history-close {
+  display: none;
+}
+
+/* A small set of clear stages replaces the seven equal-weight practice tabs. */
+.practice-stage-navigation {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.practice-stage-switch,
+.practice-subnav {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.practice-stage-switch button,
+.practice-subnav button {
+  min-height: 38px;
+  padding: 0 21px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ink-soft);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.practice-stage-switch button.is-active {
+  color: #fff;
+  background: var(--paper-blue);
+  font-weight: 700;
+}
+
+.practice-subnav { margin-left: 4px; border-color: var(--line-soft); background: transparent; }
+.practice-subnav button { min-height: 32px; padding: 0 13px; font-size: 12px; }
+.practice-subnav button.is-active { color: var(--paper-blue); background: var(--teal-soft); font-weight: 700; }
+.view-page-practice .exam-capture-bar { padding: 16px 18px; }
+.view-page-practice .exam-capture-bar.is-choosing > div:last-child { display: block; flex: 1 1 auto; }
+.view-page-practice .exam-capture-bar h3 { font-size: 20px; }
+.exam-capture-start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 900px; }
+.exam-capture-start-grid button { display: grid; justify-items: start; gap: 11px; min-height: 185px; padding: 21px; border: 1px solid var(--line); border-radius: 5px 20px 20px; color: var(--ink); background: var(--surface); text-align: left; font: inherit; cursor: pointer; }
+.exam-capture-start-grid button:hover { border-color: var(--paper-blue); box-shadow: var(--shadow-sm); }
+.exam-capture-start-grid button > span { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: var(--paper-blue); background: var(--teal-soft); }
+.exam-capture-start-grid svg { width: 18px; height: 18px; }
+.exam-capture-start-grid strong { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+.exam-capture-start-grid small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.exam-capture-start-grid em { color: var(--paper-blue); font-size: 12px; font-style: normal; font-weight: 700; }
+
+/* Reading and research use the same quiet hierarchy as the rest of learning. */
+@media (min-width: 1200px) {
+  .view-page-knowledge .reader-layout:not(.is-rail-collapsed):not(.is-immersive) {
+    grid-template-columns: 194px minmax(0, 1fr) 268px;
+    gap: 12px;
+  }
+}
+
+.view-page-knowledge .reader-library,
+.view-page-knowledge .annotation-panel { padding: 15px; }
+.view-page-literature .literature-heading { padding: 17px 21px; box-shadow: none; }
+.view-page-literature .literature-heading h1 { font-size: clamp(25px, 2.5vw, 35px); }
+.view-page-literature .literature-heading-tools { gap: 9px; }
+.view-page-literature .literature-heading-stats span { padding: 5px 9px; }
+.view-page-literature .literature-reading-head { padding: 20px 23px 18px; }
+.view-page-literature .literature-reading-head h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.18; }
+
+.view-page-data .science-hero--catalog { padding: 18px 22px; }
+.view-page-data .science-hero h1 { font-size: clamp(25px, 2.6vw, 35px); }
+.view-page-data .science-experiment-row { padding-block: 16px; }
+.view-page-data .science-catalog-layout { display: block; }
+.view-page-data .science-catalog-results-head { padding: 5px 2px; }
+.view-page-data .science-catalog-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.view-page-data .science-catalog-filters button { padding: 7px 12px; border: 1px solid var(--sci-line); background: var(--sci-paper); }
+.view-page-data .science-experiment-list.science-scroll-list { min-height: 0; max-height: none; overflow: visible; }
+.science-catalog-tools { position: relative; flex: 0 0 auto; }
+.science-catalog-tools summary { padding: 8px 12px; border: 1px solid var(--sci-line); border-radius: 9px; background: #fff; color: var(--sci-teal); font-size: 12px; cursor: pointer; }
+.science-catalog-tools .science-actions { position: absolute; z-index: 4; right: 0; top: calc(100% + 6px); display: grid; min-width: 190px; padding: 8px; border: 1px solid var(--sci-line); border-radius: 11px; background: #fff; box-shadow: 0 12px 30px rgba(23, 57, 64, .13); }
+.science-experiment-path {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 18px;
+}
+.science-experiment-path > span,
+.science-experiment-path > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 7px 12px;
+  border: 1px solid var(--sci-line);
+  border-radius: 10px;
+  color: var(--sci-muted);
+  background: var(--sci-soft);
+  font: inherit;
+  font-size: 12px;
+}
+.science-experiment-path b { color: var(--sci-teal); font-size: 11px; }
+.science-experiment-path > button { border-color: var(--sci-teal); color: #fff; background: var(--sci-teal); cursor: pointer; font-weight: 700; }
+.science-experiment-path > button b { color: #fff; }
+.science-experiment-path > button span { margin-left: 5px; }
+
+.view-page-career .growth-hero { gap: 16px; padding: 19px 22px; }
+.view-page-career .growth-hero h1 { font-size: clamp(26px, 2.7vw, 37px); margin: 5px 0 6px; }
+.view-page-career .growth-hero-seal { min-width: 86px; }
+.view-page-career .growth-hero-seal strong { font-size: 15px; }
+.view-page-career .growth-metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.view-page-career .growth-metric-card { min-height: 105px; }
+
+.view-page-today .today-dashboard-grid { --ui-grid-row: 175px; }
+.view-page-today .next-action-panel,
+.view-page-today .focus-orbit { padding: 20px; }
+.view-page-today .today-widget-panel { padding: 17px; }
+.view-page-today .today-empty-state { min-height: 100px; }
+
+@media (max-width: 760px) {
+  body:not(.office-mode):not(.life-mode) .view-page {
+    padding-top: 46px;
+  }
+
+  .view-page-calendar {
+    height: auto;
+    min-height: 0;
+    display: block;
+  }
+
+  .view-page-calendar .calendar-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .view-page-calendar .calendar-sheet {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .view-page-calendar .calendar-month-body,
+  .view-page-calendar .timetable-scroll,
+  .view-page-calendar .calendar-control-deck .calendar-range-tabs {
+    display: none;
+  }
+
+  .calendar-mobile-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .calendar-mobile-range {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+
+  .calendar-mobile-range button,
+  .calendar-mobile-add {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--ink-soft);
+    background: transparent;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .calendar-mobile-range button.is-active {
+    color: #fff;
+    background: var(--paper-blue);
+  }
+
+  .calendar-mobile-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    color: var(--paper-blue);
+    background: var(--surface);
+    font-weight: 700;
+  }
+
+  .calendar-mobile-add svg,
+  .calendar-agenda-date svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+
+  .calendar-mobile-agenda {
+    display: grid;
+    padding: 5px 14px 14px;
+  }
+
+  .calendar-agenda-day {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .calendar-agenda-day:last-child { border-bottom: 0; }
+
+  .calendar-agenda-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 35px;
+    padding: 0 3px;
+    border: 0;
+    color: var(--ink-soft);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .calendar-agenda-date strong {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .calendar-agenda-day.is-today .calendar-agenda-date strong {
+    color: #fff;
+    background: var(--paper-blue);
+  }
+
+  .calendar-agenda-date span { flex: 1; font-size: 12px; }
+  .calendar-agenda-date svg { opacity: .6; }
+
+  .calendar-agenda-events {
+    display: grid;
+    gap: 6px;
+    margin: 6px 0 2px 42px;
+  }
+
+  .calendar-agenda-event {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 7px 10px;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    color: var(--ink);
+    background: rgba(238, 246, 243, .8);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .calendar-agenda-event.is-task { background: var(--gold-soft); }
+  .calendar-agenda-event.is-exam { background: #e4edf7; }
+  .calendar-agenda-event.is-academic { background: #e7eee9; }
+  .calendar-agenda-event.is-done { opacity: .55; }
+  .calendar-agenda-event span { color: var(--paper-blue); font-size: 11px; }
+  .calendar-agenda-event strong { overflow-wrap: anywhere; font-size: 12px; font-weight: 600; }
+  .calendar-agenda-more { justify-self: start; border: 0; color: var(--paper-blue); background: transparent; font-size: 12px; cursor: pointer; }
+
+  .view-page-calendar .calendar-side {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .view-page-calendar .exam-countdown-card,
+  .view-page-calendar .calendar-side > .calendar-tools:last-child {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .view-page-calendar .calendar-control-deck .calendar-filter-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .view-page-calendar .calendar-control-deck .calendar-filter-row label {
+    padding: 7px 4px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .view-page-calendar .calendar-control-deck .calendar-filter-row input { display: block; margin: 0 auto 4px; }
+
+  .view-page-ai-chat {
+    height: calc(100dvh - 14px);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .view-page-ai-chat .ai-view-mode-bar { flex: 0 0 auto; margin-bottom: 8px; }
+  .view-page-ai-chat .ai-view-mode-bar > span { display: none; }
+
+  .view-page-ai-chat .ai-chat-shell,
+  .view-page-ai-chat .ai-chat-shell.is-history-collapsed {
+    position: relative;
+    flex: 1 1 auto;
+    display: block;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .view-page-ai-chat .ai-chat-main {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .view-page-ai-chat .ai-chat-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .view-page-ai-chat .ai-chat-history {
+    position: absolute;
+    z-index: 6;
+    inset: 0;
+    display: flex;
+    width: min(310px, 86vw);
+    max-height: none;
+    padding: 14px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    box-shadow: 12px 0 28px rgba(20, 49, 51, .15);
+  }
+
+  .view-page-ai-chat .ai-chat-shell.is-history-collapsed .ai-chat-history { display: none; }
+  .view-page-ai-chat .ai-history-head { grid-template-columns: minmax(0, 1fr) 36px; }
+  .ai-mobile-history-close { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; }
+  .ai-mobile-history-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .view-page-ai-chat .ai-chat-head { gap: 8px; padding: 12px; }
+  .view-page-ai-chat .ai-chat-head h2 { font-size: 16px; }
+  .view-page-ai-chat .ai-chat-composer { padding: 9px 11px 10px; }
+  .view-page-ai-chat .ai-chat-composer textarea { min-height: 52px; max-height: 110px; }
+  .view-page-ai-chat .ai-send-hint,
+  .view-page-ai-chat .ai-permission-note { display: none; }
+  .view-page-ai-chat .ai-model-callout { margin: 8px 11px; padding: 10px; }
+  .view-page-ai-chat .ai-chat-empty { margin: auto; padding: 12px 0; }
+  .view-page-ai-chat .ai-chat-empty .ai-chat-orb { width: 42px; height: 42px; }
+  .view-page-ai-chat .ai-prompt-grid { grid-template-columns: 1fr; }
+  .view-page-ai-chat .ai-prompt-grid button { min-height: 36px; }
+
+  .practice-stage-switch { width: 100%; }
+  .practice-stage-switch button { flex: 1 1 0; min-width: 0; padding: 0 5px; }
+  .practice-subnav { width: 100%; margin-left: 0; overflow-x: auto; }
+  .practice-subnav button { flex: 0 0 auto; padding-inline: 10px; }
+  .view-page-practice .exam-capture-bar { padding: 14px; }
+  .exam-capture-start-grid { grid-template-columns: 1fr; gap: 9px; }
+  .exam-capture-start-grid button { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 10px; min-height: 0; padding: 13px; }
+  .exam-capture-start-grid button > span { grid-row: 1 / span 3; width: 31px; height: 31px; }
+  .exam-capture-start-grid strong { font-size: 17px; }
+  .exam-capture-start-grid small { font-size: 11px; }
+  .exam-capture-start-grid em { margin-top: 3px; }
+  .view-page-practice .exam-capture-bar > div:last-child { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .view-page-practice .exam-capture-choice { grid-template-columns: 1fr; min-height: 83px; padding: 10px; }
+  .view-page-practice .exam-capture-choice > span { grid-row: auto; width: 28px; height: 28px; }
+  .view-page-practice .exam-capture-choice small { font-size: 10px; }
+  .view-page-practice .exam-refresh-button { grid-column: 1 / -1; min-height: 34px; }
+  .view-page-practice .review-card { grid-template-columns: 1fr; gap: 12px; padding: 17px; }
+
+  .view-page-knowledge .reader-layout { min-height: 0; gap: 10px; }
+  .view-page-knowledge .reader-paper { border-radius: 13px; }
+  .view-page-knowledge .reader-toolbar { gap: 6px; }
+  .view-page-knowledge .reader-toolbar button { min-height: 34px; padding-inline: 9px; font-size: 11px; }
+  .view-page-knowledge .annotation-panel { border-radius: 13px; }
+
+  .view-page-literature .literature-heading { padding: 15px; }
+  .view-page-literature .literature-heading-tools { gap: 8px; }
+  .view-page-literature .literature-heading-stats span { padding: 4px 7px; }
+  .view-page-literature .literature-reading-head { padding: 17px; }
+  .view-page-literature .literature-reading-head h2 { font-size: 27px; }
+
+  .view-page-data .science-hero--catalog { padding: 16px; }
+  .view-page-data .science-hero h1 { font-size: 26px; }
+  .view-page-data .science-experiment-row { padding-block: 14px; }
+  .view-page-data .science-catalog-results-head { align-items: center; }
+  .view-page-data .science-catalog-results-head h2 { font-size: 19px; }
+  .view-page-data .science-catalog-results-head p { font-size: 11px; }
+  .view-page-data .science-catalog-filters { margin-top: 2px; }
+  .science-experiment-path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 15px; }
+  .science-experiment-path > span,
+  .science-experiment-path > button { justify-content: center; padding-inline: 7px; font-size: 11px; }
+  .science-experiment-path > button { grid-column: 1 / -1; }
+
+  .view-page-career .growth-hero { padding: 15px 17px; }
+  .view-page-career .growth-hero h1 { font-size: 25px; }
+  .view-page-career .growth-hero-seal { min-width: 70px; }
+  .view-page-career .growth-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .view-page-career .growth-metric-card { min-height: 100px; padding: 11px; }
+
+  .view-page-today .today-dashboard-grid { --ui-grid-row: 150px; }
+  .view-page-today .next-action-panel,
+  .view-page-today .focus-orbit { padding: 16px; }
+}
