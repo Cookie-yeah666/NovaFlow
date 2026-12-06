@@ -6,11 +6,12 @@
   const SECTION_KEY = 'studyforge-office-section';
   const SECTION_LABELS = {
     home: '校园',
+    services: '办事大厅',
     chat: '对话办事',
     card: '校园卡补办',
     repair: '网络报修',
     leave: '请假申请',
-    workorders: '工单中心',
+    workorders: '我的办理',
     approvals: '审批中心',
     handoff: '人工坐席',
     knowledge: '制度知识库',
@@ -186,17 +187,27 @@
   }
 
   function syncOfficeNav(section = state.section) {
-    $$('.office-nav [data-office-section]').forEach((button) => {
-      button.classList.toggle('is-active', button.dataset.officeSection === section);
+    $$('#office-nav [data-office-section]').forEach((button) => {
+      const active = button.dataset.officeSection === section;
+      button.classList.toggle('is-active', active);
+      if (active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    $$('#office-nav .workspace-nav-group').forEach((group) => {
+      const active = Boolean(group.querySelector(`[data-office-section="${section}"]`));
+      group.classList.toggle('is-current', active);
+      if (active) group.open = true;
     });
   }
 
   function updateStaffNavigation() {
     const isStaff = Boolean(state.overview?.user?.is_staff);
-    $$('.office-nav [data-office-section="approvals"], .office-nav [data-office-section="handoff"], .office-nav [data-office-section="audit"], .office-nav [data-office-section="directory"], .office-nav [data-office-section="evaluation"], .office-nav [data-office-section="system"]')
+    $$('#office-nav [data-office-section="approvals"], #office-nav [data-office-section="handoff"], #office-nav [data-office-section="audit"], #office-nav [data-office-section="directory"], #office-nav [data-office-section="evaluation"], #office-nav [data-office-section="system"]')
       .forEach((button) => {
         button.hidden = !isStaff;
       });
+    const staffGroup = $('#office-nav [data-office-group="staff"]');
+    if (staffGroup) staffGroup.hidden = !isStaff;
   }
 
   function setSection(section, { render = true } = {}) {
@@ -249,6 +260,7 @@
       }
       let html = '';
       if (section === 'home') html = await renderHome();
+      else if (section === 'services') html = renderServices();
       else if (section === 'chat') html = await renderChat();
       else if (['card', 'repair', 'leave'].includes(section)) html = renderService(section);
       else if (section === 'workorders') html = await renderWorkorders();
@@ -273,6 +285,37 @@
     } catch (error) {
       root.innerHTML = errorHtml(error);
     }
+  }
+
+  function renderServices() {
+    const services = [
+      { section: 'card', iconName: 'ticket', name: '校园卡补办', detail: '挂失、补办、预约与回执', category: '校园生活' },
+      { section: 'repair', iconName: 'refresh', name: '网络报修', detail: '提交网络故障并查看处理进度', category: '设施服务' },
+      { section: 'leave', iconName: 'calendar', name: '请假申请', detail: '填写请假信息并跟进审批', category: '学籍事务' },
+      { section: 'lostfound', iconName: 'search', name: '失物招领', detail: '发布和查找校园失物信息', category: '校园生活' },
+      { section: 'feedback', iconName: 'pen', name: '意见反馈', detail: '提交建议或问题，查看反馈记录', category: '沟通反馈' },
+    ];
+    return `
+      <header class="office-section-head">
+        <div><span class="office-eyebrow">CAMPUS SERVICES</span><h1>办事大厅</h1><p>按事项找到入口，提交后可在“我的办理”查看进度。</p></div>
+      </header>
+      <div class="office-service-directory">
+        ${services.map((service) => `
+          <button type="button" class="office-action-card office-directory-card" data-office-section="${service.section}">
+            <span class="office-action-icon">${icon(service.iconName)}</span>
+            <small>${service.category}</small>
+            <h3>${service.name}</h3>
+            <p>${service.detail}</p>
+            <em>进入事项 ${icon('arrow')}</em>
+          </button>`).join('')}
+      </div>
+      <div class="office-directory-help">
+        <div><strong>还不确定该办什么？</strong><p>可以直接描述问题，或先查阅校园制度。</p></div>
+        <div class="office-section-actions">
+          <button type="button" class="office-button-secondary" data-office-section="chat">${icon('spark')}对话办事</button>
+          <button type="button" class="office-button-secondary" data-office-section="knowledge">${icon('book')}办事指南</button>
+        </div>
+      </div>`;
   }
 
   async function renderHome() {
@@ -309,8 +352,8 @@
           <h1>把校园事务，<br><em>办得清楚。</em></h1>
           <p>从补卡、报修、请假到审批与制度查询，保留每一步确认、回执和审计记录。学习与校园事务共用一个账号，彼此的数据边界保持独立。</p>
           <div class="office-hero-actions">
-            <button type="button" class="office-button-primary" data-office-section="chat">${icon('spark')}打开对话办事</button>
-            <button type="button" class="office-button-secondary" data-office-section="workorders">${icon('ticket')}查看工单中心</button>
+            <button type="button" class="office-button-primary" data-office-section="services">${icon('grid')}打开办事大厅</button>
+            <button type="button" class="office-button-secondary" data-office-section="workorders">${icon('ticket')}查看我的办理</button>
           </div>
         </div>
         <aside class="office-hero-aside">
@@ -351,6 +394,7 @@
           <em>发起申请 ${icon('arrow')}</em>
         </button>
       </div>
+      <div class="office-all-services"><span>更多校园事项</span><button type="button" class="office-button-quiet" data-office-section="services">查看全部事项 ${icon('arrow')}</button></div>
       <div class="office-columns">
         <section class="office-panel">
           <header class="office-panel-head">
@@ -601,7 +645,7 @@
       : `<tr><td colspan="6">${emptyHtml('暂无工单', '发起一次校园卡补办、网络报修或请假后，办理记录会出现在这里。')}</td></tr>`;
     return `
       <header class="office-section-head">
-        <div><span class="office-eyebrow">WORK ORDERS</span><h1>工单中心</h1><p>查看每张工单的状态、回执、节点轨迹和审计记录。学生只能看到自己的事项，工作人员按权限查看。</p></div>
+        <div><span class="office-eyebrow">WORK ORDERS</span><h1>我的办理</h1><p>查看每张工单的状态、回执、节点轨迹和审计记录。学生只能看到自己的事项，工作人员按权限查看。</p></div>
         <div class="office-section-actions"><button type="button" class="office-button-secondary" data-office-refresh>${icon('refresh')}刷新</button></div>
       </header>
       <div class="office-table-panel">

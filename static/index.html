@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/static/desktop.css?v=20261127-1">
   <link rel="stylesheet" href="/static/styles/features/literature.css?v=20261130-hotfix4">
   <link rel="stylesheet" href="/static/features/internships/internships.css?v=20261203-review-fixes-2">
-  <link rel="stylesheet" href="/static/office.css?v=20261203-novaflow-1">
+  <link rel="stylesheet" href="/static/office.css?v=20261207-campus-ia-2">
   <link rel="stylesheet" href="/static/life.css?v=20261207-life-ui-3">
   <link rel="stylesheet" href="/static/features/life/finance/finance.css?v=20261205-finance-1">
   <link rel="stylesheet" href="/static/features/watch/watch.css?v=20261207-life-ui-3">
@@ -95,39 +95,52 @@
         <button type="button" class="nav-item is-active" data-view="today">
           <svg><use href="#icon-home"></use></svg><span>今天</span>
         </button>
-        <button type="button" class="nav-item" data-view="ai-chat">
-          <svg><use href="#icon-spark"></use></svg><span>AI 对话</span>
-        </button>
+        <details class="workspace-nav-group" data-learning-group="learning" open>
+          <summary>学习</summary>
         <button type="button" class="nav-item" data-view="calendar">
           <svg><use href="#icon-calendar"></use></svg><span>计划日历</span>
-        </button>
-        <button type="button" class="nav-item" data-view="knowledge">
-          <svg><use href="#icon-book"></use></svg><span>资料知识库</span>
         </button>
         <button type="button" class="nav-item" data-view="practice">
           <svg><use href="#icon-pen"></use></svg><span>练习与错题</span>
         </button>
+        <button type="button" class="nav-item" data-view="knowledge">
+          <svg><use href="#icon-book"></use></svg><span>资料知识库</span>
+        </button>
+        </details>
+        <details class="workspace-nav-group" data-learning-group="research">
+          <summary>研究</summary>
         <button type="button" class="nav-item" data-view="literature">
           <svg><use href="#icon-paper"></use></svg><span>文献研究</span>
         </button>
         <button type="button" class="nav-item" data-view="data">
           <svg><use href="#icon-chart"></use></svg><span>实验与数据处理</span>
         </button>
+        </details>
+        <details class="workspace-nav-group" data-learning-group="growth">
+          <summary>成长</summary>
         <button type="button" class="nav-item" data-view="internships" hidden>
           <svg><use href="#icon-folder"></use></svg><span>实习机会</span>
         </button>
         <button type="button" class="nav-item" data-view="career">
           <svg><use href="#icon-portfolio"></use></svg><span>成长档案</span>
         </button>
+        </details>
+        <div class="workspace-nav-tools">
+          <button type="button" class="nav-item" data-view="ai-chat">
+            <svg><use href="#icon-spark"></use></svg><span>AI 对话</span>
+          </button>
+        </div>
       </nav>
 
       <div class="mode-label office-mode-label" id="office-mode-label" hidden>校园事务</div>
       <nav class="office-nav" id="office-nav" aria-label="校园导航" hidden>
         <button type="button" class="nav-item" data-office-section="home">
-          <svg><use href="#icon-grid"></use></svg><span>事务总览</span>
+          <svg><use href="#icon-grid"></use></svg><span>校园首页</span>
         </button>
-        <button type="button" class="nav-item" data-office-section="chat">
-          <svg><use href="#icon-spark"></use></svg><span>对话办事</span>
+        <details class="workspace-nav-group" data-office-group="services" open>
+          <summary>办事大厅</summary>
+        <button type="button" class="nav-item" data-office-section="services">
+          <svg><use href="#icon-grid"></use></svg><span>全部事项</span>
         </button>
         <button type="button" class="nav-item" data-office-section="card">
           <svg><use href="#icon-ticket"></use></svg><span>校园卡补办</span>
@@ -138,26 +151,34 @@
         <button type="button" class="nav-item" data-office-section="leave">
           <svg><use href="#icon-calendar"></use></svg><span>请假申请</span>
         </button>
-        <button type="button" class="nav-item" data-office-section="workorders">
-          <svg><use href="#icon-folder"></use></svg><span>工单中心</span>
-        </button>
-        <button type="button" class="nav-item" data-office-section="approvals" hidden>
-          <svg><use href="#icon-shield"></use></svg><span>审批中心</span>
-        </button>
-        <button type="button" class="nav-item" data-office-section="handoff" hidden>
-          <svg><use href="#icon-users"></use></svg><span>人工坐席</span>
-        </button>
-        <button type="button" class="nav-item" data-office-section="knowledge">
-          <svg><use href="#icon-book"></use></svg><span>制度知识库</span>
-        </button>
         <button type="button" class="nav-item" data-office-section="lostfound">
           <svg><use href="#icon-search"></use></svg><span>失物招领</span>
         </button>
         <button type="button" class="nav-item" data-office-section="feedback">
           <svg><use href="#icon-pen"></use></svg><span>意见反馈</span>
         </button>
+        </details>
+        <button type="button" class="nav-item" data-office-section="workorders">
+          <svg><use href="#icon-folder"></use></svg><span>我的办理</span>
+        </button>
         <button type="button" class="nav-item" data-office-section="notifications">
           <svg><use href="#icon-bell"></use></svg><span>通知中心</span>
+        </button>
+        <div class="workspace-nav-tools">
+        <button type="button" class="nav-item" data-office-section="chat">
+          <svg><use href="#icon-spark"></use></svg><span>对话办事</span>
+        </button>
+        <button type="button" class="nav-item" data-office-section="knowledge">
+          <svg><use href="#icon-book"></use></svg><span>办事指南</span>
+        </button>
+        </div>
+        <details class="workspace-nav-group office-staff-group" data-office-group="staff" hidden>
+          <summary>工作人员</summary>
+        <button type="button" class="nav-item" data-office-section="approvals" hidden>
+          <svg><use href="#icon-shield"></use></svg><span>审批中心</span>
+        </button>
+        <button type="button" class="nav-item" data-office-section="handoff" hidden>
+          <svg><use href="#icon-users"></use></svg><span>人工坐席</span>
         </button>
         <button type="button" class="nav-item" data-office-section="audit" hidden>
           <svg><use href="#icon-chart"></use></svg><span>审计留痕</span>
@@ -171,6 +192,7 @@
         <button type="button" class="nav-item" data-office-section="system" hidden>
           <svg><use href="#icon-settings"></use></svg><span>系统状态</span>
         </button>
+        </details>
       </nav>
 
       <div class="mode-label life-mode-label" id="life-mode-label" hidden>生活工作台</div>
@@ -240,8 +262,8 @@
   <script src="/static/vendor/katex/katex.min.js" defer></script>
   <script src="/static/vendor/katex/contrib/auto-render.min.js" defer></script>
   <script src="/static/vendor/plotly.min.js" defer></script>
-  <script src="/static/app.js?v=20261203-novaflow-1" defer></script>
-  <script src="/static/office.js?v=20261203-novaflow-1" defer></script>
+  <script src="/static/app.js?v=20261207-campus-ia-2" defer></script>
+  <script src="/static/office.js?v=20261207-campus-ia-2" defer></script>
   <script src="/static/vendor/hls/hls.min.js" defer></script>
   <script src="/static/vendor/mpegts/mpegts.js" defer></script>
   <script src="/static/vendor/mux/mux.min.js" defer></script>

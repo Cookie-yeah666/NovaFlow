@@ -205,14 +205,19 @@ const PAGE_COPY_DEFAULTS = {
 
 const DEFAULT_WORKSPACE_ORDER = [
   'today',
-  'ai-chat',
   'calendar',
-  'knowledge',
   'practice',
+  'knowledge',
   'literature',
   'data',
   'internships',
   'career',
+  'ai-chat',
+];
+
+const PREVIOUS_WORKSPACE_ORDER = [
+  'today', 'ai-chat', 'calendar', 'knowledge', 'practice',
+  'literature', 'data', 'internships', 'career',
 ];
 
 const HIDDEN_WORKSPACES = new Set(['internships']);
@@ -641,9 +646,7 @@ function setView(view, { updateHash = true, resetPractice = true } = {}) {
     history.pushState(null, '', `#/${view}`);
   }
   $('#current-title').textContent = titles[view];
-  $$('#learning-nav .nav-item').forEach((item) => {
-    item.classList.toggle('is-active', item.dataset.view === view);
-  });
+  syncLearningNav(view);
   window.StudyForgeOffice?.setActive?.(
     view === 'office' || view === 'life' ? view : 'study',
   );
@@ -771,9 +774,7 @@ function navigateFromLocation() {
     setView(route.view, { updateHash: false, resetPractice: false });
   } else {
     $('#current-title').textContent = titles[route.view];
-    $$('#learning-nav .nav-item').forEach((item) => {
-      item.classList.toggle('is-active', item.dataset.view === route.view);
-    });
+    syncLearningNav(route.view);
     render();
   }
   requestAnimationFrame(() => {
@@ -993,6 +994,12 @@ function mergedPreferences(value) {
       )
     : [...DEFAULT_PREFERENCES.workspace_order];
   if ((
+    order.length === PREVIOUS_WORKSPACE_ORDER.length
+    && order.every((key, index) => key === PREVIOUS_WORKSPACE_ORDER[index])
+  ) || (
+    order.length === PREVIOUS_WORKSPACE_ORDER.filter((key) => !HIDDEN_WORKSPACES.has(key)).length
+    && order.every((key, index) => key === PREVIOUS_WORKSPACE_ORDER.filter((item) => !HIDDEN_WORKSPACES.has(item))[index])
+  ) || (
     order.length === LEGACY_WORKSPACE_ORDER.length
     && order.every((key, index) => key === LEGACY_WORKSPACE_ORDER[index])
   ) || (
@@ -1021,18 +1028,38 @@ function mergedPreferences(value) {
   };
 }
 
+function syncLearningNav(view = state.view) {
+  $$('#learning-nav .nav-item').forEach((item) => {
+    const active = item.dataset.view === view;
+    item.classList.toggle('is-active', active);
+    if (active) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  $$('#learning-nav .workspace-nav-group').forEach((group) => {
+    const active = Boolean(group.querySelector(`.nav-item[data-view="${view}"]`));
+    group.classList.toggle('is-current', active);
+    if (active) group.open = true;
+  });
+}
+
 function applyWorkspacePreferences() {
   const preferences = mergedPreferences(state.preferences);
   state.preferences = preferences;
-  const nav = $('.main-nav');
+  const nav = $('#learning-nav');
   preferences.workspace_order.forEach((view) => {
     const item = nav?.querySelector(`.nav-item[data-view="${view}"]`);
-    if (item) nav.appendChild(item);
+    if (item && item.parentElement?.classList.contains('workspace-nav-group')) {
+      item.parentElement.appendChild(item);
+    }
   });
   $$('#learning-nav .nav-item').forEach((item) => {
     item.hidden = HIDDEN_WORKSPACES.has(item.dataset.view)
       || !preferences.visible_workspaces.includes(item.dataset.view);
   });
+  $$('#learning-nav .workspace-nav-group').forEach((group) => {
+    group.hidden = !Array.from(group.querySelectorAll('.nav-item')).some((item) => !item.hidden);
+  });
+  syncLearningNav();
   const accountButton = $('#account-settings-button');
   if (accountButton) {
     const displayName = state.user?.anonymous
@@ -1208,19 +1235,33 @@ async function saveProfile(form) {
   }
 }
 
+function renderWorkspaceOrderRows(preferences) {
+  const groups = [
+    ['首页', ['today']],
+    ['学习', ['calendar', 'practice', 'knowledge']],
+    ['研究', ['literature', 'data']],
+    ['成长', ['internships', 'career']],
+    ['辅助入口', ['ai-chat']],
+  ];
+  return groups.map(([label, keys]) => {
+    const sorted = preferences.workspace_order.filter((key) => keys.includes(key));
+    return `<div class="workspace-order-group-label">${label}</div>${sorted.map((key) => `
+      <div class="workspace-order-row" data-workspace-order-row="${key}">
+        <label class="workspace-visibility-row"><input type="checkbox" data-workspace-visible="${key}" ${preferences.visible_workspaces.includes(key) ? 'checked' : ''}><span>${WORKSPACE_LABELS[key]}</span></label>
+        <div class="workspace-order-actions">
+          <button type="button" class="icon-button" data-move-workspace="${key}" data-direction="-1" aria-label="上移 ${WORKSPACE_LABELS[key]}">↑</button>
+          <button type="button" class="icon-button" data-move-workspace="${key}" data-direction="1" aria-label="下移 ${WORKSPACE_LABELS[key]}">↓</button>
+        </div>
+      </div>`).join('')}`;
+  }).join('');
+}
+
 function renderAccountWorkspaceSettings() {
   const preferences = mergedPreferences(state.preferences);
   const activeTab = ['workspace', 'today-layout', 'copy'].includes(state.workspaceSettingsTab)
     ? state.workspaceSettingsTab
     : 'workspace';
-  const workspaceRows = preferences.workspace_order.map((key) => `
-    <div class="workspace-order-row" data-workspace-order-row="${key}">
-      <label class="workspace-visibility-row"><input type="checkbox" data-workspace-visible="${key}" ${preferences.visible_workspaces.includes(key) ? 'checked' : ''}><span>${WORKSPACE_LABELS[key]}</span></label>
-      <div class="workspace-order-actions">
-        <button type="button" class="icon-button" data-move-workspace="${key}" data-direction="-1" aria-label="上移 ${WORKSPACE_LABELS[key]}">↑</button>
-        <button type="button" class="icon-button" data-move-workspace="${key}" data-direction="1" aria-label="下移 ${WORKSPACE_LABELS[key]}">↓</button>
-      </div>
-    </div>`).join('');
+  const workspaceRows = renderWorkspaceOrderRows(preferences);
   const layoutRows = Object.entries(TODAY_WIDGET_LABELS).map(([key, label]) => {
     const item = preferences.today_layout[key] || { visible: true, order: 1, width: 1, height: 1 };
     return `<div class="today-layout-row" data-today-layout-row="${key}">
@@ -1251,7 +1292,7 @@ function renderAccountWorkspaceSettings() {
           <button type="button" role="tab" aria-selected="${activeTab === 'copy'}" data-workspace-settings-tab="copy" class="${activeTab === 'copy' ? 'is-active' : ''}">${icon('pen')}<span>页面标题与说明</span></button>
         </nav>
         <div class="workspace-settings-content">
-          <section role="tabpanel" data-workspace-settings-panel="workspace" class="${activeTab === 'workspace' ? 'is-active' : ''}"><h3>左侧工作台</h3><p>取消勾选后入口隐藏；用 ↑ ↓ 调整上下顺序。</p><div class="workspace-visibility-grid workspace-order-grid">${workspaceRows}</div></section>
+          <section role="tabpanel" data-workspace-settings-panel="workspace" class="${activeTab === 'workspace' ? 'is-active' : ''}"><h3>左侧工作台</h3><p>取消勾选后入口隐藏；用 ↑ ↓ 调整同一分组内的顺序。</p><div class="workspace-visibility-grid workspace-order-grid">${workspaceRows}</div></section>
           <section role="tabpanel" data-workspace-settings-panel="today-layout" class="${activeTab === 'today-layout' ? 'is-active' : ''}"><h3>今天页模块布局</h3><p>横向按 3 格计算，可设置显示、顺序、宽度和高度。</p><div class="today-layout-editor">${layoutRows}</div></section>
           <section role="tabpanel" data-workspace-settings-panel="copy" class="${activeTab === 'copy' ? 'is-active' : ''}"><h3>页面标题与说明</h3><p>大字和小字默认隐藏，也可以按模块开启并修改文案。</p><div class="view-copy-editor">${copyRows}</div></section>
         </div>
@@ -1355,14 +1396,7 @@ function openWorkspaceSettings() {
     ? state.workspaceSettingsTab
     : 'workspace';
   state.workspaceSettingsTab = activeTab;
-  const workspaceRows = preferences.workspace_order.map((key) => `
-    <div class="workspace-order-row" data-workspace-order-row="${key}">
-      <label class="workspace-visibility-row"><input type="checkbox" data-workspace-visible="${key}" ${preferences.visible_workspaces.includes(key) ? 'checked' : ''}><span>${WORKSPACE_LABELS[key]}</span></label>
-      <div class="workspace-order-actions">
-        <button type="button" class="icon-button" data-move-workspace="${key}" data-direction="-1" aria-label="上移 ${WORKSPACE_LABELS[key]}">↑</button>
-        <button type="button" class="icon-button" data-move-workspace="${key}" data-direction="1" aria-label="下移 ${WORKSPACE_LABELS[key]}">↓</button>
-      </div>
-    </div>`).join('');
+  const workspaceRows = renderWorkspaceOrderRows(preferences);
   const layoutRows = Object.entries(TODAY_WIDGET_LABELS).map(([key, label]) => {
     const item = preferences.today_layout[key] || { visible: true, order: 1, width: 1, height: 1 };
     return `<div class="today-layout-row" data-today-layout-row="${key}">
@@ -1395,7 +1429,7 @@ function openWorkspaceSettings() {
           <button type="button" role="tab" aria-selected="${activeTab === 'copy'}" data-workspace-settings-tab="copy" class="${activeTab === 'copy' ? 'is-active' : ''}">${icon('pen')}<span>页面标题与说明</span></button>
         </nav>
         <div class="workspace-settings-content">
-          <section role="tabpanel" data-workspace-settings-panel="workspace" class="${activeTab === 'workspace' ? 'is-active' : ''}"><h3>左侧工作台</h3><p>取消勾选后入口隐藏；用 ↑ ↓ 调整上下顺序。今天始终保留。</p><div class="workspace-visibility-grid workspace-order-grid">${workspaceRows}</div></section>
+          <section role="tabpanel" data-workspace-settings-panel="workspace" class="${activeTab === 'workspace' ? 'is-active' : ''}"><h3>左侧工作台</h3><p>取消勾选后入口隐藏；用 ↑ ↓ 调整同一分组内的顺序。今天始终保留。</p><div class="workspace-visibility-grid workspace-order-grid">${workspaceRows}</div></section>
           <section role="tabpanel" data-workspace-settings-panel="today-layout" class="${activeTab === 'today-layout' ? 'is-active' : ''}"><h3>今天页模块布局</h3><p>页面横向按 3 格计算。可以调整显示、顺序、宽度和高度。</p><div class="today-layout-editor">${layoutRows}</div></section>
           <section role="tabpanel" data-workspace-settings-panel="copy" class="${activeTab === 'copy' ? 'is-active' : ''}"><h3>页面标题与说明</h3><p>每个板块的大字和小字都可以修改，也可以单独隐藏。输入框留空时使用默认文案。</p><div class="view-copy-editor">${copyRows}</div></section>
         </div>
@@ -8646,9 +8680,9 @@ function bindEvents() {
       state.hiddenExampleCourses.clear();
       $$('[data-workspace-visible]').forEach((input) => { input.checked = true; });
       const orderGrid = $('.workspace-order-grid');
-      DEFAULT_PREFERENCES.workspace_order.forEach((key) => {
-        const row = orderGrid?.querySelector(`[data-workspace-order-row="${key}"]`);
-        if (row) orderGrid.appendChild(row);
+      if (orderGrid) orderGrid.innerHTML = renderWorkspaceOrderRows({
+        workspace_order: DEFAULT_PREFERENCES.workspace_order,
+        visible_workspaces: DEFAULT_PREFERENCES.visible_workspaces,
       });
       $$('[data-view-copy-row]').forEach((row) => {
         const title = row.querySelector('[data-view-copy-title]');
@@ -10318,6 +10352,7 @@ async function checkServerFeatures() {
     else HIDDEN_WORKSPACES.add('internships');
     const internshipNav = $('.nav-item[data-view="internships"]');
     if (internshipNav) internshipNav.hidden = !internshipEnabled;
+    applyWorkspacePreferences();
     if (
       !internshipEnabled
       && window.location.hash.startsWith('#/internships')
@@ -10364,7 +10399,7 @@ async function init() {
   }
   state.view = initialRoute.view;
   $('#current-title').textContent = titles[state.view];
-  $$('#learning-nav .nav-item').forEach((item) => item.classList.toggle('is-active', item.dataset.view === state.view));
+  syncLearningNav(state.view);
   try {
     await loadBootstrap();
   } catch (error) {

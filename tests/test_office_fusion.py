@@ -58,7 +58,9 @@ def test_shell_exposes_study_office_switcher_and_assets() -> None:
     assert 'id="office-nav"' in body
     assert "/static/office.js" in body
     assert "/static/office.css" in body
-    assert "事务总览" in body
+    assert "校园首页" in body
+    assert 'data-office-section="services"' in body
+    assert 'data-learning-group="research"' in body
     assert script.status_code == 200
     assert styles.status_code == 200
     assert "/api/v1/office" in script.text
