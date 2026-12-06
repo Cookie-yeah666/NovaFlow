@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import base64
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from app.auth.dependencies import get_current_user
@@ -18,6 +20,78 @@ router = APIRouter(prefix="/life", tags=["生活空间"])
 
 class HabitCreate(BaseModel):
     name: str = Field(min_length=1, max_length=60)
+
+
+class HabitReminder(BaseModel):
+    hour: int = Field(ge=0, le=23)
+    minute: int = Field(ge=0, le=59)
+    days: list[int] = Field(default_factory=lambda: [0, 1, 2, 3, 4, 5, 6])
+
+
+class HabitRecordCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    type: Literal["boolean", "numerical"] = "boolean"
+    question: str = Field(default="", max_length=300)
+    description: str = Field(default="", max_length=3000)
+    color: str = Field(default="#2D7560", max_length=20)
+    frequency_numerator: int = Field(default=1, ge=1, le=31)
+    frequency_denominator: int = Field(default=1, ge=1, le=365)
+    target_value: float = Field(default=0, ge=0)
+    target_type: Literal["at_least", "at_most"] = "at_least"
+    unit: str = Field(default="", max_length=30)
+    category: str = Field(default="", max_length=60)
+    reminder: HabitReminder | None = None
+
+
+class HabitRecordUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=80)
+    type: Literal["boolean", "numerical"] | None = None
+    question: str | None = Field(default=None, max_length=300)
+    description: str | None = Field(default=None, max_length=3000)
+    color: str | None = Field(default=None, max_length=20)
+    frequency_numerator: int | None = Field(default=None, ge=1, le=31)
+    frequency_denominator: int | None = Field(default=None, ge=1, le=365)
+    target_value: float | None = Field(default=None, ge=0)
+    target_type: Literal["at_least", "at_most"] | None = None
+    unit: str | None = Field(default=None, max_length=30)
+    category: str | None = Field(default=None, max_length=60)
+    reminder: HabitReminder | None = None
+
+
+class HabitArchiveRequest(BaseModel):
+    ids: list[str] = Field(min_length=1, max_length=500)
+    archived: bool
+
+
+class HabitIdsRequest(BaseModel):
+    ids: list[str] = Field(min_length=1, max_length=500)
+
+
+class HabitEntryUpdate(BaseModel):
+    state: Literal["unknown", "no", "auto", "yes", "skip"]
+    numeric_value: float | None = Field(default=None, ge=0)
+    notes: str = Field(default="", max_length=3000)
+
+
+class HabitPreferencesUpdate(BaseModel):
+    single_click: bool | None = None
+    skip_enabled: bool | None = None
+    unknown_enabled: bool | None = None
+    midnight_delay: bool | None = None
+    first_weekday: int | None = Field(default=None, ge=0, le=6)
+    animations: bool | None = None
+    hide_completed: bool | None = None
+    oldest_first: bool | None = None
+
+
+class LoopDatabaseImport(BaseModel):
+    filename: str = Field(default="loop.db", max_length=200)
+    content_base64: str = Field(min_length=1, max_length=70_000_000)
+
+
+class CategoryRename(BaseModel):
+    old_name: str = Field(min_length=1, max_length=60)
+    new_name: str = Field(min_length=1, max_length=60)
 
 
 class CheckinToggle(BaseModel):
@@ -95,6 +169,249 @@ def _raise(exc: LifeError) -> None:
 @router.get("/overview")
 def overview(user: AuthUser = Depends(get_current_user)) -> dict[str, Any]:
     return _service().overview(user)
+
+
+@router.post("/habits")
+def create_habit_record(
+    payload: HabitRecordCreate,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().create_habit_record(user, payload.model_dump())
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.get("/habits")
+def list_habits(
+    days: int = Query(default=14, ge=1, le=365),
+    query: str = Query(default="", max_length=200),
+    category: str = Query(default="", max_length=60),
+    status: Literal["all", "completed", "pending", "archived"] = "all",
+    sort: Literal["manual", "name", "color", "score", "status"] = "manual",
+    show_archived: bool = False,
+    hide_completed: bool = False,
+    hide_entered: bool = False,
+    end: str | None = None,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().list_habits(
+            user,
+            days=days,
+            query=query,
+            category=category,
+            status=status,
+            sort=sort,
+            show_archived=show_archived,
+            hide_completed=hide_completed,
+            hide_entered=hide_entered,
+            end=end,
+        )
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.get("/habits/preferences")
+def habit_preferences(
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    return _service().habit_preferences(user)
+
+
+@router.put("/habits/preferences")
+def update_habit_preferences(
+    payload: HabitPreferencesUpdate,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().update_habit_preferences(
+            user,
+            payload.model_dump(exclude_unset=True),
+        )
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.get("/habits/export.json")
+def export_habits_json(
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    return _service().export_habit_json(user)
+
+
+@router.get("/habits/export.csv")
+def export_habits_csv(
+    user: AuthUser = Depends(get_current_user),
+) -> Response:
+    return Response(
+        content=_service().export_habit_csv(user),
+        media_type="application/zip",
+        headers={"Content-Disposition": 'attachment; filename="studyforge-habits.zip"'},
+    )
+
+
+@router.post("/habits/import/loop")
+def import_loop_database(
+    payload: LoopDatabaseImport,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        content = base64.b64decode(payload.content_base64, validate=True)
+        return _service().import_loop_database(user, content)
+    except (ValueError, LifeError) as exc:
+        if isinstance(exc, LifeError):
+            _raise(exc)
+        raise HTTPException(status_code=422, detail={"message": "文件编码无效"}) from exc
+
+
+@router.post("/habits/import")
+def import_habit_backup(
+    payload: LoopDatabaseImport,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        content = base64.b64decode(payload.content_base64, validate=True)
+        return _service().import_habit_backup(user, payload.filename, content)
+    except (ValueError, LifeError) as exc:
+        if isinstance(exc, LifeError):
+            _raise(exc)
+        raise HTTPException(status_code=422, detail={"message": "文件编码无效"}) from exc
+
+
+@router.post("/habits/import/json")
+def import_habits_json(
+    payload: dict[str, Any],
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().import_habit_json(user, payload)
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.put("/habits/categories")
+def rename_habit_category(
+    payload: CategoryRename,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        updated = _service().rename_category(user, payload.old_name, payload.new_name)
+    except LifeError as exc:
+        _raise(exc)
+    return {"updated": updated}
+
+
+@router.post("/habits/archive")
+def archive_habit_records(
+    payload: HabitArchiveRequest,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    if not _service().archive_habits(user, payload.ids, payload.archived):
+        raise HTTPException(status_code=404, detail={"message": "部分习惯不存在"})
+    return {"updated": len(payload.ids), "archived": payload.archived}
+
+
+@router.post("/habits/reorder")
+def reorder_habits(
+    payload: HabitIdsRequest,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        ids = _service().reorder_habits(user, payload.ids)
+    except LifeError as exc:
+        _raise(exc)
+    return {"ids": ids}
+
+
+@router.delete("/habits/bulk")
+def delete_habits_bulk(
+    payload: HabitIdsRequest,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    return {"deleted": _service().delete_habits_bulk(user, payload.ids)}
+
+
+@router.get("/habits/{habit_id}")
+def get_habit_record(
+    habit_id: str,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().get_habit(user, habit_id)
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.get("/habits/{habit_id}/detail")
+def habit_detail(
+    habit_id: str,
+    end: str | None = None,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().habit_detail(user, habit_id, end=end)
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.patch("/habits/{habit_id}")
+def update_habit_record(
+    habit_id: str,
+    payload: HabitRecordUpdate,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().update_habit_record(
+            user,
+            habit_id,
+            payload.model_dump(exclude_unset=True),
+        )
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.delete("/habits/{habit_id}")
+def delete_habit_record(
+    habit_id: str,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    if not _service().delete_habit(user, habit_id):
+        raise HTTPException(status_code=404, detail={"message": "习惯不存在"})
+    return {"deleted": True}
+
+
+@router.get("/habits/{habit_id}/entries")
+def habit_entries(
+    habit_id: str,
+    start: str = Query(min_length=10, max_length=10),
+    end: str = Query(min_length=10, max_length=10),
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().habit_entries(user, habit_id, start, end)
+    except LifeError as exc:
+        _raise(exc)
+
+
+@router.put("/habits/{habit_id}/entries/{entry_date}")
+def set_habit_entry(
+    habit_id: str,
+    entry_date: str,
+    payload: HabitEntryUpdate,
+    user: AuthUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    try:
+        return _service().set_habit_entry(
+            user,
+            habit_id,
+            entry_date,
+            state=payload.state,
+            numeric_value=payload.numeric_value,
+            notes=payload.notes,
+        )
+    except LifeError as exc:
+        _raise(exc)
 
 
 @router.get("/checkins")

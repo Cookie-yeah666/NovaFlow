@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date
+import os
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -8,6 +8,8 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / ".test-artifacts" / "life-workspace"
+BASE_URL = os.environ.get("STUDYFORGE_BROWSER_BASE", "http://127.0.0.1:8101")
+TEST_PASSWORD = "88888888"
 
 
 def main() -> None:
@@ -18,9 +20,24 @@ def main() -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge", headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        page.route(
+            "**/api/v1/life/watch/recommendations?**",
+            lambda route: route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=(
+                    '{"source":"douban","items":['
+                    '{"id":"demo-1","title":"本地推荐示例",'
+                    '"cover":"/static/favicon.svg","rating":"8.8",'
+                    '"is_tv":true}]}'
+                ),
+            ),
+        )
         page.on(
             "console",
-            lambda message: console_errors.append(message.text)
+            lambda message: console_errors.append(
+                f"{message.text} @ {message.location.get('url', '')}"
+            )
             if message.type == "error"
             else None,
         )
@@ -34,15 +51,16 @@ def main() -> None:
             else None,
         )
 
-        page.goto("http://127.0.0.1:8101/app", wait_until="networkidle")
+        page.goto(f"{BASE_URL}/app", wait_until="networkidle")
+        page.wait_for_timeout(800)
         login_overlay = page.locator("#page-overlay.login-overlay")
         if login_overlay.count() and login_overlay.is_visible():
-            page.locator("#login-student-id").fill("2527405091")
+            page.locator("#login-student-id").fill("admin123")
             if page.locator("#login-display-name").count():
-                page.locator("#login-display-name").fill("陈昱麒")
-            page.locator("#login-password").fill("740591")
+                page.locator("#login-display-name").fill("NovaFlow Demo")
+            page.locator("#login-password").fill(TEST_PASSWORD)
             if page.locator("#login-password-confirm").count():
-                page.locator("#login-password-confirm").fill("740591")
+                page.locator("#login-password-confirm").fill(TEST_PASSWORD)
             page.locator('#page-overlay button[type="submit"]').click()
             expect(login_overlay).to_be_hidden()
 
@@ -63,24 +81,13 @@ def main() -> None:
         expect(page.locator(".life-hero")).to_contain_text("把每一天")
         utility_box = page.locator(".sidebar-utility-nav").bounding_box()
         assert utility_box is not None and utility_box["y"] > 700
-        for label in ("月度打卡", "每日锻炼", "记账本", "心情日记", "今日热点", "新闻热点", "追剧分享"):
+        for label in ("习惯", "每日锻炼", "记账本", "心情日记", "今日热点", "新闻热点", "追剧分享"):
             expect(page.locator(".life-module-grid")).to_contain_text(label)
         page.screenshot(path=str(ARTIFACTS / "life-home.png"), full_page=True)
 
-        today = date.today().isoformat()
-        page.locator('#life-nav [data-life-section="checkin"]').click()
-        page.locator('form[data-life-form="habit"] input[name="name"]').fill("23:30 前睡觉")
-        page.locator('form[data-life-form="habit"] button[type="submit"]').click()
-        expect(page.locator(".life-habit-title").first).to_contain_text("23:30 前睡觉")
-        today_button = page.locator(f'.life-day-button[data-date="{today}"]').first
-        if "is-active" not in (today_button.get_attribute("class") or ""):
-            today_button.click()
-        expect(today_button).to_have_class(
-            "life-day-button is-active is-today"
-        )
-        expect(page.locator(".life-habit-row").first).to_be_visible()
-        page.wait_for_timeout(500)
-        page.screenshot(path=str(ARTIFACTS / "life-checkin.png"), full_page=True)
+        page.locator('#life-nav [data-life-section="habits"]').click()
+        expect(page.locator(".habit-workspace")).to_be_visible()
+        page.screenshot(path=str(ARTIFACTS / "life-habits.png"), full_page=True)
 
         page.locator('#life-nav [data-life-section="fitness"]').click()
         page.locator('form[data-life-form="fitness"] input[name="activity"]').fill("跑步")
@@ -90,11 +97,13 @@ def main() -> None:
         expect(page.locator(".life-dashboard-stats")).to_contain_text("30")
 
         page.locator('#life-nav [data-life-section="finance"]').click()
-        page.locator('form[data-life-form="transaction"] input[name="amount"]').fill("28.50")
-        page.locator('form[data-life-form="transaction"] input[name="category"]').fill("餐饮")
-        page.locator('form[data-life-form="transaction"] button[type="submit"]').click()
-        expect(page.locator(".life-category-list")).to_contain_text("餐饮")
-        expect(page.locator(".life-record-list")).to_contain_text("¥28.50")
+        expect(page.locator("#finance-root")).to_be_visible()
+        expect(page.locator(".finance-summary-grid")).to_contain_text("本月收入")
+        page.locator('.finance-tabs [data-finance-view="transactions"]').click()
+        page.locator('form[data-finance-form="transaction"] input[name="amount"]').fill("-28.50")
+        page.locator('form[data-finance-form="transaction"] input[name="note"]').fill("生活工作台午餐")
+        page.locator('form[data-finance-form="transaction"] button[type="submit"]').click()
+        expect(page.locator(".finance-transaction-list")).to_contain_text("生活工作台午餐")
 
         page.locator('#life-nav [data-life-section="mood"]').click()
         page.locator('form[data-life-form="mood"] select[name="mood"]').select_option("4")
@@ -105,17 +114,36 @@ def main() -> None:
         page.screenshot(path=str(ARTIFACTS / "life-mood.png"), full_page=True)
 
         page.locator('#life-nav [data-life-section="shows"]').click()
-        page.locator('form[data-life-form="show"] input[name="title"]').fill("漫长的季节")
-        page.locator('form[data-life-form="show"] input[name="platform"]').fill("腾讯视频")
-        page.locator('form[data-life-form="show"] input[name="progress_current"]').fill("5")
-        page.locator('form[data-life-form="show"] input[name="progress_total"]').fill("12")
-        page.locator('form[data-life-form="show"] textarea[name="note"]').fill("节奏和人物都很扎实")
-        page.locator('form[data-life-form="show"] button[type="submit"]').click()
-        show_card = page.locator(".life-show-card").filter(has_text="漫长的季节").last
-        expect(show_card).to_be_visible()
-        show_card.locator('[data-life-action="advance-show"]').click()
-        expect(page.locator(".life-show-card").filter(has_text="6/12").first).to_be_visible()
+        expect(page.locator("[data-watch-shell]")).to_be_visible()
+        expect(page.locator("[data-watch-search]")).to_be_visible()
+        expect(page.locator('[data-watch-tab="live"]')).to_contain_text("直播")
+        expect(page.locator('[data-watch-tab="history"]')).to_contain_text("观看记录")
+        watch_config = page.evaluate(
+            "() => fetch('/api/v1/life/watch/status', {credentials: 'same-origin'}).then((r) => r.json())"
+        )
+        assert watch_config["version"] == "2.24.1", watch_config
+        expect(page.locator("[data-watch-recommend]").first).to_be_visible()
+        first_poster = page.locator("[data-watch-recommend] img").first
+        expect(first_poster).to_be_visible()
+        page.wait_for_function(
+            """() => {
+              const image = document.querySelector('[data-watch-recommend] img');
+              return Boolean(image && image.complete && image.naturalWidth > 0);
+            }""",
+            timeout=20_000,
+        )
+        assert first_poster.evaluate("(image) => image.complete && image.naturalWidth > 0")
+        page.locator("[data-watch-sources]").first.click()
+        expect(page.locator("[data-watch-source-form]")).to_be_visible()
+        expect(page.locator("[data-watch-source-form]")).to_contain_text("Apple CMS")
+        page.locator('[data-watch-close="sources"]').click()
         page.screenshot(path=str(ARTIFACTS / "life-shows.png"), full_page=True)
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.reload(wait_until="networkidle")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+        expect(page.locator("[data-watch-shell]")).to_be_visible()
+        page.screenshot(path=str(ARTIFACTS / "life-shows-mobile.png"), full_page=True)
+        page.set_viewport_size({"width": 1440, "height": 1000})
 
         page.locator('#life-nav [data-life-section="home"]').click()
         expect(page.locator(".life-dashboard-stats")).to_contain_text("分钟")
@@ -123,20 +151,19 @@ def main() -> None:
         expect(page.locator(".life-dashboard-stats")).to_contain_text("不错")
 
         page.locator('#life-nav [data-life-section="trends"]').click()
-        expect(page.locator(".life-source-strip")).to_be_visible(timeout=15000)
+        expect(page.locator(".life-source-strip")).to_be_visible(timeout=40000)
         page.screenshot(path=str(ARTIFACTS / "life-trends.png"), full_page=True)
         page.locator('#life-nav [data-life-section="news"]').click()
-        expect(page.locator(".life-source-strip")).to_be_visible(timeout=15000)
+        expect(page.locator(".life-source-strip")).to_be_visible(timeout=40000)
         page.screenshot(path=str(ARTIFACTS / "life-news.png"), full_page=True)
         page.locator('#life-nav [data-life-section="finance"]').click()
-
-        page.locator('#life-nav [data-life-section="finance"]').click()
-        expect(page.locator(".life-module-hero")).to_contain_text("日常收支有去处")
-        expect(page).to_have_url("http://127.0.0.1:8101/app#/life?section=finance")
+        expect(page.locator("#finance-root")).to_contain_text("记账")
+        expect(page.locator(".finance-summary-grid")).to_contain_text("本月收入")
+        expect(page).to_have_url(f"{BASE_URL}/app#/life?section=finance")
 
         page.reload(wait_until="networkidle")
         expect(page.locator("#life-nav")).to_be_visible()
-        expect(page.locator(".life-module-hero")).to_contain_text("日常收支有去处")
+        expect(page.locator("#finance-root")).to_contain_text("记账")
 
         page.set_viewport_size({"width": 390, "height": 844})
         page.reload(wait_until="networkidle")

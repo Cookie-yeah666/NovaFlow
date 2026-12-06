@@ -45,8 +45,10 @@ FORBIDDEN_PATTERNS = {
 ALLOWED_RUNTIME_ROOT_NAMES = {
     "app",
     "static",
+    "integrations",
     "Lib",
     "runtime-manifest.json",
+    "VERSION",
 }
 ALLOWED_RUNTIME_ROOT_PATTERNS = {
     "*.dll",
@@ -55,8 +57,10 @@ ALLOWED_RUNTIME_ROOT_PATTERNS = {
     "*.zip",
     "*.cat",
     "*.txt",
+    "*.md",
     "*. _pth".replace(" ", ""),
 }
+RESOURCE_ROOTS = ("app", "static", "integrations")
 DEV_CREDENTIAL_LITERALS = ("2527405091", "740591")
 LOCAL_PATH_LITERALS = ("D:\\Qoder", "C:\\Users\\123")
 ALLOWED_SENSITIVE_PATHS = {
@@ -153,14 +157,14 @@ def scan_extracted(root: Path) -> dict:
                 }
             )
         else:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
             expected = {
                 item["path"]: item["sha256"]
                 for item in manifest.get("files", [])
                 if isinstance(item, dict) and item.get("path") and item.get("sha256")
             }
             actual: dict[str, str] = {}
-            for prefix in ("app", "static"):
+            for prefix in RESOURCE_ROOTS:
                 for path in (runtime_root / prefix).rglob("*"):
                     if path.is_file():
                         actual[path.relative_to(runtime_root).as_posix()] = sha256(path)

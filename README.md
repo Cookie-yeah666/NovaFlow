@@ -1,6 +1,6 @@
 # NovaFlow
 
-**v0.2.0** · 面向大学生的学研闭环 AI 工作空间
+**v0.3.0** · 面向大学生的学研闭环 AI 工作空间
 
 NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献研究、实验数据、
 成长记录与桌面端 Agent 放在同一个工作空间中。它不是一组彼此割裂的 AI
@@ -9,7 +9,7 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 
 ![NovaFlow 今日工作台](static/portal/assets/today.webp)
 
-> 当前状态：`v0.2.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
+> 当前状态：`v0.3.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
 
 ## 为什么是 NovaFlow
 
@@ -52,7 +52,11 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 
 - 实习中心提供职位发现、匹配解释、收藏和来源健康状态。
 - 成长档案基于真实学习证据生成阶段回顾、目标与行动建议。
-- 生活工作区包含习惯打卡、锻炼、收支预算、心情日记和稍后读。
+- 生活工作区包含习惯工作台、锻炼、原生记账、心情日记、热点和追剧。
+- 习惯工作台支持灵活频率、量化目标、跳过/未知状态、历史补录、提醒、
+  强度与连续分析、归档、JSON/CSV 导出，以及 Loop/Tickmate/Rewire/HabitBull 导入。
+- 原生记账提供多账户、信封预算、拆分/转账、标签、对账、规则、定时交易、
+  CSV/OFX/QIF 导入、报表、备份恢复和多端结构化同步。
 - 数据按账号和功能模块隔离，不使用演示记录冒充真实学习数据。
 
 ### Web 与 Desktop
@@ -68,8 +72,8 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 
 - Windows 10/11 x64
 - Python 3.12 或更高版本
-- 仅在开发和构建 Desktop 时需要 Node.js、Rust、Visual Studio C++ Build
-  Tools、Windows SDK 与 WebView2
+- 开发和构建 Desktop 时需要 Node.js、Rust、Visual Studio C++ Build Tools、
+  Windows SDK 与 WebView2；安装正式 Desktop 包的用户不需要预装 Node.js
 
 ### Windows 一键启动
 
@@ -83,6 +87,25 @@ python -m pip install -r requirements.txt
 ```
 
 启动后访问 [http://127.0.0.1:8100](http://127.0.0.1:8100)。
+
+### 追剧板块
+
+NovaFlow 的“生活 → 追剧”是原生页面：搜索、详情、换源、播放器、收藏、
+历史、订阅、直播、EPG 和设置由 NovaFlow 自己的 FastAPI/SQLite 与原生
+JavaScript 承接，不使用 iframe。LibreTV 2.24.1 作为行为基线和回滚兼容层，
+其 loopback 服务在 `127.0.0.1:8110` 由 NovaFlow 自动管理。
+
+Desktop 安装包已经内嵌 Python、Node.js 与 LibreTV standalone，最终用户无需
+安装 Node.js、执行 `npm ci` 或手动构建。Web 开发模式仍需在
+`integrations/libretv` 安装依赖并构建；独立密码只从本机 `.env` 读取。
+
+点播源与直播源在追剧页的“数据源”面板中添加。项目不内置任何第三方影视
+或直播源，不绕过 DRM、付费墙或登录限制；来源合法性和可用性由使用者自行
+确认。HLS 下载在浏览器中执行，支持 AES-128、分片并发、广告/跳过区间过滤、
+暂停和取消；不支持文件系统直写的浏览器会退回普通 Blob 下载。
+
+真实第三方来源验收步骤见
+[`docs/testing/LIBRETV_REAL_SOURCE_ACCEPTANCE.md`](docs/testing/LIBRETV_REAL_SOURCE_ACCEPTANCE.md)。
 
 本地演示启动脚本会设置本机演示账号：
 
@@ -174,6 +197,7 @@ node --check static/growth.js
 ```powershell
 python tests/browser_smoke.py
 python tests/growth_browser_smoke.py
+python tests/browser_life_habits.py
 python tests/browser_life_workspace.py
 ```
 
@@ -182,7 +206,7 @@ python tests/browser_life_workspace.py
 
 ## 版本与回档
 
-- 当前版本：`v0.2.0`
+- 当前版本：`v0.3.0`
 - [版本变更记录](CHANGELOG.md)
 - [版本更新与回档规则](docs/development/VERSIONING_AND_ROLLBACK.md)
 - [发布检查清单](docs/deployment/RELEASE_CHECKLIST.md)
@@ -206,4 +230,6 @@ python tests/browser_life_workspace.py
 - 项目仍处于 `0.x` 开发阶段，不保证数据库、API 或插件接口完全稳定。
 - macOS 桌面端尚未提供可用安装包。
 - Windows 安装包尚未配置正式 Authenticode 签名。
-- 真实模型回答质量、第三方数据源可用性和云端部署状态需要持续验收。
+- 真实模型回答质量、第三方影视/直播源可用性和云端部署状态需要持续验收。
+- Web 习惯提醒仅在浏览器页面打开期间调度；系统级后台提醒、Android Widget
+  和相机能力属于后续手机端范围。

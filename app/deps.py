@@ -20,6 +20,8 @@ from app.auth.legacy_migration import LegacyMigrationService
 from app.auth.verification import UnavailableVerificationSender
 from app.config import Settings, get_settings
 from app.exambank.store import ExamBankStore
+from app.finance.service import FinanceService
+from app.finance.store import FinanceStore
 from app.growth.service import GrowthService
 from app.growth.store import GrowthStore
 from app.internships.service import InternshipService
@@ -33,6 +35,8 @@ from app.literature.model_client import build_literature_ai
 from app.literature.service import LiteratureService
 from app.literature.store import LiteratureStore
 from app.life.service import LifeService
+from app.life.watch.service import WatchService
+from app.life.watch.store import WatchStore
 from app.office.service import OfficeService
 from app.science.service import ScienceService
 from app.science.store import ScienceStore
@@ -127,7 +131,18 @@ class StudyForgeContainer:
             ai=build_literature_ai(self.settings),
         )
         self.office = OfficeService(self.settings.office_db_path)
-        self.life = LifeService(self.settings.life_db_path)
+        self.finance = FinanceService(
+            FinanceStore(self.settings.life_db_path),
+            legacy_db_path=self.settings.life_db_path,
+            sync_service=self.sync,
+        )
+        self.life = LifeService(
+            self.settings.life_db_path,
+            finance_service=self.finance,
+        )
+        self.watch_native = WatchService(
+            WatchStore(self.settings.life_db_path)
+        )
         self.agent_store = AgentStore(self.settings.agent_db_path)
         if self.settings.agent_worker_mode == "inline":
             self.agent_store.recover_interrupted(include_queued=True)

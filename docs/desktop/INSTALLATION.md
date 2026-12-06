@@ -7,7 +7,7 @@
 
 ```powershell
 python scripts/desktop/build_secure_candidate.py `
-  --label 0.1.0-beta.1 `
+  --label 0.3.0 `
   --output-root release
 ```
 
@@ -26,13 +26,27 @@ user file, development credential or unexpected runtime resource.
 
 ## Runtime
 
-The installer includes the embedded Python runtime. It contains FastAPI, scientific dependencies, document-processing dependencies, the application package and static frontend.
+The installer includes the embedded Python runtime, Node.js `24.18.0` and a
+LibreTV `2.24.1` standalone build. It contains FastAPI, scientific dependencies,
+document-processing dependencies, the application package, the native watch
+frontend, the compatibility sidecar and all required license manifests.
 
-System Python is not required by the packaged application. It remains a development fallback only.
+System Python and Node.js are not required by the packaged application. They
+remain development and build prerequisites only.
 
-The release runtime is built from an explicit application/static whitelist.
+The secure candidate builder reuses the prepared Python base and installs the
+desktop dependency constraints from `desktop/runtime/constraints.txt`. This
+keeps the embedded ASGI stack reproducible; do not replace it with an
+unconstrained latest-version install.
+
+The release runtime is built from explicit application, static and LibreTV
+whitelists.
 It excludes `studyforge_data`, SQLite files, `secrets/master.json`, logs,
 workspaces, snapshots and cached bytecode from the source tree.
+
+Run `python scripts/desktop/smoke_libretv_sidecar.py` after rebuilding the
+runtime to verify that the bundled Node.js executable can start the packaged
+LibreTV standalone entrypoint and that its health endpoint responds.
 
 ## Data Locations
 

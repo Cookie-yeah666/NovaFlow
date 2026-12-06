@@ -6,6 +6,7 @@
   <meta name="description" content="NovaFlow 学研闭环 Copilot：课程、文献与实验数据的一体化学习工作台">
   <meta name="theme-color" content="#173940">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/watch-manifest.webmanifest">
   <title>NovaFlow · 学研闭环 Copilot</title>
   <link rel="stylesheet" href="/static/styles.css?v=20261203-sidebar-1">
   <link rel="stylesheet" href="/static/science.css?v=20261201-experiments-2">
@@ -18,6 +19,9 @@
   <link rel="stylesheet" href="/static/features/internships/internships.css?v=20261203-review-fixes-2">
   <link rel="stylesheet" href="/static/office.css?v=20261203-novaflow-1">
   <link rel="stylesheet" href="/static/life.css?v=20261203-life-2">
+  <link rel="stylesheet" href="/static/features/life/finance/finance.css?v=20261205-finance-1">
+  <link rel="stylesheet" href="/static/features/watch/watch.css?v=20261205-native-4">
+  <link rel="stylesheet" href="/static/features/life/habits.css?v=20261204-habits-9">
   <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
 </head>
 <body>
@@ -174,8 +178,8 @@
         <button type="button" class="nav-item is-active" data-life-section="home">
           <svg><use href="#icon-grid"></use></svg><span>生活总览</span>
         </button>
-        <button type="button" class="nav-item" data-life-section="checkin">
-          <svg><use href="#icon-calendar"></use></svg><span>月度打卡</span>
+        <button type="button" class="nav-item" data-life-section="habits">
+          <svg><use href="#icon-calendar"></use></svg><span>习惯</span>
         </button>
         <button type="button" class="nav-item" data-life-section="fitness">
           <svg><use href="#icon-dumbbell"></use></svg><span>每日锻炼</span>
@@ -240,7 +244,33 @@
   <script src="/static/vendor/plotly.min.js" defer></script>
   <script src="/static/app.js?v=20261203-novaflow-1" defer></script>
   <script src="/static/office.js?v=20261203-novaflow-1" defer></script>
-  <script src="/static/life.js?v=20261203-novaflow-1" defer></script>
+  <script src="/static/vendor/hls/hls.min.js" defer></script>
+  <script src="/static/vendor/mpegts/mpegts.js" defer></script>
+  <script src="/static/vendor/mux/mux.min.js" defer></script>
+  <script src="/static/features/watch/quality.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/playback-recovery.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/controls.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/touch-pointer.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/volume-boost.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/playlist-filter.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/live-transport.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/skip-marks.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/download.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/image-url.js?v=20261205-1" defer></script>
+  <script src="/static/features/watch/watch-data.js?v=20261205-native-5" defer></script>
+  <script src="/static/features/watch/index.js?v=20261205-native-5" defer></script>
+  <script src="/static/features/life/finance/api.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/state.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/overview.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/budget.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/accounts.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/transactions.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/automation.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/reports.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/views/tools.js?v=20261205-finance-1" defer></script>
+  <script src="/static/features/life/finance/index.js?v=20261205-finance-1" defer></script>
+  <script src="/static/life.js?v=20261204-watch-native-1" defer></script>
+  <script src="/static/features/life/habits.js?v=20261204-habits-9" defer></script>
   <script src="/static/features/literature/index.js?v=20261130-hotfix4" defer></script>
 </body>
 </html>

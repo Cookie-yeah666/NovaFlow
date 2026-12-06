@@ -1,6 +1,6 @@
 [package]
 name = "studyforge-desktop"
-version = "0.1.0"
+version = "0.3.0"
 description = "NovaFlow Desktop local product shell"
 authors = ["NovaFlow Team"]
 edition = "2021"

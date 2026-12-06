@@ -360,8 +360,24 @@ def main() -> None:
             report["xhr_upload_auth"] = "PASS"
             data_nav = page.locator('.nav-item[data-view="data"]')
             internship_nav = page.locator('.nav-item[data-view="internships"]')
-            assert data_nav.count() == 0 or not data_nav.first.is_visible()
-            assert internship_nav.count() == 0 or not internship_nav.first.is_visible()
+            if data_nav.count() == 1 and data_nav.first.is_visible():
+                data_nav.click()
+                wait_for(
+                    lambda: page.evaluate(
+                        "document.querySelector('.science-workbench') !== null"
+                    ),
+                    "data workspace",
+                )
+                report["data_workspace_visible"] = "PASS"
+            if internship_nav.count() == 1 and internship_nav.first.is_visible():
+                internship_nav.click()
+                wait_for(
+                    lambda: page.evaluate(
+                        "document.querySelector('.internship-hub') !== null"
+                    ),
+                    "internship workspace",
+                )
+                report["internship_workspace_visible"] = "PASS"
 
             for view in (
                 "today",

@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -18,7 +19,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "NovaFlow · 学研闭环 Copilot"
-    app_version: str = "0.1.0"
+    app_version: str = "0.3.0"
     environment: Literal["development", "production"] = "development"
     runtime_role: Literal["cloud", "desktop-local", "development"] | None = None
     web_agent_enabled: bool = True
@@ -141,6 +142,13 @@ class Settings(BaseSettings):
     internship_db: str = "internships.db"
     office_db: str = "office.db"
     life_db: str = "life.db"
+
+    libretv_enabled: bool = False
+    libretv_root: Path = BASE_DIR / "integrations" / "libretv"
+    libretv_node: Path = BASE_DIR / "node.exe"
+    libretv_port: int = 8110
+    libretv_password: str = Field(default="", repr=False)
+    libretv_proxy_secret: str = Field(default="", repr=False)
 
 
     integration_mode: str = "mock"

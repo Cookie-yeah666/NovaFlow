@@ -7,6 +7,8 @@ from typing import Any, Callable
 
 import httpx
 
+from app.config import get_settings
+
 
 class AgentModelGateway:
     """Small model gateway that reuses NovaFlow's encrypted model profile."""
@@ -136,7 +138,10 @@ class HttpMcpClient:
                 {
                     "protocolVersion": "2025-03-26",
                     "capabilities": {},
-                    "clientInfo": {"name": "NovaFlow", "version": "0.1.0"},
+                    "clientInfo": {
+                        "name": "NovaFlow",
+                        "version": get_settings().app_version,
+                    },
                 },
             )
         except Exception:

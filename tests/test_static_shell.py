@@ -25,7 +25,7 @@ def test_shell_exposes_study_workspace_scenes() -> None:
     assert 'data-workspace-mode="office"' in body
     assert 'data-workspace-mode="life"' in body
     assert "生活工作台" in body
-    assert "月度打卡" in body
+    assert "习惯" in body
     assert "每日锻炼" in body
     assert "记账本" in body
     assert "心情日记" in body

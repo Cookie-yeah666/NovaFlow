@@ -18,6 +18,7 @@ from app.api import (
     routes_cloud_auth,
     routes_desktop,
     routes_exambank,
+    routes_finance,
     routes_growth,
     routes_learning,
     routes_library,
@@ -30,6 +31,7 @@ from app.api import (
     routes_science,
     routes_storage,
     routes_sync,
+    routes_watch_native,
 )
 from app.auth.local_store import LocalAccountStore
 from app.config import get_settings
@@ -85,6 +87,7 @@ def reset_account_store() -> None:
 def create_app() -> FastAPI:
     settings = get_settings()
     runtime_policy = RuntimePolicy(resolve_runtime_role(settings))
+
     app = FastAPI(
         title=settings.app_name,
         description="课程、文献与实验数据的学研闭环工作台",
@@ -151,7 +154,9 @@ def create_app() -> FastAPI:
     app.include_router(routes_literature.router, prefix="/api/v1")
     app.include_router(routes_model_settings.router, prefix="/api/v1")
     app.include_router(routes_office.router, prefix="/api/v1")
+    app.include_router(routes_finance.router, prefix="/api/v1")
     app.include_router(routes_life.router, prefix="/api/v1")
+    app.include_router(routes_watch_native.router, prefix="/api/v1")
     app.include_router(routes_agent.router, prefix="/api/v1")
     app.include_router(routes_science.router, prefix="/api/v1")
     if settings.cloud_auth_enabled:
@@ -207,6 +212,17 @@ def create_app() -> FastAPI:
     @app.get("/app", include_in_schema=False)
     def index() -> FileResponse:
         return FileResponse(static_dir / "index.html")
+
+    @app.get("/watch-sw.js", include_in_schema=False)
+    def watch_service_worker() -> FileResponse:
+        return FileResponse(
+            static_dir / "watch-sw.js",
+            media_type="application/javascript; charset=utf-8",
+            headers={
+                "Service-Worker-Allowed": "/",
+                "Cache-Control": "no-cache, no-store, must-revalidate",
+            },
+        )
 
     @app.get("/login", include_in_schema=False)
     def login_page() -> FileResponse:

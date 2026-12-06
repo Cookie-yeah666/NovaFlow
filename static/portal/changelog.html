@@ -37,6 +37,8 @@
           <span>日期</span>
           <select id="changelog-date">
             <option value="">全部日期</option>
+            <option value="2026-12-06">2026-12-06</option>
+            <option value="2026-12-04">2026-12-04</option>
             <option value="2026-11-30">2026-11-30</option>
             <option value="2026-11-29">2026-11-29</option>
             <option value="2026-11-28">2026-11-28</option>
@@ -46,11 +48,37 @@
             <option value="2026-11-24">2026-11-24</option>
           </select>
         </label>
-        <p id="changelog-count">共 7 天更新</p>
+        <p id="changelog-count">共 9 天更新</p>
       </div>
 
       <div class="changelog-scroll" data-log-scroll>
         <h2 class="sr-only" id="changelog-list-title">更新记录</h2>
+        <details class="changelog-entry" data-log-entry data-date="2026-12-06" open>
+          <summary>
+            <time datetime="2026-12-06">12月6日</time>
+            <div><b>v0.3.0 · 最新集成开发基线</b><span>纳入最新生活与媒体能力，并统一发布版本。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>生活工作区加入习惯与结构化财务能力。</li>
+            <li>原生媒体能力、下载与相关安全边界继续完善。</li>
+            <li>后端、桌面端、构建工具和 API 文档统一升级到 0.3.0。</li>
+          </ul>
+        </details>
+
+        <details class="changelog-entry" data-log-entry data-date="2026-12-04" open>
+          <summary>
+            <time datetime="2026-12-04">12月4日</time>
+            <div><b>v0.2.0 · 四人协作开发基线</b><span>统一版本号、发布检查和可追溯回档流程。</span></div>
+            <i aria-hidden="true">⌄</i>
+          </summary>
+          <ul>
+            <li>后端、桌面端、构建工具和 API 文档统一升级到 0.2.0。</li>
+            <li>新增版本一致性检查，防止应用与安装包版本不一致。</li>
+            <li>建立明确的发布审批、Git 标签和回档规则。</li>
+          </ul>
+        </details>
+
         <details class="changelog-entry" data-log-entry data-date="2026-11-30" open>
           <summary>
             <time datetime="2026-11-30">11月30日</time>

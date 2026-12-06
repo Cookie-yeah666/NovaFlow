@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import base64
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
 
@@ -401,6 +401,9 @@ def test_capability_trends_and_independent_self_assessment() -> None:
 
 
 def test_knowledge_goals_support_process_ability_edit_and_cancel() -> None:
+    today = date.fromisoformat(local_date(None))
+    range_start = (today - timedelta(days=30)).isoformat()
+    range_end = today.isoformat()
     with TestClient(create_app()) as client:
         point = "第三轮概率目标"
         question_id, _ = _practice(
@@ -418,8 +421,8 @@ def test_knowledge_goals_support_process_ability_edit_and_cancel() -> None:
                 "subject": "题库练习",
                 "knowledge_point": point,
                 "period_type": "custom",
-                "range_start": "2026-11-20",
-                "range_end": "2026-12-05",
+                "range_start": range_start,
+                "range_end": range_end,
                 "target_value": 3,
             },
         )
@@ -434,8 +437,8 @@ def test_knowledge_goals_support_process_ability_edit_and_cancel() -> None:
                 "subject": "题库练习",
                 "knowledge_point": point,
                 "period_type": "custom",
-                "range_start": "2026-11-20",
-                "range_end": "2026-12-05",
+                "range_start": range_start,
+                "range_end": range_end,
                 "target_value": 90,
                 "capability_target": 90,
                 "min_samples": 3,

@@ -14,7 +14,15 @@ from app.auth.models import AuthUser
 from app.experience.store import ExperienceStore
 
 
+def _is_media_proxy_path(path: str) -> bool:
+    return path == "/api/proxy" or path.startswith("/api/proxy/") or path in {
+        "/api/live/stream",
+    } or path.startswith("/api/live/stream/")
+
+
 def _requires_cloud_identity(path: str) -> bool:
+    if _is_media_proxy_path(path):
+        return True
     if not path.startswith("/api/v1/"):
         return False
     return not (
@@ -109,7 +117,10 @@ class ExperienceSessionMiddleware(BaseHTTPMiddleware):
         else:
             should_resolve_experience_user = (
                 not self.cloud_auth_enabled
-                and request.url.path.startswith("/api/v1/")
+                and (
+                    request.url.path.startswith("/api/v1/")
+                    or _is_media_proxy_path(request.url.path)
+                )
                 and not request.url.path.startswith("/api/v1/auth/")
                 and request.url.path
                 not in {

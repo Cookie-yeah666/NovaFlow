@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import base64
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
 
+from app.growth.store import local_date
 from app.main import create_app
 
 
@@ -60,6 +62,9 @@ def test_growth_dashboard_uses_real_events_and_is_idempotent() -> None:
 
 
 def test_practice_repair_goal_achievement_and_calendar() -> None:
+    today = date.fromisoformat(local_date(None))
+    range_start = (today - timedelta(days=30)).isoformat()
+    range_end = today.isoformat()
     with TestClient(create_app()) as client:
         imported = client.post(
             "/api/v1/exam/bank/questions",
@@ -97,8 +102,8 @@ def test_practice_repair_goal_achievement_and_calendar() -> None:
                 "title": "本周修复 1 道错题",
                 "metric": "mistakes_fixed",
                 "period_type": "custom",
-                "range_start": "2026-11-20",
-                "range_end": "2026-12-05",
+                "range_start": range_start,
+                "range_end": range_end,
                 "target_value": 1,
             },
         )

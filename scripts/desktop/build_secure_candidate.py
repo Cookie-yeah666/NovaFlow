@@ -119,7 +119,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build a clean NovaFlow Desktop beta candidate",
     )
-    parser.add_argument("--label", default="0.1.0-beta.1")
+    parser.add_argument("--label", default="0.3.0")
     parser.add_argument("--output-root", type=Path, default=PROJECT_ROOT / "release")
     args = parser.parse_args()
 
@@ -148,6 +148,8 @@ def main() -> None:
             "Bypass",
             "-File",
             str(PROJECT_ROOT / "scripts" / "desktop" / "build_runtime.ps1"),
+            "-PythonRuntimeSource",
+            str(PROJECT_ROOT / "desktop" / "src-tauri" / "resources" / "runtime"),
             "-OutputRoot",
             str(runtime_root),
             "-Force",

@@ -16,6 +16,12 @@
       title: '看见这个月真正坚持了什么。',
       description: '为每个习惯保留整月格子，支持补签与连续天数统计。',
     },
+    habits: {
+      label: '习惯',
+      eyebrow: 'HABIT WORKSPACE',
+      title: '把真正想坚持的事，放进一个能长期回看的工作台。',
+      description: '打卡、补录、目标、提醒和完整统计都在同一个习惯空间里。',
+    },
     fitness: {
       label: '每日锻炼',
       eyebrow: 'DAILY FITNESS',
@@ -162,7 +168,7 @@
     if (section === 'checkin') return `/checkins?month=${encodeURIComponent(state.checkinMonth)}`;
     if (section === 'finance') return `/finance?month=${encodeURIComponent(state.financeMonth)}`;
     if (section === 'mood') return '/moods';
-    if (section === 'shows') return '/shows';
+    if (section === 'shows') return '/watch';
     return `/${section}`;
   }
 
@@ -244,7 +250,7 @@
   function moduleCard(section, iconName, description) {
     const meta = SECTION_META[section];
     const actions = {
-      checkin: '去打卡',
+      habits: '打开习惯',
       fitness: '记录运动',
       finance: '记一笔',
       mood: '写今天',
@@ -293,7 +299,7 @@
           <span class="life-honesty-badge">只显示你的真实记录</span>
         </div>
         <div class="life-module-grid">
-          ${moduleCard('checkin', 'calendar', '自定义习惯、整月打卡与连续天数')}
+          ${moduleCard('habits', 'calendar', '习惯总表、补录、提醒与完整分析')}
           ${moduleCard('fitness', 'dumbbell', '运动类型、时长和强度记录')}
           ${moduleCard('finance', 'wallet', '收支流水、月预算和分类汇总')}
           ${moduleCard('mood', 'heart', '心情、能量、睡眠与日记')}
@@ -539,66 +545,19 @@
       </section>`;
   }
 
-  const SHOW_STATUS = {
-    want: '想看',
-    watching: '在看',
-    finished: '看完',
-    dropped: '弃剧',
-  };
-
-  function renderShows(data) {
-    const meta = SECTION_META.shows;
-    return `
-      <section class="life-shell" id="life-root" data-life-active-section="shows">
-        ${hero(meta, `<span class="life-module-state large">${data.items.length} 部</span>`)}
-        <div class="life-dashboard-stats compact">
-          <article><span>想看</span><strong>${data.want}</strong></article>
-          <article><span>在看</span><strong>${data.watching}</strong></article>
-          <article><span>看完</span><strong>${data.finished}</strong></article>
-        </div>
-        <section class="life-panel">
-          <div class="life-panel-head"><div><h2>加入片单</h2><p>进度可填写“已看集数 / 总集数”。</p></div></div>
-          <form class="life-form-grid" data-life-form="show">
-            <label><span>名称</span><input name="title" maxlength="160" required placeholder="剧名或电影名"></label>
-            <label><span>类型</span><select name="kind"><option>剧集</option><option>电影</option><option>动漫</option><option>综艺</option><option>纪录片</option><option>其他</option></select></label>
-            <label><span>状态</span><select name="status"><option value="watching">在看</option><option value="want">想看</option><option value="finished">看完</option><option value="dropped">弃剧</option></select></label>
-            <label><span>平台</span><input name="platform" maxlength="80" placeholder="例如：B站 / 腾讯视频"></label>
-            <label><span>已看</span><input type="number" name="progress_current" min="0" value="0"></label>
-            <label><span>共</span><input type="number" name="progress_total" min="0" placeholder="集数，可选"></label>
-            <label><span>评分</span><select name="rating"><option value="">未评分</option>${[1,2,3,4,5].map((value) => `<option value="${value}">${value} 星</option>`).join('')}</select></label>
-            <label class="wide"><span>短评 / 推荐理由</span><textarea name="note" rows="3" maxlength="2000" placeholder="为什么想看，或者看到现在最喜欢什么"></textarea></label>
-            <div class="life-form-actions"><button type="submit" class="life-button primary">保存到片单</button></div>
-          </form>
-        </section>
-        <section class="life-panel">
-          <div class="life-panel-head"><div><h2>我的片单</h2><p>在看优先，其余按最近更新排序。</p></div></div>
-          ${data.items.length ? `<div class="life-show-grid">${data.items.map((item) => {
-            const progress = item.progress_total
-              ? `${item.progress_current}/${item.progress_total}`
-              : item.progress_current
-                ? `${item.progress_current}`
-                : '未记录进度';
-            return `
-              <article class="life-show-card">
-                <div class="life-show-cover">${icon(item.kind === '电影' ? 'tv' : 'play')}</div>
-                <div class="life-show-main">
-                  <div class="life-show-title"><span>${escapeHtml(item.kind)} · ${escapeHtml(item.platform || '未填写平台')}</span><strong>${escapeHtml(item.title)}</strong></div>
-                  <div class="life-show-meta"><span class="status-${escapeHtml(item.status)}">${escapeHtml(SHOW_STATUS[item.status] || item.status)}</span><span>${escapeHtml(progress)}</span>${item.rating ? `<span>${'★'.repeat(item.rating)}</span>` : ''}</div>
-                  ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ''}
-                  <div class="life-show-actions">
-                    ${item.status !== 'finished' ? `<button type="button" class="life-text-button" data-life-action="advance-show" data-id="${escapeHtml(item.id)}">+1 集</button><button type="button" class="life-text-button" data-life-action="finish-show" data-id="${escapeHtml(item.id)}">标记看完</button>` : ''}
-                    <button type="button" class="life-text-button" data-life-action="share-show" data-id="${escapeHtml(item.id)}">生成分享</button>
-                    <button type="button" class="life-text-button danger" data-life-action="delete-show" data-id="${escapeHtml(item.id)}">删除</button>
-                  </div>
-                </div>
-              </article>`;
-          }).join('')}</div>` : emptyState('片单还是空的', '加入一部正在看或想看的作品，之后可以生成分享文本。')}
-        </section>
-      </section>`;
+  function renderShows() {
+    return window.StudyForgeWatch?.render?.() || loadingState('追剧空间');
   }
 
   function render() {
     state.section = sectionFromLocation();
+    if (state.section === 'shows') return renderShows();
+    if (state.section === 'finance') {
+      return window.StudyForgeFinance?.render?.() || loadingState('记账工作台');
+    }
+    if (state.section === 'habits') {
+      return window.StudyForgeHabits?.render?.() || loadingState('习惯工作台');
+    }
     if (state.loading) return loadingState(SECTION_META[state.section].label);
     if (state.error) return errorState();
     const data = state.cache.get(cacheKey(state.section));
@@ -606,7 +565,6 @@
     if (state.section === 'home') return renderHome(data);
     if (state.section === 'checkin') return renderCheckin(data);
     if (state.section === 'fitness') return renderFitness(data);
-    if (state.section === 'finance') return renderFinance(data);
     if (state.section === 'mood') return renderMood(data);
     if (state.section === 'trends') return renderTrends(data);
     if (state.section === 'news') return renderNews(data);
@@ -616,6 +574,18 @@
   function mount() {
     state.section = sectionFromLocation();
     syncNav(state.section);
+    if (state.section === 'shows') {
+      window.StudyForgeWatch?.mount?.();
+      return;
+    }
+    if (state.section === 'finance') {
+      window.StudyForgeFinance?.mount?.();
+      return;
+    }
+    if (state.section === 'habits') {
+      window.StudyForgeHabits?.mount?.();
+      return;
+    }
     const key = cacheKey(state.section);
     if (!state.cache.has(key) || state.error) void loadSection();
     else {
@@ -678,46 +648,11 @@
           tags: String(values.tags || '').split(/[,，\s]+/).filter(Boolean),
         });
         toast('心情日记已保存。');
-      } else if (kind === 'show') {
-        await mutate('/shows', 'POST', {
-          ...values,
-          progress_current: Number(values.progress_current || 0),
-          progress_total: values.progress_total === '' ? null : Number(values.progress_total),
-          rating: values.rating === '' ? null : Number(values.rating),
-        });
-        toast('片单已更新。');
       }
       form.reset();
       await loadSection(true);
     } catch (error) {
       toast(error?.message || '保存失败');
-    }
-  }
-
-  async function shareShow(itemId) {
-    const data = state.cache.get('shows');
-    const item = data?.items?.find((entry) => entry.id === itemId);
-    if (!item) return;
-    const progress = item.progress_total
-      ? `${item.progress_current}/${item.progress_total}`
-      : String(item.progress_current || '');
-    const text = [
-      `正在${SHOW_STATUS[item.status] || '关注'}《${item.title}》`,
-      item.rating ? `我的评分：${item.rating}/5` : '',
-      progress ? `观看进度：${progress}` : '',
-      item.platform ? `平台：${item.platform}` : '',
-      item.note ? `推荐理由：${item.note}` : '',
-      '来自 NovaFlow 生活工作台',
-    ].filter(Boolean).join('\n');
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: `推荐《${item.title}》`, text });
-      } else {
-        await navigator.clipboard.writeText(text);
-        toast('分享文本已复制。');
-      }
-    } catch (error) {
-      if (error?.name !== 'AbortError') toast('分享失败，请稍后重试。');
     }
   }
 
@@ -785,32 +720,6 @@
         if (!window.confirm('删除这条收支记录？')) return;
         await mutate(`/finance/transactions/${encodeURIComponent(action.dataset.id)}`, 'DELETE');
         await loadSection(true);
-      } else if (kind === 'delete-show') {
-        if (!window.confirm('从片单删除这部作品？')) return;
-        await mutate(`/shows/${encodeURIComponent(action.dataset.id)}`, 'DELETE');
-        await loadSection(true);
-      } else if (kind === 'advance-show') {
-        const shows = state.cache.get('shows');
-        const item = shows?.items?.find((entry) => entry.id === action.dataset.id);
-        if (!item) return;
-        const next = Number(item.progress_current || 0) + 1;
-        await mutate(`/shows/${encodeURIComponent(item.id)}`, 'PATCH', {
-          progress_current: item.progress_total ? Math.min(next, item.progress_total) : next,
-          status: 'watching',
-        });
-        toast('观看进度已更新。');
-        await loadSection(true);
-      } else if (kind === 'finish-show') {
-        const shows = state.cache.get('shows');
-        const item = shows?.items?.find((entry) => entry.id === action.dataset.id);
-        await mutate(`/shows/${encodeURIComponent(action.dataset.id)}`, 'PATCH', {
-          progress_current: item?.progress_total || item?.progress_current || 0,
-          status: 'finished',
-        });
-        toast('已标记看完。');
-        await loadSection(true);
-      } else if (kind === 'share-show') {
-        await shareShow(action.dataset.id);
       } else if (kind === 'export-finance') {
         exportFinance();
       } else if (kind === 'refresh-news') {

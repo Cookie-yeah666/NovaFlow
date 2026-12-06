@@ -3,7 +3,7 @@ param(
   [string]$DesktopUrl = "https://downloads.example.invalid/NovaFlow-Setup.exe",
   [string]$RuntimeUrl = "https://downloads.example.invalid/NovaFlow-runtime.zip",
   [string]$RuntimeArchive = "",
-  [string]$Candidate = "0.1.0-beta.1"
+  [string]$Candidate = "0.3.0"
 )
 
 $ErrorActionPreference = "Stop"

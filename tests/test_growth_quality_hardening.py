@@ -11,7 +11,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from app.deps import get_container
-from app.growth.store import GrowthStore
+from app.growth.store import GrowthStore, local_date
 from app.learning.store import LearningStore
 from app.main import create_app
 from app.science.backup import create_backup, restore_backup, verify_backup
@@ -172,6 +172,9 @@ def test_cross_module_sources_reconcile_end_to_end() -> None:
 
 
 def test_practice_propagates_to_trend_goal_xp_and_report() -> None:
+    today = date.fromisoformat(local_date(None))
+    range_start = (today - timedelta(days=30)).isoformat()
+    range_end = today.isoformat()
     with TestClient(create_app()) as client:
         point = "第四轮独立证据"
         question_ids = [
@@ -190,8 +193,8 @@ def test_practice_propagates_to_trend_goal_xp_and_report() -> None:
                 "subject": "题库练习",
                 "knowledge_point": point,
                 "period_type": "custom",
-                "range_start": "2026-11-20",
-                "range_end": "2026-12-05",
+                "range_start": range_start,
+                "range_end": range_end,
                 "target_value": 85,
                 "capability_target": 85,
                 "min_samples": 3,

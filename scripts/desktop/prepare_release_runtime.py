@@ -56,6 +56,7 @@ FORBIDDEN_FILE_NAMES = {
     "cookies.txt",
     "tokens.json",
 }
+RESOURCE_ROOTS = ("app", "static", "integrations")
 
 
 def sha256(path: Path) -> str:
@@ -115,7 +116,7 @@ def copy_public_tree(source: Path, target: Path) -> None:
 
 def build_manifest(runtime_root: Path, source_root: Path) -> dict:
     files: list[dict[str, object]] = []
-    for relative_root in ("app", "static"):
+    for relative_root in RESOURCE_ROOTS:
         root = runtime_root / relative_root
         if not root.is_dir():
             raise RuntimeError(f"missing release resource root: {root}")
@@ -160,10 +161,21 @@ def main() -> None:
 
     source_root = args.source_root.resolve()
     runtime_root = args.runtime_root.resolve()
+    previous_manifest: dict[str, object] = {}
+    manifest_path = runtime_root / "runtime-manifest.json"
+    if manifest_path.is_file():
+        try:
+            loaded = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+            if isinstance(loaded, dict):
+                previous_manifest = loaded
+        except (OSError, ValueError):
+            previous_manifest = {}
     for required in (
         source_root / "app" / "main.py",
         source_root / "static" / "index.html",
         runtime_root / "python.exe",
+        runtime_root / "node.exe",
+        runtime_root / "integrations" / "libretv" / "server.js",
         runtime_root / "Lib" / "site-packages",
     ):
         if not required.exists():
@@ -181,7 +193,8 @@ def main() -> None:
             raise SystemExit(f"forbidden top-level runtime resource: {path.name}")
 
     manifest = build_manifest(runtime_root, source_root)
-    manifest_path = runtime_root / "runtime-manifest.json"
+    if previous_manifest.get("components"):
+        manifest["components"] = previous_manifest["components"]
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + os.linesep,
         encoding="utf-8",
