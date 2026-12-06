@@ -78,11 +78,14 @@ def main() -> None:
         expect(page.locator("#learning-nav")).to_be_hidden()
         expect(page.locator("#office-nav")).to_be_hidden()
         expect(page.locator("#life-nav")).to_be_visible()
-        expect(page.locator(".life-hero")).to_contain_text("把每一天")
+        expect(page.locator(".life-hero")).to_contain_text("今天，先从一件小事开始")
         utility_box = page.locator(".sidebar-utility-nav").bounding_box()
         assert utility_box is not None and utility_box["y"] > 700
-        for label in ("习惯", "每日锻炼", "记账本", "心情日记", "今日热点", "新闻热点", "追剧分享"):
-            expect(page.locator(".life-module-grid")).to_contain_text(label)
+        for label in ("日记与心情", "习惯", "运动", "记账"):
+            expect(page.locator(".life-home-actions")).to_contain_text(label)
+        for label in ("记录", "回顾", "发现"):
+            expect(page.locator("#life-nav")).to_contain_text(label)
+        page.locator('[data-life-group="record"] summary').click()
         page.screenshot(path=str(ARTIFACTS / "life-home.png"), full_page=True)
 
         page.locator('#life-nav [data-life-section="habits"]').click()
@@ -105,14 +108,23 @@ def main() -> None:
         page.locator('form[data-finance-form="transaction"] button[type="submit"]').click()
         expect(page.locator(".finance-transaction-list")).to_contain_text("生活工作台午餐")
 
-        page.locator('#life-nav [data-life-section="mood"]').click()
+        page.locator('#life-nav [data-life-section="mood"][data-mood-view="timeline"]').click()
         page.locator('form[data-life-form="mood"] select[name="mood"]').select_option("4")
         page.locator('form[data-life-form="mood"] select[name="energy"]').select_option("4")
         page.locator('form[data-life-form="mood"] textarea[name="note"]').fill("今天完成了生活工作台")
         page.locator('form[data-life-form="mood"] button[type="submit"]').click()
         expect(page.locator(".life-mood-list")).to_contain_text("今天完成了生活工作台")
+        page.locator('[data-life-action="mood-view"][data-view="calendar"]').click()
+        expect(page.locator(".life-calendar-grid")).to_be_visible()
+        page.locator('[data-life-action="mood-view"][data-view="search"]').click()
+        page.locator('form[data-life-form="mood-search"] input[name="query"]').fill("生活工作台")
+        page.locator('form[data-life-form="mood-search"] button[type="submit"]').click()
+        expect(page.locator(".life-mood-list")).to_contain_text("今天完成了生活工作台")
+        page.locator('[data-life-action="mood-view"][data-view="analysis"]').click()
+        expect(page.locator(".life-trend-list")).to_be_visible()
         page.screenshot(path=str(ARTIFACTS / "life-mood.png"), full_page=True)
 
+        page.locator('[data-life-group="discover"] summary').click()
         page.locator('#life-nav [data-life-section="shows"]').click()
         expect(page.locator("[data-watch-shell]")).to_be_visible()
         expect(page.locator("[data-watch-search]")).to_be_visible()

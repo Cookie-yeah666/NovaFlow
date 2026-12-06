@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="/static/styles/features/literature.css?v=20261130-hotfix4">
   <link rel="stylesheet" href="/static/features/internships/internships.css?v=20261203-review-fixes-2">
   <link rel="stylesheet" href="/static/office.css?v=20261203-novaflow-1">
-  <link rel="stylesheet" href="/static/life.css?v=20261203-life-2">
+  <link rel="stylesheet" href="/static/life.css?v=20261207-life-ia-1">
   <link rel="stylesheet" href="/static/features/life/finance/finance.css?v=20261205-finance-1">
   <link rel="stylesheet" href="/static/features/watch/watch.css?v=20261205-native-4">
   <link rel="stylesheet" href="/static/features/life/habits.css?v=20261204-habits-9">
@@ -176,29 +176,27 @@
       <div class="mode-label life-mode-label" id="life-mode-label" hidden>生活工作台</div>
       <nav class="office-nav life-nav" id="life-nav" aria-label="生活导航" hidden>
         <button type="button" class="nav-item is-active" data-life-section="home">
-          <svg><use href="#icon-grid"></use></svg><span>生活总览</span>
+          <svg><use href="#icon-grid"></use></svg><span>今天</span>
         </button>
-        <button type="button" class="nav-item" data-life-section="habits">
-          <svg><use href="#icon-calendar"></use></svg><span>习惯</span>
-        </button>
-        <button type="button" class="nav-item" data-life-section="fitness">
-          <svg><use href="#icon-dumbbell"></use></svg><span>每日锻炼</span>
-        </button>
-        <button type="button" class="nav-item" data-life-section="finance">
-          <svg><use href="#icon-wallet"></use></svg><span>记账本</span>
-        </button>
-        <button type="button" class="nav-item" data-life-section="mood">
-          <svg><use href="#icon-heart"></use></svg><span>心情日记</span>
-        </button>
-        <button type="button" class="nav-item" data-life-section="trends">
-          <svg><use href="#icon-flame"></use></svg><span>今日热点</span>
-        </button>
-        <button type="button" class="nav-item" data-life-section="news">
-          <svg><use href="#icon-news"></use></svg><span>新闻热点</span>
-        </button>
-        <button type="button" class="nav-item" data-life-section="shows">
-          <svg><use href="#icon-tv"></use></svg><span>追剧分享</span>
-        </button>
+        <details class="life-nav-group" data-life-group="record">
+          <summary>记录</summary>
+          <button type="button" class="nav-item" data-life-section="mood" data-mood-view="timeline"><svg><use href="#icon-heart"></use></svg><span>日记与心情</span></button>
+          <button type="button" class="nav-item" data-life-section="habits"><svg><use href="#icon-calendar"></use></svg><span>习惯</span></button>
+          <button type="button" class="nav-item" data-life-section="fitness"><svg><use href="#icon-dumbbell"></use></svg><span>运动</span></button>
+          <button type="button" class="nav-item" data-life-section="finance"><svg><use href="#icon-wallet"></use></svg><span>记账</span></button>
+        </details>
+        <details class="life-nav-group" data-life-group="review">
+          <summary>回顾</summary>
+          <button type="button" class="nav-item" data-life-section="mood" data-mood-view="calendar"><svg><use href="#icon-calendar"></use></svg><span>日记日历</span></button>
+          <button type="button" class="nav-item" data-life-section="mood" data-mood-view="search"><svg><use href="#icon-news"></use></svg><span>查找日记</span></button>
+          <button type="button" class="nav-item" data-life-section="mood" data-mood-view="analysis"><svg><use href="#icon-grid"></use></svg><span>日记趋势</span></button>
+        </details>
+        <details class="life-nav-group" data-life-group="discover">
+          <summary>发现</summary>
+          <button type="button" class="nav-item" data-life-section="trends"><svg><use href="#icon-flame"></use></svg><span>精选热点</span></button>
+          <button type="button" class="nav-item" data-life-section="news"><svg><use href="#icon-news"></use></svg><span>全部新闻</span></button>
+          <button type="button" class="nav-item" data-life-section="shows"><svg><use href="#icon-tv"></use></svg><span>追剧</span></button>
+        </details>
       </nav>
 
       <div class="sidebar-utility-nav">
@@ -269,7 +267,7 @@
   <script src="/static/features/life/finance/views/reports.js?v=20261205-finance-1" defer></script>
   <script src="/static/features/life/finance/views/tools.js?v=20261205-finance-1" defer></script>
   <script src="/static/features/life/finance/index.js?v=20261205-finance-1" defer></script>
-  <script src="/static/life.js?v=20261204-watch-native-1" defer></script>
+  <script src="/static/life.js?v=20261207-life-ia-1" defer></script>
   <script src="/static/features/life/habits.js?v=20261204-habits-9" defer></script>
   <script src="/static/features/literature/index.js?v=20261130-hotfix4" defer></script>
 </body>

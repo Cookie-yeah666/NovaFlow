@@ -5,7 +5,7 @@
   const SECTION_KEY = 'studyforge-life-section';
   const SECTION_META = {
     home: {
-      label: '生活总览',
+      label: '今天',
       eyebrow: 'LIFE WORKSPACE',
       title: '把每一天，放进同一条生活时间线。',
       description: '打卡、运动、收支、心情、热点和追剧各自记录，再由总览显示真实发生的今天。',
@@ -35,10 +35,10 @@
       description: '记录每一笔收入与支出，设置月预算，并查看分类构成。',
     },
     mood: {
-      label: '心情日记',
+      label: '日记与心情',
       eyebrow: 'MOOD JOURNAL',
       title: '让每天的情绪留下一个可复盘的刻度。',
-      description: '同一天可以反复修改，心情、能量、睡眠和日记集中保存在这里。',
+      description: '记下今天的感受，也能按日期、文字和标签找回过去。',
     },
     trends: {
       label: '今日热点',
@@ -63,6 +63,12 @@
   const state = {
     initialized: false,
     section: 'home',
+    moodView: 'timeline',
+    moodMonth: localMonth(new Date()),
+    moodQuery: '',
+    moodFilter: 'all',
+    moodPeriod: 30,
+    moodEditDate: '',
     checkinMonth: localMonth(new Date()),
     financeMonth: localMonth(new Date()),
     loading: false,
@@ -139,13 +145,23 @@
 
   function sectionFromLocation() {
     const raw = location.hash.split('?')[1] || '';
-    const requested = new URLSearchParams(raw).get('section') || '';
+    const params = new URLSearchParams(raw);
+    const requested = params.get('section') || '';
+    const view = params.get('view');
+    if (requested === 'mood' && ['timeline', 'calendar', 'search', 'analysis'].includes(view)) state.moodView = view;
     return SECTION_META[requested] ? requested : (localStorage.getItem(SECTION_KEY) || 'home');
   }
 
   function syncNav(section) {
     $$('#life-nav [data-life-section]').forEach((button) => {
-      button.classList.toggle('is-active', button.dataset.lifeSection === section);
+      button.classList.toggle('is-active', button.dataset.lifeSection === section
+        && (section !== 'mood' || (button.dataset.moodView || 'timeline') === state.moodView));
+    });
+    const group = section === 'mood' && state.moodView !== 'timeline' ? 'review'
+      : ['mood', 'habits', 'fitness', 'finance', 'checkin'].includes(section) ? 'record'
+      : ['trends', 'news', 'shows'].includes(section) ? 'discover' : '';
+    $$('#life-nav [data-life-group]').forEach((details) => {
+      if (details.dataset.lifeGroup === group) details.open = true;
     });
   }
 
@@ -167,7 +183,7 @@
     if (section === 'home') return '/overview';
     if (section === 'checkin') return `/checkins?month=${encodeURIComponent(state.checkinMonth)}`;
     if (section === 'finance') return `/finance?month=${encodeURIComponent(state.financeMonth)}`;
-    if (section === 'mood') return '/moods';
+    if (section === 'mood') return '/moods?days=366';
     if (section === 'shows') return '/watch';
     return `/${section}`;
   }
@@ -252,7 +268,7 @@
     const actions = {
       habits: '打开习惯',
       fitness: '记录运动',
-      finance: '记一笔',
+      finance: '打开记账',
       mood: '写今天',
       trends: '看热点',
       news: '读新闻',
@@ -279,34 +295,44 @@
         <div class="life-hero">
           <div>
             <span class="life-eyebrow">LIFE WORKSPACE</span>
-            <h1>把每一天，<br>放进同一条生活时间线。</h1>
-            <p>${escapeHtml(data.date)} 的真实记录：${data.today_checkins} 项打卡、${data.fitness_minutes} 分钟运动、${money(data.balance)} 本月结余。没有记录的日子保持空白。</p>
+            <h1>今天，先从一件小事开始。</h1>
+            <p>${escapeHtml(data.date)} · 记录今天，稍后也能回顾。</p>
           </div>
           <div class="life-hero-mark" aria-hidden="true">${icon('heart')}</div>
         </div>
 
-        <div class="life-dashboard-stats">
+        <section class="life-home-section">
+          <div class="life-section-head"><div><h2>快速记录</h2><p>选择现在要做的事。</p></div></div>
+          <div class="life-home-actions">
+            ${moduleCard('mood', 'heart', '记下感受与今天发生的事')}
+            ${moduleCard('habits', 'calendar', '完成或补录习惯')}
+            ${moduleCard('fitness', 'dumbbell', '记下一次运动')}
+            ${moduleCard('finance', 'wallet', '记录一笔收支')}
+          </div>
+        </section>
+        <div class="life-section-head"><div><h2>今日摘要</h2><p>只汇总真实记录，没有填写的项目保持空白。</p></div></div>
+        <div class="life-dashboard-stats life-home-stats">
           <article><span>今日打卡</span><strong>${data.today_checkins}<small>/${data.habits}</small></strong><p>${data.today_checkins ? '今天已有完成记录' : '还没有完成打卡'}</p></article>
           <article><span>今日运动</span><strong>${data.fitness_minutes}<small>分钟</small></strong><p>${data.fitness_sessions} 次训练记录</p></article>
           <article><span>本月结余</span><strong class="${data.balance < 0 ? 'is-negative' : ''}">${money(data.balance)}</strong><p>收入 ${money(data.income)} · 支出 ${money(data.expense)}</p></article>
           <article><span>今天的心情</span><strong class="is-text">${escapeHtml(moodText)}</strong><p>心情记录仅向你展示</p></article>
-          <article><span>收藏热点</span><strong>${data.saved_topics}</strong><p>来自公开资讯的稍后阅读</p></article>
-          <article><span>正在追</span><strong>${data.watching_shows}</strong><p>部剧集、电影或动漫</p></article>
         </div>
-
-        <div class="life-section-head">
-          <div><h2>生活模块</h2><p>从今天最常用的事开始，少跳转，少重复录入。</p></div>
-          <span class="life-honesty-badge">只显示你的真实记录</span>
-        </div>
-        <div class="life-module-grid">
-          ${moduleCard('habits', 'calendar', '习惯总表、补录、提醒与完整分析')}
-          ${moduleCard('fitness', 'dumbbell', '运动类型、时长和强度记录')}
-          ${moduleCard('finance', 'wallet', '收支流水、月预算和分类汇总')}
-          ${moduleCard('mood', 'heart', '心情、能量、睡眠与日记')}
-          ${moduleCard('trends', 'flame', '公开热点聚合与收藏')}
-          ${moduleCard('news', 'news', '公开 RSS 新闻和来源状态')}
-          ${moduleCard('shows', 'tv', '追剧进度、短评与分享文本')}
-        </div>
+        <section class="life-home-section">
+          <div class="life-section-head"><div><h2>回顾</h2><p>从日期找回过去，或看看最近的记录。</p></div></div>
+          <div class="life-home-links">
+            <button type="button" class="life-button secondary" data-life-section="mood" data-mood-view="calendar">日记日历</button>
+            <button type="button" class="life-button secondary" data-life-section="mood" data-mood-view="search">查找日记</button>
+            <button type="button" class="life-button secondary" data-life-section="mood" data-mood-view="analysis">日记趋势</button>
+          </div>
+        </section>
+        <section class="life-home-section life-home-discover">
+          <div class="life-section-head"><div><h2>发现</h2><p>浏览资讯与追剧内容。</p></div></div>
+          <div class="life-home-links">
+            <button type="button" class="life-button secondary" data-life-section="trends">精选热点</button>
+            <button type="button" class="life-button secondary" data-life-section="news">全部新闻</button>
+            <button type="button" class="life-button secondary" data-life-section="shows">追剧</button>
+          </div>
+        </section>
       </section>`;
   }
 
@@ -459,41 +485,102 @@
     return ({ 1: '低落', 2: '疲惫', 3: '平稳', 4: '不错', 5: '很好' })[value] || '未记录';
   }
 
+  function moodCard(item) {
+    return `<article class="life-mood-card">
+      <div class="life-mood-score"><strong>${item.mood}</strong><span>${moodFace(item.mood)}</span></div>
+      <div class="life-mood-copy">
+        <header><strong>${escapeHtml(formatDate(item.mood_date))}</strong><span>能量 ${item.energy}/5${item.sleep_hours != null ? ` · 睡眠 ${item.sleep_hours}h` : ''}</span></header>
+        ${item.note ? `<p>${escapeHtml(item.note)}</p>` : '<p class="muted">没有写正文。</p>'}
+        ${item.tags?.length ? `<div class="life-tags">${item.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
+        <button type="button" class="life-text-button" data-life-action="edit-mood" data-date="${escapeHtml(item.mood_date)}">查看与编辑</button>
+      </div>
+    </article>`;
+  }
+
+  function moodEditor(item) {
+    const selected = item || {};
+    const date = selected.mood_date || state.moodEditDate || localDate();
+    return `<section class="life-panel" id="life-mood-editor">
+      <div class="life-panel-head"><div><h2>${item ? `编辑 ${escapeHtml(formatDate(date))} 的记录` : '记录一天'}</h2><p>当前版本每天保存一条；再次保存同一天会更新它。</p></div>
+      ${date !== localDate() ? '<button type="button" class="life-button secondary" data-life-action="new-mood">返回今天</button>' : ''}</div>
+      <form class="life-form-grid" data-life-form="mood">
+        <label><span>日期</span><input type="date" name="mood_date" value="${escapeHtml(date)}" required></label>
+        <label><span>心情</span><select name="mood">${[1,2,3,4,5].map((value) => `<option value="${value}" ${Number(selected.mood || 3) === value ? 'selected' : ''}>${value} · ${moodFace(value)}</option>`).join('')}</select></label>
+        <label><span>能量</span><select name="energy">${[1,2,3,4,5].map((value) => `<option value="${value}" ${Number(selected.energy || 3) === value ? 'selected' : ''}>${value} / 5</option>`).join('')}</select></label>
+        <label><span>睡眠（小时）</span><input type="number" name="sleep_hours" min="0" max="24" step="0.1" value="${selected.sleep_hours ?? ''}" placeholder="可选"></label>
+        <label class="wide"><span>标签</span><input name="tags" maxlength="200" value="${escapeHtml((selected.tags || []).join('、'))}" placeholder="例如：充实、焦虑、被理解"></label>
+        <label class="wide"><span>日记</span><textarea name="note" maxlength="3000" rows="5" placeholder="发生了什么，你当时有什么感受？">${escapeHtml(selected.note || '')}</textarea></label>
+        <div class="life-form-actions"><button type="submit" class="life-button primary">保存记录</button></div>
+      </form>
+    </section>`;
+  }
+
+  function moodCalendar(items) {
+    const [year, month] = state.moodMonth.split('-').map(Number);
+    const first = new Date(year, month - 1, 1).getDay();
+    const days = new Date(year, month, 0).getDate();
+    const oldest = new Date();
+    oldest.setDate(oldest.getDate() - 365);
+    const byDate = new Map(items.map((item) => [item.mood_date, item]));
+    const cells = Array.from({ length: first }, () => '<span class="life-calendar-blank"></span>');
+    for (let day = 1; day <= days; day += 1) {
+      const date = `${state.moodMonth}-${String(day).padStart(2, '0')}`;
+      const item = byDate.get(date);
+      const outside = date < localDate(oldest) || date > localDate();
+      cells.push(`<button type="button" class="life-calendar-day ${item ? 'has-entry' : ''} ${date === localDate() ? 'is-today' : ''}" data-life-action="edit-mood" data-date="${date}" ${outside ? 'disabled' : ''} aria-label="${date}${outside ? '，不在回顾范围内' : item ? `，心情 ${item.mood} 分` : '，无记录'}"><span>${day}</span><strong>${item ? moodFace(item.mood) : ''}</strong></button>`);
+    }
+    return `<section class="life-panel"><div class="life-panel-head"><div><h2>日历回顾</h2><p>有记录的日期显示当天心情。点日期可查看或补写。</p></div></div>
+      <div class="life-month-switch"><button type="button" data-life-action="shift-mood-month" data-amount="-1" ${state.moodMonth <= localMonth(oldest) ? 'disabled' : ''}>← 上月</button><strong>${escapeHtml(monthLabel(state.moodMonth))}</strong><button type="button" data-life-action="shift-mood-month" data-amount="1" ${state.moodMonth >= localMonth() ? 'disabled' : ''}>下月 →</button></div>
+      <div class="life-calendar-grid">${['日','一','二','三','四','五','六'].map((day) => `<span class="life-calendar-weekday">${day}</span>`).join('')}${cells.join('')}</div>
+      <p class="life-scope-note">目前可回顾最近 366 天的记录。</p></section>`;
+  }
+
+  function moodSearch(items) {
+    const query = state.moodQuery.trim().toLocaleLowerCase();
+    const matches = items.filter((item) => (!query || `${item.note} ${(item.tags || []).join(' ')}`.toLocaleLowerCase().includes(query))
+      && (state.moodFilter === 'all' || String(item.mood) === state.moodFilter));
+    return `<section class="life-panel"><div class="life-panel-head"><div><h2>查找记录</h2><p>搜索最近 366 天的正文与标签，可按心情筛选。</p></div><span>${matches.length} 条</span></div>
+      <form class="life-search-form" data-life-form="mood-search">
+        <input type="search" name="query" value="${escapeHtml(state.moodQuery)}" placeholder="搜索日记或标签" aria-label="搜索日记或标签">
+        <select name="mood_filter" aria-label="按心情筛选"><option value="all">全部心情</option>${[1,2,3,4,5].map((value) => `<option value="${value}" ${state.moodFilter === String(value) ? 'selected' : ''}>${value} · ${moodFace(value)}</option>`).join('')}</select>
+        <button type="submit" class="life-button primary">查找</button>
+      </form>
+      ${matches.length ? `<div class="life-mood-list">${matches.map(moodCard).join('')}</div>` : emptyState('没有匹配的记录', '换个关键词或心情试试。')}
+    </section>`;
+  }
+
+  function moodAnalysis(items) {
+    const start = new Date();
+    start.setDate(start.getDate() - state.moodPeriod + 1);
+    const periodItems = items.filter((item) => item.mood_date >= localDate(start) && item.mood_date <= localDate());
+    const buckets = new Map();
+    periodItems.forEach((item) => {
+      const key = item.mood_date.slice(0, 7);
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(item);
+    });
+    const avg = (key) => periodItems.length ? (periodItems.reduce((sum, item) => sum + item[key], 0) / periodItems.length).toFixed(1) : '—';
+    return `<section class="life-panel"><div class="life-panel-head"><div><h2>日记趋势</h2><p>基于已有记录计算；没有记录的日期不计入平均值。</p></div></div>
+      <div class="life-home-links">${[[30,'近 30 天'],[180,'近半年'],[366,'近一年']].map(([days,label]) => `<button type="button" class="life-button ${state.moodPeriod === days ? 'primary' : 'secondary'}" data-life-action="mood-period" data-days="${days}">${label}</button>`).join('')}</div>
+      <div class="life-dashboard-stats compact"><article><span>记录天数</span><strong>${periodItems.length}</strong></article><article><span>平均心情</span><strong>${avg('mood')}</strong></article><article><span>平均能量</span><strong>${avg('energy')}</strong></article></div>
+      <div class="life-trend-list">${Array.from(buckets.entries()).sort(([a],[b]) => b.localeCompare(a)).map(([month, rows]) => `<div><span>${escapeHtml(month)}</span><strong>${rows.length} 天</strong><span>心情 ${(rows.reduce((sum, item) => sum + item.mood, 0) / rows.length).toFixed(1)} / 5</span></div>`).join('') || '<p>这个时间范围还没有记录。</p>'}</div>
+    </section>`;
+  }
+
   function renderMood(data) {
     const meta = SECTION_META.mood;
-    const today = data.today || {};
+    const items = data.items || [];
+    const selected = items.find((item) => item.mood_date === (state.moodEditDate || localDate()));
     return `
       <section class="life-shell" id="life-root" data-life-active-section="mood">
         ${hero(meta, '<span class="life-module-state large">仅自己可见</span>')}
-        <div class="life-dashboard-stats compact">
-          <article><span>近 30 天平均心情</span><strong>${data.average_mood ?? '—'}<small>${data.average_mood ? '/5' : ''}</small></strong></article>
-          <article><span>平均能量</span><strong>${data.average_energy ?? '—'}<small>${data.average_energy ? '/5' : ''}</small></strong></article>
-          <article><span>今天</span><strong class="is-text">${today.mood ? moodFace(today.mood) : '还没记录'}</strong></article>
-        </div>
-        <section class="life-panel">
-          <div class="life-panel-head"><div><h2>${today.mood ? '更新今天的心情' : '记录今天的心情'}</h2><p>同一天再次保存会更新原记录，不会重复累加。</p></div></div>
-          <form class="life-form-grid" data-life-form="mood">
-            <label><span>日期</span><input type="date" name="mood_date" value="${escapeHtml(today.mood_date || localDate())}" required></label>
-            <label><span>心情</span><select name="mood">${[1,2,3,4,5].map((value) => `<option value="${value}" ${Number(today.mood || 3) === value ? 'selected' : ''}>${value} · ${moodFace(value)}</option>`).join('')}</select></label>
-            <label><span>能量</span><select name="energy">${[1,2,3,4,5].map((value) => `<option value="${value}" ${Number(today.energy || 3) === value ? 'selected' : ''}>${value} / 5</option>`).join('')}</select></label>
-            <label><span>睡眠（小时）</span><input type="number" name="sleep_hours" min="0" max="24" step="0.1" value="${today.sleep_hours ?? ''}" placeholder="可选"></label>
-            <label class="wide"><span>心情标签</span><input name="tags" maxlength="200" value="${escapeHtml((today.tags || []).join('、'))}" placeholder="例如：充实、焦虑、被理解"></label>
-            <label class="wide"><span>今天的日记</span><textarea name="note" maxlength="3000" rows="5" placeholder="发生了什么，你当时有什么感受？">${escapeHtml(today.note || '')}</textarea></label>
-            <div class="life-form-actions"><button type="submit" class="life-button primary">${today.mood ? '更新今天' : '保存今天'}</button></div>
-          </form>
-        </section>
-        <section class="life-panel">
-          <div class="life-panel-head"><div><h2>最近的心情</h2><p>最近 30 天，按日期倒序。</p></div><span>${data.items.length} 天</span></div>
-          ${data.items.length ? `<div class="life-mood-list">${data.items.map((item) => `
-            <article class="life-mood-card">
-              <div class="life-mood-score"><strong>${item.mood}</strong><span>${moodFace(item.mood)}</span></div>
-              <div class="life-mood-copy">
-                <header><strong>${escapeHtml(formatDate(item.mood_date))}</strong><span>能量 ${item.energy}/5${item.sleep_hours != null ? ` · 睡眠 ${item.sleep_hours}h` : ''}</span></header>
-                ${item.note ? `<p>${escapeHtml(item.note)}</p>` : '<p class="muted">没有写正文。</p>'}
-                ${item.tags?.length ? `<div class="life-tags">${item.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
-              </div>
-            </article>`).join('')}</div>` : emptyState('还没有心情记录', '第一次记录之后，这里会形成自己的情绪时间线。')}
-        </section>
+        <nav class="life-journal-tabs" aria-label="日记视图">
+          ${[['timeline','时间线'],['calendar','日历'],['search','查找'],['analysis','分析']].map(([view, label]) => `<button type="button" class="${state.moodView === view ? 'is-active' : ''}" data-life-action="mood-view" data-view="${view}">${label}</button>`).join('')}
+        </nav>
+        ${state.moodView === 'timeline' ? `${moodEditor(selected)}<section class="life-panel"><div class="life-panel-head"><div><h2>最近的记录</h2><p>按日期倒序，当前版本每天一条。</p></div><span>${items.length} 天</span></div>${items.length ? `<div class="life-mood-list">${items.map(moodCard).join('')}</div>` : emptyState('还没有记录', '写下第一天，之后就能从这里找回。')}</section>` : ''}
+        ${state.moodView === 'calendar' ? moodCalendar(items) : ''}
+        ${state.moodView === 'search' ? moodSearch(items) : ''}
+        ${state.moodView === 'analysis' ? moodAnalysis(items) : ''}
       </section>`;
   }
 
@@ -601,7 +688,7 @@
     localStorage.setItem(SECTION_KEY, section);
     const target = section === 'home'
       ? '#/life'
-      : `#/life?section=${encodeURIComponent(section)}`;
+      : `#/life?section=${encodeURIComponent(section)}${section === 'mood' && state.moodView !== 'timeline' ? `&view=${state.moodView}` : ''}`;
     history.pushState(null, '', target);
     window.StudyForgeOffice?.setActive?.('life');
     if (window.StudyForgeSetView) {
@@ -640,12 +727,13 @@
         });
         toast('本月预算已更新。');
       } else if (kind === 'mood') {
+        state.moodEditDate = values.mood_date;
         await mutate('/moods', 'PUT', {
           ...values,
           mood: Number(values.mood),
           energy: Number(values.energy),
           sleep_hours: values.sleep_hours === '' ? null : Number(values.sleep_hours),
-          tags: String(values.tags || '').split(/[,，\s]+/).filter(Boolean),
+          tags: String(values.tags || '').split(/[,，、\s]+/).filter(Boolean),
         });
         toast('心情日记已保存。');
       }
@@ -686,6 +774,7 @@
     const sectionButton = event.target.closest('[data-life-section]');
     if (sectionButton) {
       event.preventDefault();
+      if (sectionButton.dataset.lifeSection === 'mood') state.moodView = sectionButton.dataset.moodView || 'timeline';
       setSection(sectionButton.dataset.lifeSection);
       return;
     }
@@ -696,6 +785,26 @@
     try {
       if (kind === 'retry') {
         await loadSection(true);
+      } else if (kind === 'mood-view') {
+        state.moodView = action.dataset.view;
+        setSection('mood');
+      } else if (kind === 'shift-mood-month') {
+        const next = shiftMonth(state.moodMonth, Number(action.dataset.amount || 0));
+        const oldest = new Date();
+        oldest.setDate(oldest.getDate() - 365);
+        if (next >= localMonth(oldest) && next <= localMonth()) state.moodMonth = next;
+        paint();
+      } else if (kind === 'edit-mood') {
+        state.moodEditDate = action.dataset.date;
+        state.moodView = 'timeline';
+        setSection('mood');
+        requestAnimationFrame(() => $('#life-mood-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      } else if (kind === 'new-mood') {
+        state.moodEditDate = '';
+        paint();
+      } else if (kind === 'mood-period') {
+        state.moodPeriod = Number(action.dataset.days || 30);
+        paint();
       } else if (kind === 'shift-month') {
         const scope = action.dataset.scope;
         const amount = Number(action.dataset.amount || 0);
@@ -759,6 +868,13 @@
     const form = event.target.closest('[data-life-form]');
     if (!form) return;
     event.preventDefault();
+    if (form.dataset.lifeForm === 'mood-search') {
+      const values = Object.fromEntries(new FormData(form).entries());
+      state.moodQuery = String(values.query || '');
+      state.moodFilter = String(values.mood_filter || 'all');
+      paint();
+      return;
+    }
     await submitForm(form);
   }
 

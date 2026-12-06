@@ -26,10 +26,13 @@ def test_shell_exposes_study_workspace_scenes() -> None:
     assert 'data-workspace-mode="life"' in body
     assert "生活工作台" in body
     assert "习惯" in body
-    assert "每日锻炼" in body
-    assert "记账本" in body
-    assert "心情日记" in body
-    assert "追剧分享" in body
+    assert 'data-life-group="record"' in body
+    assert 'data-life-group="review"' in body
+    assert 'data-life-group="discover"' in body
+    assert "日记与心情" in body
+    assert "运动" in body
+    assert "记账" in body
+    assert "追剧" in body
     assert ">办公<" not in body
     assert "知行" not in body
     assert "账号与设置" in body
