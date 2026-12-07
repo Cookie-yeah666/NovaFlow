@@ -78,7 +78,13 @@
       const { file } = await resolveFile(path);
       const blob = await file.getFile();
       if (blob.size > MAX_TEXT_BYTES) throw new Error('文件超过 1 MB，浏览器工作台不读取它');
-      return { exists: true, content: await blob.text() };
+      const bytes = await blob.arrayBuffer();
+      if (new Uint8Array(bytes).includes(0)) throw new Error('当前文件不是纯文本，浏览器工作台不修改它');
+      try {
+        return { exists: true, content: new TextDecoder('utf-8', { fatal: true }).decode(bytes) };
+      } catch (error) {
+        throw new Error('当前文件不是 UTF-8 文本，浏览器工作台不修改它');
+      }
     } catch (error) {
       if (error?.name === 'NotFoundError') return { exists: false, content: '' };
       throw error;
