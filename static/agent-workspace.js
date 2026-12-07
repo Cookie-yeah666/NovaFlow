@@ -62,8 +62,11 @@
     refreshTimer: 0,
     theme: localStorage.getItem('studyforge-agent-theme') || 'light',
     busy: false,
+    directPending: null,
     attachPaths: [],
     mode: localStorage.getItem('studyforge-ai-mode') || 'chat',
+    browserWorkspaceMode: ['local', 'server'].includes(localStorage.getItem('novaflow-browser-agent-environment'))
+      ? localStorage.getItem('novaflow-browser-agent-environment') : '',
   };
 
   function esc(value) {
@@ -231,6 +234,16 @@
     </section>`;
   }
 
+  function renderDirectApproval() {
+    const pending = A.directPending;
+    if (!pending) return '';
+    return `<section class="agent-approval-card agent-direct-approval">
+      <div><span>本地改动预览</span><strong>在左侧工作区创建 ${esc(pending.path)}</strong><p>确认后会写入 Desktop 本地工作区，再重新读取校验。</p></div>
+      <pre>${pending.existed ? `− ${esc(pending.before)}` : '新建文件'}\n+ ${esc(pending.content)}</pre>
+      <div><button type="button" class="button-secondary" data-agent-direct-cancel>取消</button><button type="button" class="button-primary" data-agent-direct-apply ${A.busy ? 'disabled' : ''}>确认写入</button></div>
+    </section>`;
+  }
+
   function renderExecutionSummary() {
     const summary = A.taskSummary || A.activeTask?.state?.execution_summary;
     if (!summary) return '';
@@ -360,21 +373,30 @@
         <button type="button" role="tab" aria-selected="${A.mode !== 'agent'}" data-ai-mode="chat" class="${A.mode !== 'agent' ? 'is-active' : ''}">普通对话</button>
         <button type="button" role="tab" aria-selected="${A.mode === 'agent'}" data-ai-mode="agent" class="${A.mode === 'agent' ? 'is-active' : ''}">Coding Agent</button>
       </div>
-      <span>普通问答与 Desktop Agent 分开记录</span>
+      <span>普通问答与 Coding Agent 分开记录</span>
+    </div>`;
+  }
+
+  function renderBrowserEnvironmentSwitch() {
+    const desktop = window.StudyForgeDesktop?.state?.role === 'desktop-local';
+    const current = A.browserWorkspaceMode || (desktop ? 'server' : 'local');
+    return `<div class="agent-browser-environment" role="group" aria-label="Coding Agent 工作环境">
+      <button type="button" class="${current === 'local' ? 'is-active' : ''}" data-agent-browser-environment="local">本机文件夹</button>
+      <button type="button" class="${current === 'server' ? 'is-active' : ''}" data-agent-browser-environment="server">${desktop ? 'Runtime 项目' : '云端项目'}</button>
+      <span>${current === 'local' ? '由浏览器授权，只在选定文件夹内读写' : desktop ? '本机 Runtime 工作区，支持模型工具与终端' : '文件上传到账号的云端工作区'}</span>
     </div>`;
   }
 
   function render() {
-    if (window.StudyForgeDesktop?.isCloud?.()) {
-      return window.renderStudyForgeChat?.({
-        cloudWorkspaceNotice: true,
-        modeSwitch: true,
-      }) || '<section class="agent-view agent-loading"><strong>普通 AI 对话加载中</strong></section>';
-    }
     if (A.mode !== 'agent') {
       return window.renderStudyForgeChat?.({
         modeSwitch: true,
       }) || '<section class="agent-view agent-loading"><strong>普通 AI 对话加载中</strong></section>';
+    }
+    const desktop = window.StudyForgeDesktop?.state?.role === 'desktop-local';
+    if ((A.browserWorkspaceMode || (desktop ? 'server' : 'local')) === 'local') {
+      return window.BrowserLocalAgent?.render(`${renderModeSwitch()}${renderBrowserEnvironmentSwitch()}`)
+        || '<section class="agent-view agent-loading"><strong>本地文件工作台加载中</strong></section>';
     }
     if (!A.loaded) {
       ensureLoaded();
@@ -397,6 +419,7 @@
     });
     return `<section class="agent-view-page agent-page-theme-${attr(A.theme)}">
       ${renderModeSwitch()}
+      ${renderBrowserEnvironmentSwitch()}
       <section class="agent-view agent-theme-${attr(A.theme)} ${A.leftCollapsed ? 'is-left-collapsed' : ''} ${A.rightCollapsed ? 'is-right-collapsed' : ''} ${A.mobilePanel ? `is-mobile-${attr(A.mobilePanel)}` : ''}">
       <button type="button" class="agent-mobile-scrim" data-agent-mobile-close aria-label="关闭面板"></button>
       <div class="agent-workspace-shell" style="--agent-left:${A.leftWidth}px;--agent-right:${A.rightWidth}px">
@@ -406,6 +429,7 @@
           <label class="agent-search">${icon('search')}<input id="agent-session-search" value="${attr(A.search)}" placeholder="搜索会话"></label>
           <div class="agent-left-section"><div class="agent-left-title"><span>最近会话</span><b>${state.aiConversations.length}</b></div><div class="agent-session-list">${renderConversationList()}</div></div>
           <div class="agent-left-section is-projects"><div class="agent-left-title"><span>工作区</span><button type="button" data-agent-new-workspace>＋</button></div><div class="agent-project-list">${renderWorkspaceList()}</div></div>
+          <div class="agent-left-section is-files"><div class="agent-left-title"><span>当前项目文件</span><button type="button" data-agent-new-file title="新建文件">＋</button></div>${renderFileTree()}</div>
           <div class="agent-left-footer">
             <button type="button" data-agent-toggle-theme>${A.theme === 'dark' ? '切换浅色' : '切换深色'}</button>
             <button type="button" data-agent-open-model>模型设置</button>
@@ -436,6 +460,7 @@
           <div class="agent-main-scroll">
             ${renderPlan()}
             ${renderApproval()}
+            ${renderDirectApproval()}
             ${renderExecutionSummary()}
             <div class="agent-messages">${renderMessages()}</div>
           </div>
@@ -443,12 +468,12 @@
             ${A.attachPaths.length ? `<div class="agent-attachments">${A.attachPaths.map((path) => `<span>${esc(path)}<button type="button" data-agent-remove-attachment="${attr(path)}">×</button></span>`).join('')}</div>` : ''}
             <textarea id="agent-composer" rows="3" maxlength="12000" placeholder="${workspace ? `描述任务，例如：读取项目，找出测试失败原因并修复。` : '问一个学习问题，或选择工作区后执行项目任务。'}"></textarea>
             <div class="agent-composer-row">
-              <span class="agent-environment-badge"><span>环境</span><strong>Desktop 本地工作区</strong></span>
+              <span class="agent-environment-badge"><span>环境</span><strong>${window.StudyForgeDesktop?.state?.role === 'desktop-local' ? 'Desktop 本地工作区' : '云端项目工作区'}</strong></span>
               <label><span>工作区</span><select id="agent-workspace-select"><option value="">不选择</option>${A.workspaces.map((item) => `<option value="${attr(item.id)}" ${item.id === A.activeWorkspaceId ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select></label>
               <label class="agent-permission-pill"><span>权限</span><select id="agent-permission">${workspace ? `<option value="project" ${workspace.permission === 'project' ? 'selected' : ''}>只读</option><option value="approval" ${workspace.permission === 'approval' ? 'selected' : ''}>写入需审批</option><option value="full" ${workspace.permission === 'full' ? 'selected' : ''}>自动执行</option>` : '<option>普通对话</option>'}</select></label>
               <div class="agent-composer-tools"><button type="button" class="agent-mini-button" data-agent-upload title="上传附件">${icon('upload')}</button><button type="button" class="agent-mini-button voice-button" data-agent-voice data-voice-target="agent-composer">${icon('mic')}</button><button type="submit" class="button-primary" ${A.busy ? 'disabled' : ''}>${A.busy ? '执行中…' : '发送'}</button></div>
             </div>
-            <p class="agent-composer-note">Enter 发送 · Shift + Enter 换行 · 文件操作与命令会记录在服务端任务中</p>
+            <p class="agent-composer-note">Enter 发送 · Shift + Enter 换行 · ${window.StudyForgeDesktop?.state?.role === 'desktop-local' ? '文件保存在本机 Runtime 工作区' : '文件保存在云端项目工作区'}</p>
           </form>
         </main>
         ${renderRightPanel()}
@@ -701,6 +726,13 @@
 
   async function createTask(message) {
     if (!message.trim() || A.busy) return;
+    let direct;
+    try { direct = window.BrowserLocalAgent?.parseCreate(message); }
+    catch (error) { window.toast(error.message, 'error'); return; }
+    if (direct) {
+      await prepareDirectWrite(direct, message);
+      return;
+    }
     A.busy = true;
     window.render();
     try {
@@ -729,6 +761,72 @@
       window.toast(error.message, 'error');
       window.render();
     }
+  }
+
+  async function prepareDirectWrite(command, message) {
+    const workspaceId = document.querySelector('#agent-workspace-select')?.value || A.activeWorkspaceId;
+    const workspace = A.workspaces.find((item) => item.id === workspaceId);
+    if (!workspace) return window.toast('先在左侧选择或新建本地工作区', 'error');
+    if (workspace.permission === 'project') return window.toast('当前工作区为只读，请切换为写入需审批或自动执行', 'error');
+    try {
+      const tree = await window.api(`${AGENT_API}/workspaces/${encodeURIComponent(workspaceId)}/tree`);
+      const entry = tree.items.find((item) => item.path === command.path);
+      if (entry && entry.kind !== 'file') throw new Error('目标路径已经是文件夹');
+      const existed = !!entry;
+      const before = existed
+        ? (await window.api(`${AGENT_API}/workspaces/${encodeURIComponent(workspaceId)}/file?path=${encodeURIComponent(command.path)}`)).content || ''
+        : '';
+      A.directPending = { workspaceId, path: command.path, content: command.content, message, before, existed };
+      window.render();
+    } catch (error) { window.toast(error.message, 'error'); }
+  }
+
+  async function applyDirectWrite() {
+    const pending = A.directPending;
+    if (!pending || A.busy) return;
+    A.busy = true;
+    try {
+      const tree = await window.api(`${AGENT_API}/workspaces/${encodeURIComponent(pending.workspaceId)}/tree`);
+      const currentExists = tree.items.some((item) => item.path === pending.path && item.kind === 'file');
+      if (currentExists !== pending.existed) throw new Error('文件在预览后发生变化，请重新提交任务');
+      if (currentExists) {
+        const current = await window.api(`${AGENT_API}/workspaces/${encodeURIComponent(pending.workspaceId)}/file?path=${encodeURIComponent(pending.path)}`);
+        if ((current.content || '') !== pending.before) throw new Error('文件在预览后发生变化，请重新提交任务');
+      }
+      await window.api(`${AGENT_API}/workspaces/${encodeURIComponent(pending.workspaceId)}/file`, {
+        method: 'PUT',
+        body: JSON.stringify({ path: pending.path, content: pending.content }),
+      });
+      const verified = await window.api(`${AGENT_API}/workspaces/${encodeURIComponent(pending.workspaceId)}/file?path=${encodeURIComponent(pending.path)}`);
+      if (verified.content !== pending.content) throw new Error('写入后校验失败');
+      if (!state.aiConversationId || latestTaskForConversation(state.aiConversationId)) {
+        const created = await window.api('/api/v1/learning/ai/conversations', {
+          method: 'POST',
+          body: JSON.stringify({ title: pending.message.slice(0, 64) }),
+        });
+        state.aiConversationId = created.id;
+      }
+      A.activeTaskId = '';
+      A.activeTask = null;
+      A.taskSummary = null;
+      A.events = [];
+      A.approvals = [];
+      const saved = await window.api(`/api/v1/learning/ai/conversations/${encodeURIComponent(state.aiConversationId)}/local-result`, {
+        method: 'POST',
+        body: JSON.stringify({
+          user_message: pending.message,
+          assistant_message: `已在 ${window.StudyForgeDesktop?.state?.role === 'desktop-local' ? 'Desktop 本地工作区' : '云端项目工作区'}${pending.existed ? '更新' : '创建'} ${pending.path}，并重新读取确认内容。`,
+        }),
+      });
+      state.aiMessages = saved.messages || [];
+      const conversations = await window.api(`${AGENT_API}/conversations`);
+      state.aiConversations = conversations.items || [];
+      A.directPending = null;
+      await loadWorkspaceDetail(pending.workspaceId, false);
+      await openFile(pending.path);
+      window.toast(`已${pending.existed ? '更新' : '创建'} ${pending.path}`);
+    } catch (error) { window.toast(error.message, 'error'); }
+    finally { A.busy = false; window.render(); }
   }
 
   function openWorkspaceDialog() {
@@ -984,8 +1082,17 @@
   }
 
   document.addEventListener('click', async (event) => {
+    const browserEnvironment = event.target.closest('[data-agent-browser-environment]');
+    if (browserEnvironment) {
+      A.browserWorkspaceMode = browserEnvironment.dataset.agentBrowserEnvironment === 'server' ? 'server' : 'local';
+      localStorage.setItem('novaflow-browser-agent-environment', A.browserWorkspaceMode);
+      window.render();
+      return;
+    }
     if (!document.querySelector('.agent-view')) return;
     const target = event.target;
+    if (target.closest('[data-agent-direct-cancel]')) { A.directPending = null; window.render(); return; }
+    if (target.closest('[data-agent-direct-apply]')) return applyDirectWrite();
     if (!target.closest('.agent-session-menu')) document.querySelector('.agent-session-menu')?.remove();
     if (target.closest('[data-agent-new]')) return newConversation();
     const conversationMenu = target.closest('[data-agent-conversation-menu]');

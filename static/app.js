@@ -6404,56 +6404,6 @@ async function maybeAutoNameConversation(conversation) {
   }
 }
 
-function parseLocalFileCreationCommand(message) {
-  const text = String(message || '').trim();
-  if (!/(?:创建|新建).*(?:文件|txt|md|csv|json)/i.test(text)) return null;
-  const extensionMatch = text.match(/(?:点\s*)?(txt|md|csv|json)\b/i);
-  const extension = (extensionMatch?.[1] || 'txt').toLowerCase();
-  const namedMatch = text.match(
-    /(?:文件名(?:是|为)?|名为|叫做?)\s*["“]?([^"”\n，,。]+?\.(?:txt|md|csv|json))/i,
-  );
-  const contentMatch = text.match(
-    /(?:里面的?内容(?:是|为)?|内容(?:是|为)?|写入)[：:，,\s]*([\s\S]+)$/i,
-  );
-  const content = (contentMatch?.[1] || '').trim().replace(/[。]\s*$/, '');
-  if (!content) return null;
-  const requestedName = namedMatch?.[1]
-    || `novaflow-${new Date().toISOString().slice(0, 19).replaceAll(/[:T]/g, '-')}.${extension}`;
-  const filename = requestedName.replace(/[\\/:*?"<>|]/g, '-').replace(/^\.+/, '').slice(0, 120);
-  return { filename, content };
-}
-
-async function executeLocalFileCreationCommand(message) {
-  const project = activeAiProject();
-  if (!project || project.environment !== 'device') return null;
-  const command = parseLocalFileCreationCommand(message);
-  if (!command) return null;
-  const directoryHandle = state.aiDirectoryHandles[project.id];
-  if (!directoryHandle) {
-    toast('请先在“工作项目”中选择一个已授权的本机文件夹。');
-    return { blocked: true };
-  }
-  if (project.permission === 'project') {
-    toast('当前权限为“仅当前项目”，请在输入框下方切换为“每次读取前确认”或“完整工作区”。');
-    return { blocked: true };
-  }
-  if (
-    project.permission === 'approval'
-    && !window.confirm(`将在「${directoryHandle.name}/${command.filename}」写入内容，是否继续？`)
-  ) {
-    return { blocked: true };
-  }
-  const fileHandle = await directoryHandle.getFileHandle(command.filename, { create: true });
-  const writable = await fileHandle.createWritable();
-  await writable.write(command.content);
-  await writable.close();
-  return {
-    filename: command.filename,
-    directory: directoryHandle.name,
-    response: `已在工作文件夹「${directoryHandle.name}」创建 **${command.filename}**。\n\n内容：\n\n> ${command.content.replaceAll('\n', '\n> ')}`,
-  };
-}
-
 async function sendAiMessage() {
   const input = $('#ai-chat-input');
   const message = input?.value.trim() || '';
@@ -8039,10 +7989,6 @@ function bindEvents() {
     }
     const aiMode = event.target.closest('[data-ai-mode]');
     if (aiMode) {
-      if (aiMode.dataset.aiMode === 'agent' && window.StudyForgeDesktop?.isCloud?.()) {
-        window.StudyForgeDesktop.openDownloadCenter?.();
-        return;
-      }
       window.StudyForgeAgentWorkspace?.setMode?.(aiMode.dataset.aiMode);
       return;
     }

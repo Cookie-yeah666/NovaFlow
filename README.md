@@ -61,8 +61,9 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 
 ### Web 与 Desktop
 
-- Web 端适合轻量学习、资料整理和结构化数据管理。
-- Desktop 端承担 Coding Agent、本地文件、终端、科研计算和原始文件处理。
+- Web 端适合学习、资料整理和结构化数据管理；在支持 File System Access API 的浏览器中，用户还可授权一个文件夹供 Coding Agent 预览、写入和撤销文本文件。
+- Web 的云端项目工作区保存在服务端，不能直接改动用户电脑上的文件。
+- Desktop 端承担完整的本地 Coding Agent、终端、科研计算和原始文件处理。
 - 桌面端使用 Tauri、Rust、WebView2 与内嵌 Python Runtime。
 - 云端默认不接收 PDF、DOCX、原始图片、Agent 工作区和 Science 原始文件。
 
