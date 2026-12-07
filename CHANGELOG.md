@@ -3,6 +3,20 @@
 All release versions follow `MAJOR.MINOR.PATCH`. Published version identifiers
 are immutable; corrections are made with a new patch version.
 
+## [0.5.0] - 2026-12-07
+
+### Changed
+
+- Reworked the study practice page into capture, manage, practice, and review stages.
+- Added a readable mobile calendar agenda and kept the AI chat composer visible on mobile.
+- Refined the knowledge, literature, science, growth, and today page hierarchy.
+- Added a clear path from experiment reading to creating a data project.
+- Synchronized the source and Desktop version declarations on `0.5.0`.
+
+### Release status
+
+- Source release and Git tag. A Windows installer is not included in this release.
+
 ## [0.4.0] - 2026-12-07
 
 ### Changed

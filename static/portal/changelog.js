@@ -19,7 +19,7 @@
       entry.hidden = !show;
       if (show) visible += 1;
     });
-    count.textContent = `共 ${visible} 天更新`;
+    count.textContent = `共 ${visible} 条更新`;
     if (empty) empty.hidden = visible !== 0;
   }
 
