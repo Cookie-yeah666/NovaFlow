@@ -2,7 +2,7 @@
 
 ## Current version
 
-The current development baseline is `0.5.0`.
+The current development baseline is `0.6.0`.
 
 This version is an internal integration baseline. It does not imply that the
 product is ready for external production use. A committed release and Git tag
@@ -37,9 +37,9 @@ Example:
 
 ```powershell
 python scripts/release/check_version.py
-git tag -a v0.5.0 -m "NovaFlow v0.5.0"
+git tag -a v0.6.0 -m "NovaFlow v0.6.0"
 git push origin main
-git push origin v0.5.0
+git push origin v0.6.0
 ```
 
 Do not create a version bump for every commit or pull request. A version belongs

@@ -119,7 +119,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build a clean NovaFlow Desktop beta candidate",
     )
-    parser.add_argument("--label", default="0.5.0")
+    parser.add_argument("--label", default="0.6.0")
     parser.add_argument("--output-root", type=Path, default=PROJECT_ROOT / "release")
     args = parser.parse_args()
 

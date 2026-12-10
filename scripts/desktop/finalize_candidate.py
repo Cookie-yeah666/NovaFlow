@@ -75,7 +75,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Audit and finalize a built candidate")
     parser.add_argument("--installer", type=Path, required=True)
     parser.add_argument("--msi", type=Path, default=None)
-    parser.add_argument("--label", default="0.5.0")
+    parser.add_argument("--label", default="0.6.0")
     parser.add_argument("--output-root", type=Path, default=PROJECT_ROOT / "release")
     args = parser.parse_args()
 

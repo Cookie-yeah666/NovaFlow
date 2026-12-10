@@ -1,6 +1,6 @@
 # NovaFlow
 
-**v0.5.0** · 面向大学生的学研闭环 AI 工作空间
+**v0.6.0** · 面向大学生的学研闭环 AI 工作空间
 
 NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献研究、实验数据、
 成长记录与桌面端 Agent 放在同一个工作空间中。它不是一组彼此割裂的 AI
@@ -9,7 +9,7 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 
 ![NovaFlow 今日工作台](static/portal/assets/today.webp)
 
-> 当前状态：`v0.5.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
+> 当前状态：`v0.6.0` 内部集成基线。功能仍在持续验证，尚未进入 1.0 稳定版。
 
 ## 为什么是 NovaFlow
 
@@ -37,7 +37,7 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 ### AI 对话与 Agent
 
 - 普通对话调用用户自行配置的模型，不混入 Agent 工具事件。
-- Coding Agent 支持文件读写、代码搜索、受控终端、测试、Diff 和快照回滚。
+- Desktop Coding Agent 支持文件读写、代码搜索、受控终端、测试、Diff 和快照回滚；网页版授权文件夹工作台提供文本创建、手工编辑、预览与撤销。
 - 支持任务计划、审批、暂停、恢复和执行事件回看。
 - 模型连接、默认模型和可用性测试集中在账号设置中管理。
 
@@ -65,7 +65,7 @@ NovaFlow 把任务管理、课程日历、资料阅读、练习错题、文献�
 - Web 的云端项目工作区保存在服务端，不能直接改动用户电脑上的文件。
 - Desktop 端承担完整的本地 Coding Agent、终端、科研计算和原始文件处理。
 - 桌面端使用 Tauri、Rust、WebView2 与内嵌 Python Runtime。
-- 云端默认不接收 PDF、DOCX、原始图片、Agent 工作区和 Science 原始文件。
+- 浏览器本机文件夹中的内容不会因选中目录而自动上传；单独使用云端项目时，项目文件保存在服务端。科研原始文件和本机终端能力依运行环境开放。
 
 ## 快速开始
 
@@ -207,7 +207,7 @@ python tests/browser_life_workspace.py
 
 ## 版本与回档
 
-- 当前版本：`v0.5.0`
+- 当前版本：`v0.6.0`
 - [版本变更记录](CHANGELOG.md)
 - [版本更新与回档规则](docs/development/VERSIONING_AND_ROLLBACK.md)
 - [发布检查清单](docs/deployment/RELEASE_CHECKLIST.md)
@@ -218,6 +218,7 @@ python tests/browser_life_workspace.py
 ## 文档
 
 - [新用户使用指导](docs/USER_GUIDE.md)
+- [v0.5.0 详细使用教程](docs/guides/NOVAFLOW_V0.5_USER_MANUAL.md)
 - [完整演示指导](docs/DEMO_GUIDE.md)
 - [AI Agent 工作区](docs/AGENT_WORKSPACE.md)
 - [科研工作台](docs/SCIENCE_WORKBENCH.md)

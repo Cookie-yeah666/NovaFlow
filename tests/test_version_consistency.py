@@ -20,4 +20,4 @@ def test_declared_versions_are_consistent() -> None:
     )
 
     assert completed.returncode == 0, completed.stderr
-    assert "version 0.5.0 is consistent" in completed.stdout
+    assert "version 0.6.0 is consistent" in completed.stdout

@@ -3,6 +3,24 @@
 All release versions follow `MAJOR.MINOR.PATCH`. Published version identifiers
 are immutable; corrections are made with a new patch version.
 
+## [0.6.0] - 2026-12-10
+
+### Added
+
+- Added a three-pane browser Coding Agent workbench for a folder explicitly authorized through Chrome or Edge. The workbench lists files, previews edits, writes text files locally, verifies the result, and can undo session changes.
+- Added direct text-file creation with a preview and confirmation in the Desktop Runtime Agent, and exposed the current project file tree on its left side.
+- Added a versioned, detailed v0.5.0 user manual to the repository.
+
+### Changed
+
+- Separated browser-local folders from cloud-hosted Agent projects and Desktop Runtime projects in the AI interface.
+- Synchronized the source and Desktop version declarations on `0.6.0`.
+
+### Release status
+
+- Source release and Git tag. A Windows installer is not included in this release.
+- Browser-local natural-language automation currently handles explicit text-file creation; it is not the official OpenAI Codex engine or a local terminal.
+
 ## [0.5.0] - 2026-12-07
 
 ### Changed
